@@ -1,0 +1,15 @@
+[package]
+name = "optimalloc-c"
+version = "0.1.0"
+edition = "2024"
+license = "MIT AND (MIT OR Apache-2.0)"
+description = "Optimalloc as a C library that takes the place of malloc and free"
+publish = false
+
+[lib]
+name = "optimalloc"
+crate-type = ["cdylib"]
+
+[dependencies]
+optimalloc = { path = "..", features = ["c"] }
+libc = "0.2"

@@ -1,0 +1,57 @@
+name: Benchmarks
+
+# Started by hand: Actions, Benchmarks, "Run workflow". The tables stand on the page of the run when it is done.
+on:
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: Rounds. 10 is what we publish, 2 gives a first look
+        default: "10"
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [rust-programs, small-tests, c-programs, frame]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends autoconf clang cmake ghostscript ninja-build patch python3 time unzip wget
+          rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
+      - run: ./bench/setup.sh
+      # All allocators take turns on the same machine, so they can be compared, whatever machine this is.
+      - run: ./bench/run.sh ${{ matrix.part }}
+        env:
+          ROUNDS: ${{ inputs.rounds }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.part }}
+          path: bench/results/${{ matrix.part }}.*
+
+  tables:
+    needs: run
+    if: always()
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rm -f bench/results/*
+      - uses: actions/download-artifact@v8
+        with:
+          path: bench/results
+          merge-multiple: true
+      - run: python3 bench/tables.py && cat BENCHMARKS.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: all-results
+          path: |
+            BENCHMARKS.md
+            README.md
+            bench/results

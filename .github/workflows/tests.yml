@@ -1,0 +1,69 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push makes the run of the one before it needless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NIGHTLY: nightly-2026-11-26
+  # Every night with more seeds, as rare bugs need many tries.
+  SEEDS: ${{ github.event_name == 'schedule' && '200' || '20' }}
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [tests, seeds, threads]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt && rustup default 1.100.1
+      - if: matrix.part == 'threads'
+        run: rustup toolchain install $NIGHTLY --profile minimal --component rust-src
+      - run: ./scripts/check.sh ${{ matrix.part }}
+
+  # The oldest Rust that the README promises.
+  oldest-rust:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.94.1 --profile minimal
+      - run: cargo +1.94.1 test -p optimalloc
+
+  # Elsewhere the crate is empty, but a program that names it for Linux only must still build.
+  other-systems:
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: cargo +1.100.1 build -p optimalloc
+
+  # Nobody has tried it on ARM yet, so a failure there does not stop anything. It shows what is left to do.
+  arm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
+      - run: getconf PAGESIZE && cargo test && cargo test --release

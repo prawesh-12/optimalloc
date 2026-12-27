@@ -1,0 +1,12 @@
+# Built files
+target/
+__pycache__/
+
+# Our own working notes
+notes/
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+*.swp
