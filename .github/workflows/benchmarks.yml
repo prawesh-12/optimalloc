@@ -7,6 +7,9 @@ on:
       rounds:
         description: Rounds. 10 is what we publish, 2 gives a first look
         default: "10"
+      parts:
+        description: Which parts, as a list
+        default: '["rust-programs", "small-tests", "c-programs", "frame"]'
 
 permissions:
   contents: read
@@ -16,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [rust-programs, small-tests, c-programs, frame]
+        part: ${{ fromJSON(inputs.parts) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 350
     steps:
@@ -30,6 +33,8 @@ jobs:
       - run: ./bench/run.sh ${{ matrix.part }}
         env:
           ROUNDS: ${{ inputs.rounds }}
+          # Not on top of the results in the repository, which are from another machine.
+          FRESH: 1
       - uses: actions/upload-artifact@v7
         if: always()
         with:

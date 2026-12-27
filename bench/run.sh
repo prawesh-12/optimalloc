@@ -2,7 +2,7 @@
 # run.sh [small-tests | rust-programs | c-programs | frame]...
 # Runs the benchmarks, all of them without a name, and writes each measurement to bench/results. The Rust
 # parts go on where they were stopped, and the C programs begin anew. ROUNDS=10 is what we publish and takes about 2.5 hours. Leave the machine alone
-# meanwhile. ROUNDS=2 gives a first look in half an hour. FRESH=1 begins anew.
+# meanwhile. ROUNDS=2 gives a first look in half an hour. FRESH=1 begins anew, and OUT=folder keeps the results that are there.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 export WORK="${WORK:-$HOME/.cache/optimalloc-bench}"
@@ -18,6 +18,10 @@ for part in "$@"; do
     [ -e "$WORK/log/$part.ready" ] || { echo "Run bench/setup.sh $part first"; exit 1; }
     [ -z "${FRESH:-}" ] || rm -f "$OUT/$part.tsv"
     echo "$(date +%H:%M) $part, $ROUNDS rounds"
+    if [ -s "$OUT/$part.tsv" ] && [ "$(cat "$OUT/$part.machine" 2> /dev/null)" != "$(machine)" ]; then
+        echo "$OUT/$part.tsv is from another machine. Set FRESH=1 to begin anew, or OUT to another folder."
+        exit 1
+    fi
     machine > "$OUT/$part.machine"
     case "$part" in
         small-tests) python3 "$HERE/rust.py" "$WORK/bin/bench" "$ROUNDS" "$OUT/$part.tsv" ;;
