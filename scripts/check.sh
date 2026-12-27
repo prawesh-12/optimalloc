@@ -18,6 +18,7 @@ for part in "$@"; do
             cargo test -q --release -p optimalloc --features c
             cargo test -q --release -p optimalloc-c ;;
         seeds)
+            mkdir -p target
             for seed in $(seq "${SEEDS:-20}"); do
                 for profile in dev release; do
                     SEED=$seed cargo test -q --profile $profile -p optimalloc --test heap > target/seed.txt 2>&1 \
