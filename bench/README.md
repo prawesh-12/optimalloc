@@ -17,6 +17,7 @@ None of the first three was made by us.
 ./bench/setup.sh                          # once, about 10 minutes and 2 GB
 ./bench/run.sh                            # everything, 10 rounds, about 2.5 hours
 ROUNDS=2 ./bench/run.sh small-tests       # or one part, and fewer rounds
+                                          # setup.sh takes the name of a part as well, and builds less
 python3 bench/tables.py                   # makes BENCHMARKS.md, the chart and the table in the README
 ```
 

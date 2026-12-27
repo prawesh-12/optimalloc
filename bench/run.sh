@@ -8,7 +8,6 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 export WORK="${WORK:-$HOME/.cache/optimalloc-bench}"
 ROUNDS=${ROUNDS:-10}
 OUT=${OUT:-$HERE/results}
-[ -e "$WORK/log/optimalloc.done" ] || { echo "Run bench/setup.sh first"; exit 1; }
 mkdir -p "$OUT"
 machine() {
     echo "$(sed -n 's/^model name[^:]*: //p' /proc/cpuinfo | head -1), $(nproc) threads, $(awk '/MemTotal/ { printf "%.0f", $2 / 1048576 }' /proc/meminfo) GB," \
@@ -16,6 +15,7 @@ machine() {
 }
 [ $# -gt 0 ] || set -- rust-programs small-tests c-programs frame
 for part in "$@"; do
+    [ -e "$WORK/log/$part.ready" ] || { echo "Run bench/setup.sh $part first"; exit 1; }
     [ -z "${FRESH:-}" ] || rm -f "$OUT/$part.tsv"
     echo "$(date +%H:%M) $part, $ROUNDS rounds"
     machine > "$OUT/$part.machine"

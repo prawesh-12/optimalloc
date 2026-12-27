@@ -25,7 +25,7 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -qy --no-install-recommends autoconf clang cmake ghostscript ninja-build patch python3 time unzip wget
           rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
-      - run: ./bench/setup.sh
+      - run: ./bench/setup.sh ${{ matrix.part }}
       # All allocators take turns on the same machine, so they can be compared, whatever machine this is.
       - run: ./bench/run.sh ${{ matrix.part }}
         env:
