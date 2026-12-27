@@ -13,8 +13,9 @@ Rust program with two lines of code, and for any other program without changing 
 
 The name is made of *optimal* and *malloc*. That is the goal, and [the numbers](BENCHMARKS.md) show how close it is.
 
-- **Fast.** On average as fast as or faster than each of six well-known allocators in our benchmarks.
-- **Lean.** It gives memory back while your program runs, and needs less than most others.
+- **Fast.** On average faster than glibc, jemalloc and snmalloc in all our benchmarks. mailloc is still faster for whole
+  programs, and so are mimalloc and rpmalloc for C and C++ programs.
+- **Lean.** It gives memory back while your program runs. On average it needs less than most others, but more than glibc.
 - **Careful.** It writes nothing into freed memory, and stops the program when a block is freed twice.
 - **Small.** About 3,000 lines of Rust. The only dependency is `libc`.
 
@@ -23,20 +24,20 @@ The name is made of *optimal* and *malloc*. That is the goal, and [the numbers](
 ![Average speed and memory of Optimalloc against six other allocators](bench/results/overview.svg)
 
 Right of the line, Optimalloc is better. 1.13× means it is 1.13 times as fast, or the other one needs 1.13 times as much
-memory. These are averages of whole groups of tests. The same in words:
+memory. These are averages of whole groups of tests, measured on GitHub's machines with 4 threads. The same in words:
 
 <!-- overview -->
-| Optimalloc against | Rust programs, speed | Rust programs, memory |
-| --- | ---: | ---: |
-| mailloc | 13% faster | 14% less |
-| mimalloc | 25% faster | 39% less |
-| jemalloc | 10% faster | 5% less |
-| snmalloc | 8% faster | 15% less |
-| rpmalloc | 10% faster | 23% less |
-| glibc | 40% faster | 10% more |
+| Optimalloc against | Rust programs, speed | C and C++ programs, speed | Small tests, speed | Rust programs, memory | C and C++ programs, memory | Small tests, memory |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mailloc | 4% slower | 7% slower | 10% faster | 11% less | 6% less | 13% less |
+| mimalloc | 11% faster | 6% slower | 1.6x as fast | 30% less | 27% less | 38% less |
+| jemalloc | 10% faster | 23% faster | 2.2x as fast | 5% more | 5% less | 3% less |
+| snmalloc | 7% faster | 3% faster | 1.8x as fast | 16% less | 7% less | 32% less |
+| rpmalloc | 6% faster | 6% slower | 1.8x as fast | 7% less | 14% more | 18% less |
+| glibc | 30% faster | 38% faster | 2.4x as fast | 26% more | 23% more | 13% more |
 <!-- /overview -->
 
-Averages hide things. In single tests another allocator is often better, and
+Averages hide things. In most single tests one of the others is better than Optimalloc, a different one each time.
 **[BENCHMARKS.md](BENCHMARKS.md) lists all of them**, with every number, how we measured and where we lose. You can
 [run them yourself](#run-the-benchmarks) with two commands.
 

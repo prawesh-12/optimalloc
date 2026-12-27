@@ -1,1181 +1,1188 @@
-optimalloc	json	cold	252.089	MB/s	59.0	0	higher
-optimalloc	json	warm	254.136	MB/s	59.0	0	higher
-mailloc	json	cold	251.847	MB/s	61.9	0	higher
-mailloc	json	warm	257.655	MB/s	61.9	0	higher
-mimalloc	json	cold	226.900	MB/s	90.7	0	higher
-mimalloc	json	warm	228.835	MB/s	90.7	0	higher
-jemalloc	json	cold	224.971	MB/s	58.6	0	higher
-jemalloc	json	warm	230.880	MB/s	58.6	0	higher
-snmalloc	json	cold	234.386	MB/s	62.4	0	higher
-snmalloc	json	warm	240.243	MB/s	62.4	0	higher
-rpmalloc	json	cold	225.482	MB/s	60.7	0	higher
-rpmalloc	json	warm	231.980	MB/s	60.7	0	higher
-system	json	cold	167.530	MB/s	60.9	0	higher
-system	json	warm	170.582	MB/s	60.9	0	higher
-mailloc	regex	cold	1290.951	MB/s	31.2	0	higher
-mailloc	regex	warm	1299.949	MB/s	31.2	0	higher
-mimalloc	regex	cold	1289.687	MB/s	49.4	0	higher
-mimalloc	regex	warm	1296.514	MB/s	49.4	0	higher
-jemalloc	regex	cold	1254.898	MB/s	22.1	0	higher
-jemalloc	regex	warm	1268.439	MB/s	22.1	0	higher
-snmalloc	regex	cold	1273.858	MB/s	25.9	0	higher
-snmalloc	regex	warm	1291.898	MB/s	25.9	0	higher
-rpmalloc	regex	cold	1276.195	MB/s	28.0	0	higher
-rpmalloc	regex	warm	1285.707	MB/s	28.0	0	higher
-system	regex	cold	1227.273	MB/s	18.4	0	higher
-system	regex	warm	1237.648	MB/s	18.4	0	higher
-optimalloc	regex	cold	1285.851	MB/s	23.0	0	higher
-optimalloc	regex	warm	1299.869	MB/s	23.0	0	higher
-mimalloc	syn	cold	12.899	MB/s	107.2	0	higher
-mimalloc	syn	warm	13.047	MB/s	107.2	0	higher
-jemalloc	syn	cold	11.882	MB/s	94.5	0	higher
-jemalloc	syn	warm	12.149	MB/s	94.5	0	higher
-snmalloc	syn	cold	12.583	MB/s	76.1	0	higher
-snmalloc	syn	warm	12.730	MB/s	76.1	0	higher
-rpmalloc	syn	cold	12.652	MB/s	86.5	0	higher
-rpmalloc	syn	warm	12.941	MB/s	86.5	0	higher
-system	syn	cold	9.582	MB/s	65.2	0	higher
-system	syn	warm	9.726	MB/s	65.2	0	higher
-optimalloc	syn	cold	14.263	MB/s	67.0	0	higher
-optimalloc	syn	warm	12.986	MB/s	67.0	0	higher
-mailloc	syn	cold	14.261	MB/s	74.4	0	higher
-mailloc	syn	warm	14.603	MB/s	74.4	0	higher
-jemalloc	http	cold	283.978	kreq/s	7.1	0	higher
-jemalloc	http	warm	285.749	kreq/s	7.1	0	higher
-snmalloc	http	cold	285.311	kreq/s	8.3	0	higher
-snmalloc	http	warm	278.620	kreq/s	8.3	0	higher
-rpmalloc	http	cold	274.189	kreq/s	7.7	0	higher
-rpmalloc	http	warm	281.575	kreq/s	7.7	0	higher
-system	http	cold	266.349	kreq/s	5.5	0	higher
-system	http	warm	268.867	kreq/s	5.5	0	higher
-optimalloc	http	cold	277.197	kreq/s	6.1	0	higher
-optimalloc	http	warm	285.750	kreq/s	6.1	0	higher
-mailloc	http	cold	281.538	kreq/s	7.2	0	higher
-mailloc	http	warm	284.076	kreq/s	7.2	0	higher
-mimalloc	http	cold	282.035	kreq/s	13.6	0	higher
-mimalloc	http	warm	279.578	kreq/s	13.6	0	higher
-snmalloc	tokio channels	cold	4.258	Mmsg/s	7.9	0	higher
-snmalloc	tokio channels	warm	4.298	Mmsg/s	7.9	0	higher
-rpmalloc	tokio channels	cold	3.972	Mmsg/s	7.1	0	higher
-rpmalloc	tokio channels	warm	3.895	Mmsg/s	7.1	0	higher
-system	tokio channels	cold	2.772	Mmsg/s	5.9	0	higher
-system	tokio channels	warm	2.639	Mmsg/s	5.9	0	higher
-optimalloc	tokio channels	cold	4.437	Mmsg/s	7.3	0	higher
-optimalloc	tokio channels	warm	4.193	Mmsg/s	7.3	0	higher
-mailloc	tokio channels	cold	4.406	Mmsg/s	7.2	0	higher
-mailloc	tokio channels	warm	4.467	Mmsg/s	7.2	0	higher
-mimalloc	tokio channels	cold	3.851	Mmsg/s	11.2	0	higher
-mimalloc	tokio channels	warm	3.835	Mmsg/s	11.2	0	higher
-jemalloc	tokio channels	cold	4.423	Mmsg/s	6.8	0	higher
-jemalloc	tokio channels	warm	4.407	Mmsg/s	6.8	0	higher
-rpmalloc	kv store	cold	274075.928	ops/s	615.3	0	higher
-rpmalloc	kv store	warm	349900.598	ops/s	615.3	0	higher
-system	kv store	cold	268416.773	ops/s	532.4	0	higher
-system	kv store	warm	336805.871	ops/s	532.4	0	higher
-optimalloc	kv store	cold	354734.684	ops/s	587.2	0	higher
-optimalloc	kv store	warm	331453.091	ops/s	587.2	0	higher
-mailloc	kv store	cold	177660.068	ops/s	612.9	0	higher
-mailloc	kv store	warm	201309.033	ops/s	612.9	0	higher
-mimalloc	kv store	cold	179964.925	ops/s	741.9	0	higher
-mimalloc	kv store	warm	322657.372	ops/s	741.9	0	higher
-jemalloc	kv store	cold	205379.691	ops/s	687.4	0	higher
-jemalloc	kv store	warm	240532.080	ops/s	687.4	0	higher
-snmalloc	kv store	cold	245132.091	ops/s	816.9	0	higher
-snmalloc	kv store	warm	227300.557	ops/s	816.9	0	higher
-system	http many	cold	200571.123	req/s	24.0	0	higher
-system	http many	warm	194700.919	req/s	24.0	0	higher
-system	http many	p99	2595.000	us	24.0	0	higher
-optimalloc	http many	cold	303368.208	req/s	33.2	0	higher
-optimalloc	http many	warm	308414.295	req/s	33.2	0	higher
-optimalloc	http many	p99	1599.000	us	33.2	0	higher
-mailloc	http many	cold	293959.516	req/s	46.6	0	higher
-mailloc	http many	warm	238412.290	req/s	46.6	0	higher
-mailloc	http many	p99	2540.000	us	46.6	0	higher
-mimalloc	http many	cold	250641.125	req/s	67.7	0	higher
-mimalloc	http many	warm	250436.390	req/s	67.7	0	higher
-mimalloc	http many	p99	1998.000	us	67.7	0	higher
-jemalloc	http many	cold	282575.348	req/s	26.9	0	higher
-jemalloc	http many	warm	291302.814	req/s	26.9	0	higher
-jemalloc	http many	p99	1687.000	us	26.9	0	higher
-snmalloc	http many	cold	285001.930	req/s	32.0	0	higher
-snmalloc	http many	warm	279705.212	req/s	32.0	0	higher
-snmalloc	http many	p99	1784.000	us	32.0	0	higher
-rpmalloc	http many	cold	262654.689	req/s	92.9	0	higher
-rpmalloc	http many	warm	205774.199	req/s	92.9	0	higher
-rpmalloc	http many	p99	3058.000	us	92.9	0	higher
-optimalloc	rayon	cold	2076872.932	records/s	1236.4	0	higher
-optimalloc	rayon	warm	1784184.937	records/s	1236.4	0	higher
-mailloc	rayon	cold	743708.757	records/s	1290.0	0	higher
-mailloc	rayon	warm	1840479.980	records/s	1290.0	0	higher
-mimalloc	rayon	cold	627078.655	records/s	1359.6	0	higher
-mimalloc	rayon	warm	913808.313	records/s	1359.6	0	higher
-jemalloc	rayon	cold	1412815.022	records/s	1291.8	0	higher
-jemalloc	rayon	warm	1494148.626	records/s	1291.8	0	higher
-snmalloc	rayon	cold	1347308.906	records/s	1469.0	0	higher
-snmalloc	rayon	warm	1416917.729	records/s	1469.0	0	higher
-rpmalloc	rayon	failed	0		0	0	higher
-system	rayon	cold	1006792.732	records/s	1402.3	0	higher
-system	rayon	warm	1251078.770	records/s	1402.3	0	higher
-mailloc	json	cold	257.164	MB/s	61.6	1	higher
-mailloc	json	warm	251.264	MB/s	61.6	1	higher
-mimalloc	json	cold	231.523	MB/s	90.6	1	higher
-mimalloc	json	warm	215.652	MB/s	90.6	1	higher
-jemalloc	json	cold	214.960	MB/s	59.4	1	higher
-jemalloc	json	warm	218.951	MB/s	59.4	1	higher
-snmalloc	json	cold	229.459	MB/s	61.9	1	higher
-snmalloc	json	warm	238.594	MB/s	61.9	1	higher
-rpmalloc	json	cold	208.586	MB/s	60.3	1	higher
-rpmalloc	json	warm	216.748	MB/s	60.3	1	higher
-system	json	cold	163.736	MB/s	60.5	1	higher
-system	json	warm	158.575	MB/s	60.5	1	higher
-optimalloc	json	cold	251.383	MB/s	58.8	1	higher
-optimalloc	json	warm	257.492	MB/s	58.8	1	higher
-mimalloc	regex	cold	1266.513	MB/s	49.3	1	higher
-mimalloc	regex	warm	1297.488	MB/s	49.3	1	higher
-jemalloc	regex	cold	1215.895	MB/s	23.0	1	higher
-jemalloc	regex	warm	1251.889	MB/s	23.0	1	higher
-snmalloc	regex	cold	1277.013	MB/s	25.8	1	higher
-snmalloc	regex	warm	1285.086	MB/s	25.8	1	higher
-rpmalloc	regex	cold	1247.574	MB/s	27.7	1	higher
-rpmalloc	regex	warm	1282.399	MB/s	27.7	1	higher
-system	regex	cold	1200.977	MB/s	18.1	1	higher
-system	regex	warm	1221.664	MB/s	18.1	1	higher
-optimalloc	regex	cold	1278.047	MB/s	22.7	1	higher
-optimalloc	regex	warm	1298.729	MB/s	22.7	1	higher
-mailloc	regex	cold	1272.954	MB/s	31.2	1	higher
-mailloc	regex	warm	1296.403	MB/s	31.2	1	higher
-jemalloc	syn	cold	11.610	MB/s	101.1	1	higher
-jemalloc	syn	warm	12.200	MB/s	101.1	1	higher
-snmalloc	syn	cold	12.571	MB/s	76.0	1	higher
-snmalloc	syn	warm	12.717	MB/s	76.0	1	higher
-rpmalloc	syn	cold	11.514	MB/s	86.2	1	higher
-rpmalloc	syn	warm	13.099	MB/s	86.2	1	higher
-system	syn	cold	8.505	MB/s	65.2	1	higher
-system	syn	warm	9.376	MB/s	65.2	1	higher
-optimalloc	syn	cold	13.500	MB/s	66.4	1	higher
-optimalloc	syn	warm	12.936	MB/s	66.4	1	higher
-mailloc	syn	cold	14.033	MB/s	73.7	1	higher
-mailloc	syn	warm	14.083	MB/s	73.7	1	higher
-mimalloc	syn	cold	12.617	MB/s	106.9	1	higher
-mimalloc	syn	warm	13.031	MB/s	106.9	1	higher
-snmalloc	http	cold	266.964	kreq/s	8.5	1	higher
-snmalloc	http	warm	269.387	kreq/s	8.5	1	higher
-rpmalloc	http	cold	255.470	kreq/s	7.5	1	higher
-rpmalloc	http	warm	273.778	kreq/s	7.5	1	higher
-system	http	cold	259.601	kreq/s	5.2	1	higher
-system	http	warm	256.695	kreq/s	5.2	1	higher
-optimalloc	http	cold	272.117	kreq/s	6.0	1	higher
-optimalloc	http	warm	240.730	kreq/s	6.0	1	higher
-mailloc	http	cold	284.909	kreq/s	6.7	1	higher
-mailloc	http	warm	285.100	kreq/s	6.7	1	higher
-mimalloc	http	cold	256.668	kreq/s	13.3	1	higher
-mimalloc	http	warm	244.583	kreq/s	13.3	1	higher
-jemalloc	http	cold	267.166	kreq/s	6.3	1	higher
-jemalloc	http	warm	248.448	kreq/s	6.3	1	higher
-rpmalloc	tokio channels	cold	3.587	Mmsg/s	6.9	1	higher
-rpmalloc	tokio channels	warm	3.681	Mmsg/s	6.9	1	higher
-system	tokio channels	cold	2.484	Mmsg/s	5.6	1	higher
-system	tokio channels	warm	2.627	Mmsg/s	5.6	1	higher
-optimalloc	tokio channels	cold	4.375	Mmsg/s	6.2	1	higher
-optimalloc	tokio channels	warm	4.460	Mmsg/s	6.2	1	higher
-mailloc	tokio channels	cold	4.127	Mmsg/s	10.4	1	higher
-mailloc	tokio channels	warm	3.946	Mmsg/s	10.4	1	higher
-mimalloc	tokio channels	cold	3.428	Mmsg/s	10.9	1	higher
-mimalloc	tokio channels	warm	3.631	Mmsg/s	10.9	1	higher
-jemalloc	tokio channels	cold	4.036	Mmsg/s	6.9	1	higher
-jemalloc	tokio channels	warm	4.186	Mmsg/s	6.9	1	higher
-snmalloc	tokio channels	cold	3.953	Mmsg/s	7.6	1	higher
-snmalloc	tokio channels	warm	4.022	Mmsg/s	7.6	1	higher
-system	kv store	cold	193582.883	ops/s	532.4	1	higher
-system	kv store	warm	316592.121	ops/s	532.4	1	higher
-optimalloc	kv store	cold	296551.872	ops/s	586.4	1	higher
-optimalloc	kv store	warm	356535.798	ops/s	586.4	1	higher
-mailloc	kv store	cold	217811.454	ops/s	612.0	1	higher
-mailloc	kv store	warm	212155.826	ops/s	612.0	1	higher
-mimalloc	kv store	cold	139241.973	ops/s	742.7	1	higher
-mimalloc	kv store	warm	338066.013	ops/s	742.7	1	higher
-jemalloc	kv store	cold	264933.331	ops/s	690.3	1	higher
-jemalloc	kv store	warm	337394.802	ops/s	690.3	1	higher
-snmalloc	kv store	cold	336587.853	ops/s	817.0	1	higher
-snmalloc	kv store	warm	323172.397	ops/s	817.0	1	higher
-rpmalloc	kv store	cold	291292.431	ops/s	615.2	1	higher
-rpmalloc	kv store	warm	343004.417	ops/s	615.2	1	higher
-optimalloc	http many	cold	297345.170	req/s	36.2	1	higher
-optimalloc	http many	warm	269215.723	req/s	36.2	1	higher
-optimalloc	http many	p99	2207.000	us	36.2	1	higher
-mailloc	http many	cold	264005.395	req/s	50.2	1	higher
-mailloc	http many	warm	267512.454	req/s	50.2	1	higher
-mailloc	http many	p99	1974.000	us	50.2	1	higher
-mimalloc	http many	cold	253884.445	req/s	67.3	1	higher
-mimalloc	http many	warm	205290.526	req/s	67.3	1	higher
-mimalloc	http many	p99	3169.000	us	67.3	1	higher
-jemalloc	http many	cold	280019.639	req/s	26.6	1	higher
-jemalloc	http many	warm	271433.085	req/s	26.6	1	higher
-jemalloc	http many	p99	1824.000	us	26.6	1	higher
-snmalloc	http many	cold	290740.078	req/s	33.5	1	higher
-snmalloc	http many	warm	261247.333	req/s	33.5	1	higher
-snmalloc	http many	p99	1934.000	us	33.5	1	higher
-rpmalloc	http many	cold	273620.722	req/s	90.5	1	higher
-rpmalloc	http many	warm	226767.695	req/s	90.5	1	higher
-rpmalloc	http many	p99	2415.000	us	90.5	1	higher
-system	http many	cold	194397.284	req/s	24.9	1	higher
-system	http many	warm	181719.919	req/s	24.9	1	higher
-system	http many	p99	2904.000	us	24.9	1	higher
-mailloc	rayon	cold	1032950.373	records/s	1295.1	1	higher
-mailloc	rayon	warm	1862246.458	records/s	1295.1	1	higher
-mimalloc	rayon	cold	752796.134	records/s	1350.7	1	higher
-mimalloc	rayon	warm	1174252.633	records/s	1350.7	1	higher
-jemalloc	rayon	cold	1514271.716	records/s	1300.7	1	higher
-jemalloc	rayon	warm	1603554.503	records/s	1300.7	1	higher
-snmalloc	rayon	cold	1705021.105	records/s	1435.7	1	higher
-snmalloc	rayon	warm	1605802.056	records/s	1435.7	1	higher
-rpmalloc	rayon	failed	0		0	1	higher
-system	rayon	cold	1108861.082	records/s	1430.7	1	higher
-system	rayon	warm	1246625.956	records/s	1430.7	1	higher
-optimalloc	rayon	cold	2168699.482	records/s	1245.7	1	higher
-optimalloc	rayon	warm	2200825.152	records/s	1245.7	1	higher
-mimalloc	json	cold	235.383	MB/s	90.6	2	higher
-mimalloc	json	warm	237.807	MB/s	90.6	2	higher
-jemalloc	json	cold	225.557	MB/s	58.7	2	higher
-jemalloc	json	warm	221.442	MB/s	58.7	2	higher
-snmalloc	json	cold	242.030	MB/s	62.2	2	higher
-snmalloc	json	warm	247.390	MB/s	62.2	2	higher
-rpmalloc	json	cold	228.601	MB/s	60.2	2	higher
-rpmalloc	json	warm	221.561	MB/s	60.2	2	higher
-system	json	cold	172.178	MB/s	60.6	2	higher
-system	json	warm	175.714	MB/s	60.6	2	higher
-optimalloc	json	cold	253.780	MB/s	58.7	2	higher
-optimalloc	json	warm	258.473	MB/s	58.7	2	higher
-mailloc	json	cold	251.404	MB/s	61.6	2	higher
-mailloc	json	warm	255.083	MB/s	61.6	2	higher
-jemalloc	regex	cold	1240.678	MB/s	20.6	2	higher
-jemalloc	regex	warm	1200.649	MB/s	20.6	2	higher
-snmalloc	regex	cold	1289.045	MB/s	25.3	2	higher
-snmalloc	regex	warm	1248.235	MB/s	25.3	2	higher
-rpmalloc	regex	cold	1219.875	MB/s	27.8	2	higher
-rpmalloc	regex	warm	1261.793	MB/s	27.8	2	higher
-system	regex	cold	1192.472	MB/s	18.2	2	higher
-system	regex	warm	1192.555	MB/s	18.2	2	higher
-optimalloc	regex	cold	1265.592	MB/s	23.0	2	higher
-optimalloc	regex	warm	1289.944	MB/s	23.0	2	higher
-mailloc	regex	cold	1264.303	MB/s	31.0	2	higher
-mailloc	regex	warm	1264.139	MB/s	31.0	2	higher
-mimalloc	regex	cold	1257.042	MB/s	49.3	2	higher
-mimalloc	regex	warm	1268.844	MB/s	49.3	2	higher
-snmalloc	syn	cold	11.758	MB/s	83.6	2	higher
-snmalloc	syn	warm	12.412	MB/s	83.6	2	higher
-rpmalloc	syn	cold	12.142	MB/s	86.1	2	higher
-rpmalloc	syn	warm	12.517	MB/s	86.1	2	higher
-system	syn	cold	9.194	MB/s	65.0	2	higher
-system	syn	warm	9.317	MB/s	65.0	2	higher
-optimalloc	syn	cold	14.101	MB/s	66.5	2	higher
-optimalloc	syn	warm	14.324	MB/s	66.5	2	higher
-mailloc	syn	cold	14.137	MB/s	74.5	2	higher
-mailloc	syn	warm	14.120	MB/s	74.5	2	higher
-mimalloc	syn	cold	12.402	MB/s	107.1	2	higher
-mimalloc	syn	warm	12.384	MB/s	107.1	2	higher
-jemalloc	syn	cold	11.515	MB/s	87.7	2	higher
-jemalloc	syn	warm	12.511	MB/s	87.7	2	higher
-rpmalloc	http	cold	274.948	kreq/s	7.0	2	higher
-rpmalloc	http	warm	278.171	kreq/s	7.0	2	higher
-system	http	cold	249.503	kreq/s	5.0	2	higher
-system	http	warm	264.025	kreq/s	5.0	2	higher
-optimalloc	http	cold	277.332	kreq/s	5.9	2	higher
-optimalloc	http	warm	279.652	kreq/s	5.9	2	higher
-mailloc	http	cold	282.693	kreq/s	6.9	2	higher
-mailloc	http	warm	284.289	kreq/s	6.9	2	higher
-mimalloc	http	cold	269.900	kreq/s	13.1	2	higher
-mimalloc	http	warm	282.271	kreq/s	13.1	2	higher
-jemalloc	http	cold	281.652	kreq/s	6.3	2	higher
-jemalloc	http	warm	268.383	kreq/s	6.3	2	higher
-snmalloc	http	cold	262.343	kreq/s	8.6	2	higher
-snmalloc	http	warm	263.760	kreq/s	8.6	2	higher
-system	tokio channels	cold	2.701	Mmsg/s	5.7	2	higher
-system	tokio channels	warm	2.600	Mmsg/s	5.7	2	higher
-optimalloc	tokio channels	cold	4.426	Mmsg/s	6.3	2	higher
-optimalloc	tokio channels	warm	4.302	Mmsg/s	6.3	2	higher
-mailloc	tokio channels	cold	4.428	Mmsg/s	7.2	2	higher
-mailloc	tokio channels	warm	4.457	Mmsg/s	7.2	2	higher
-mimalloc	tokio channels	cold	3.807	Mmsg/s	10.9	2	higher
-mimalloc	tokio channels	warm	3.592	Mmsg/s	10.9	2	higher
-jemalloc	tokio channels	cold	4.247	Mmsg/s	6.7	2	higher
-jemalloc	tokio channels	warm	4.285	Mmsg/s	6.7	2	higher
-snmalloc	tokio channels	cold	4.194	Mmsg/s	8.2	2	higher
-snmalloc	tokio channels	warm	4.211	Mmsg/s	8.2	2	higher
-rpmalloc	tokio channels	cold	3.774	Mmsg/s	7.1	2	higher
-rpmalloc	tokio channels	warm	3.876	Mmsg/s	7.1	2	higher
-optimalloc	kv store	cold	355845.426	ops/s	586.1	2	higher
-optimalloc	kv store	warm	308454.401	ops/s	586.1	2	higher
-mailloc	kv store	cold	241067.452	ops/s	612.6	2	higher
-mailloc	kv store	warm	193437.374	ops/s	612.6	2	higher
-mimalloc	kv store	cold	163051.842	ops/s	741.9	2	higher
-mimalloc	kv store	warm	314609.249	ops/s	741.9	2	higher
-jemalloc	kv store	cold	284049.139	ops/s	690.2	2	higher
-jemalloc	kv store	warm	330202.765	ops/s	690.2	2	higher
-snmalloc	kv store	cold	320277.811	ops/s	817.8	2	higher
-snmalloc	kv store	warm	329113.708	ops/s	817.8	2	higher
-rpmalloc	kv store	cold	306634.524	ops/s	613.4	2	higher
-rpmalloc	kv store	warm	338745.144	ops/s	613.4	2	higher
-system	kv store	cold	248297.402	ops/s	530.3	2	higher
-system	kv store	warm	298180.850	ops/s	530.3	2	higher
-mailloc	http many	cold	282794.752	req/s	50.1	2	higher
-mailloc	http many	warm	284439.109	req/s	50.1	2	higher
-mailloc	http many	p99	1906.000	us	50.1	2	higher
-mimalloc	http many	cold	184266.372	req/s	67.4	2	higher
-mimalloc	http many	warm	204093.340	req/s	67.4	2	higher
-mimalloc	http many	p99	4489.000	us	67.4	2	higher
-jemalloc	http many	cold	272910.695	req/s	27.1	2	higher
-jemalloc	http many	warm	237667.661	req/s	27.1	2	higher
-jemalloc	http many	p99	2337.000	us	27.1	2	higher
-snmalloc	http many	cold	207672.211	req/s	34.1	2	higher
-snmalloc	http many	warm	236347.033	req/s	34.1	2	higher
-snmalloc	http many	p99	2261.000	us	34.1	2	higher
-rpmalloc	http many	cold	276674.273	req/s	94.0	2	higher
-rpmalloc	http many	warm	271316.379	req/s	94.0	2	higher
-rpmalloc	http many	p99	1921.000	us	94.0	2	higher
-system	http many	cold	200333.590	req/s	23.6	2	higher
-system	http many	warm	200992.839	req/s	23.6	2	higher
-system	http many	p99	2458.000	us	23.6	2	higher
-optimalloc	http many	cold	302800.166	req/s	31.8	2	higher
-optimalloc	http many	warm	298715.351	req/s	31.8	2	higher
-optimalloc	http many	p99	1687.000	us	31.8	2	higher
-mimalloc	rayon	cold	789226.179	records/s	1336.9	2	higher
-mimalloc	rayon	warm	1190508.481	records/s	1336.9	2	higher
-jemalloc	rayon	cold	1523738.629	records/s	1259.7	2	higher
-jemalloc	rayon	warm	1607045.448	records/s	1259.7	2	higher
-snmalloc	rayon	cold	1720090.099	records/s	1458.9	2	higher
-snmalloc	rayon	warm	1589364.309	records/s	1458.9	2	higher
-rpmalloc	rayon	cold	1725452.359	records/s	1641.6	2	higher
-rpmalloc	rayon	warm	1747019.367	records/s	1641.6	2	higher
-system	rayon	cold	1116879.391	records/s	1408.5	2	higher
-system	rayon	warm	1244105.070	records/s	1408.5	2	higher
-optimalloc	rayon	cold	2123504.246	records/s	1235.6	2	higher
-optimalloc	rayon	warm	2201982.428	records/s	1235.6	2	higher
-mailloc	rayon	cold	923340.758	records/s	1279.5	2	higher
-mailloc	rayon	warm	1678157.334	records/s	1279.5	2	higher
-jemalloc	json	cold	209.100	MB/s	59.8	3	higher
-jemalloc	json	warm	230.253	MB/s	59.8	3	higher
-snmalloc	json	cold	233.580	MB/s	61.8	3	higher
-snmalloc	json	warm	243.384	MB/s	61.8	3	higher
-rpmalloc	json	cold	221.648	MB/s	60.0	3	higher
-rpmalloc	json	warm	225.553	MB/s	60.0	3	higher
-system	json	cold	169.311	MB/s	60.7	3	higher
-system	json	warm	170.809	MB/s	60.7	3	higher
-optimalloc	json	cold	250.478	MB/s	58.8	3	higher
-optimalloc	json	warm	250.180	MB/s	58.8	3	higher
-mailloc	json	cold	253.788	MB/s	61.5	3	higher
-mailloc	json	warm	258.289	MB/s	61.5	3	higher
-mimalloc	json	cold	232.903	MB/s	90.6	3	higher
-mimalloc	json	warm	228.611	MB/s	90.6	3	higher
-snmalloc	regex	cold	1264.771	MB/s	25.4	3	higher
-snmalloc	regex	warm	1277.687	MB/s	25.4	3	higher
-rpmalloc	regex	cold	1262.370	MB/s	27.8	3	higher
-rpmalloc	regex	warm	1271.800	MB/s	27.8	3	higher
-system	regex	cold	1221.495	MB/s	18.0	3	higher
-system	regex	warm	1223.978	MB/s	18.0	3	higher
-optimalloc	regex	cold	1277.712	MB/s	22.7	3	higher
-optimalloc	regex	warm	1176.567	MB/s	22.7	3	higher
-mailloc	regex	cold	1231.560	MB/s	31.3	3	higher
-mailloc	regex	warm	1236.528	MB/s	31.3	3	higher
-mimalloc	regex	cold	1277.290	MB/s	49.1	3	higher
-mimalloc	regex	warm	1278.719	MB/s	49.1	3	higher
-jemalloc	regex	cold	1260.233	MB/s	22.3	3	higher
-jemalloc	regex	warm	1234.388	MB/s	22.3	3	higher
-rpmalloc	syn	cold	12.638	MB/s	86.2	3	higher
-rpmalloc	syn	warm	12.712	MB/s	86.2	3	higher
-system	syn	cold	9.206	MB/s	65.0	3	higher
-system	syn	warm	9.745	MB/s	65.0	3	higher
-optimalloc	syn	cold	14.251	MB/s	66.6	3	higher
-optimalloc	syn	warm	14.365	MB/s	66.6	3	higher
-mailloc	syn	cold	14.083	MB/s	74.0	3	higher
-mailloc	syn	warm	14.085	MB/s	74.0	3	higher
-mimalloc	syn	cold	12.099	MB/s	107.1	3	higher
-mimalloc	syn	warm	12.918	MB/s	107.1	3	higher
-jemalloc	syn	cold	11.980	MB/s	102.3	3	higher
-jemalloc	syn	warm	12.012	MB/s	102.3	3	higher
-snmalloc	syn	cold	12.601	MB/s	75.9	3	higher
-snmalloc	syn	warm	12.787	MB/s	75.9	3	higher
-system	http	cold	251.476	kreq/s	5.4	3	higher
-system	http	warm	251.951	kreq/s	5.4	3	higher
-optimalloc	http	cold	263.444	kreq/s	6.3	3	higher
-optimalloc	http	warm	280.465	kreq/s	6.3	3	higher
-mailloc	http	cold	273.364	kreq/s	6.7	3	higher
-mailloc	http	warm	272.189	kreq/s	6.7	3	higher
-mimalloc	http	cold	271.163	kreq/s	13.1	3	higher
-mimalloc	http	warm	278.263	kreq/s	13.1	3	higher
-jemalloc	http	cold	280.689	kreq/s	6.6	3	higher
-jemalloc	http	warm	282.252	kreq/s	6.6	3	higher
-snmalloc	http	cold	275.336	kreq/s	8.5	3	higher
-snmalloc	http	warm	277.984	kreq/s	8.5	3	higher
-rpmalloc	http	cold	271.661	kreq/s	7.4	3	higher
-rpmalloc	http	warm	276.912	kreq/s	7.4	3	higher
-optimalloc	tokio channels	cold	4.348	Mmsg/s	6.7	3	higher
-optimalloc	tokio channels	warm	4.347	Mmsg/s	6.7	3	higher
-mailloc	tokio channels	cold	4.463	Mmsg/s	7.2	3	higher
-mailloc	tokio channels	warm	4.470	Mmsg/s	7.2	3	higher
-mimalloc	tokio channels	cold	3.816	Mmsg/s	11.0	3	higher
-mimalloc	tokio channels	warm	3.742	Mmsg/s	11.0	3	higher
-jemalloc	tokio channels	cold	4.350	Mmsg/s	7.4	3	higher
-jemalloc	tokio channels	warm	4.359	Mmsg/s	7.4	3	higher
-snmalloc	tokio channels	cold	4.327	Mmsg/s	7.9	3	higher
-snmalloc	tokio channels	warm	4.451	Mmsg/s	7.9	3	higher
-rpmalloc	tokio channels	cold	3.863	Mmsg/s	6.6	3	higher
-rpmalloc	tokio channels	warm	3.934	Mmsg/s	6.6	3	higher
-system	tokio channels	cold	2.757	Mmsg/s	5.3	3	higher
-system	tokio channels	warm	2.769	Mmsg/s	5.3	3	higher
-mailloc	kv store	cold	221967.064	ops/s	614.0	3	higher
-mailloc	kv store	warm	199439.303	ops/s	614.0	3	higher
-mimalloc	kv store	cold	168876.079	ops/s	741.6	3	higher
-mimalloc	kv store	warm	323891.959	ops/s	741.6	3	higher
-jemalloc	kv store	cold	292457.448	ops/s	701.8	3	higher
-jemalloc	kv store	warm	337526.219	ops/s	701.8	3	higher
-snmalloc	kv store	cold	302132.923	ops/s	817.5	3	higher
-snmalloc	kv store	warm	337269.647	ops/s	817.5	3	higher
-rpmalloc	kv store	cold	287095.508	ops/s	615.3	3	higher
-rpmalloc	kv store	warm	351326.062	ops/s	615.3	3	higher
-system	kv store	cold	266575.210	ops/s	532.0	3	higher
-system	kv store	warm	302277.587	ops/s	532.0	3	higher
-optimalloc	kv store	cold	344415.226	ops/s	615.3	3	higher
-optimalloc	kv store	warm	342152.674	ops/s	615.3	3	higher
-mimalloc	http many	cold	252275.795	req/s	67.4	3	higher
-mimalloc	http many	warm	253970.766	req/s	67.4	3	higher
-mimalloc	http many	p99	1998.000	us	67.4	3	higher
-jemalloc	http many	cold	281274.923	req/s	26.8	3	higher
-jemalloc	http many	warm	259960.350	req/s	26.8	3	higher
-jemalloc	http many	p99	2154.000	us	26.8	3	higher
-snmalloc	http many	cold	204083.620	req/s	37.2	3	higher
-snmalloc	http many	warm	240762.488	req/s	37.2	3	higher
-snmalloc	http many	p99	2260.000	us	37.2	3	higher
-rpmalloc	http many	cold	237385.176	req/s	88.9	3	higher
-rpmalloc	http many	warm	207474.393	req/s	88.9	3	higher
-rpmalloc	http many	p99	3021.000	us	88.9	3	higher
-system	http many	cold	182102.833	req/s	24.0	3	higher
-system	http many	warm	202754.652	req/s	24.0	3	higher
-system	http many	p99	2460.000	us	24.0	3	higher
-optimalloc	http many	cold	298499.145	req/s	34.5	3	higher
-optimalloc	http many	warm	191981.848	req/s	34.5	3	higher
-optimalloc	http many	p99	3752.000	us	34.5	3	higher
-mailloc	http many	cold	296890.415	req/s	46.6	3	higher
-mailloc	http many	warm	287427.800	req/s	46.6	3	higher
-mailloc	http many	p99	1833.000	us	46.6	3	higher
-jemalloc	rayon	cold	1526113.009	records/s	1301.8	3	higher
-jemalloc	rayon	warm	1483378.424	records/s	1301.8	3	higher
-snmalloc	rayon	cold	1553098.659	records/s	1490.5	3	higher
-snmalloc	rayon	warm	1530116.353	records/s	1490.5	3	higher
+optimalloc	json	cold	124.514	MB/s	62.1	0	higher
+optimalloc	json	warm	129.092	MB/s	62.1	0	higher
+mailloc	json	cold	135.600	MB/s	64.5	0	higher
+mailloc	json	warm	138.687	MB/s	64.5	0	higher
+mimalloc	json	cold	117.946	MB/s	93.7	0	higher
+mimalloc	json	warm	117.548	MB/s	93.7	0	higher
+jemalloc	json	cold	111.679	MB/s	57.3	0	higher
+jemalloc	json	warm	112.898	MB/s	57.3	0	higher
+snmalloc	json	cold	119.731	MB/s	66.0	0	higher
+snmalloc	json	warm	123.078	MB/s	66.0	0	higher
+rpmalloc	json	cold	117.323	MB/s	60.4	0	higher
+rpmalloc	json	warm	121.045	MB/s	60.4	0	higher
+system	json	cold	93.368	MB/s	61.0	0	higher
+system	json	warm	92.140	MB/s	61.0	0	higher
+mailloc	regex	cold	881.063	MB/s	33.3	0	higher
+mailloc	regex	warm	883.670	MB/s	33.3	0	higher
+mimalloc	regex	cold	876.380	MB/s	51.6	0	higher
+mimalloc	regex	warm	877.470	MB/s	51.6	0	higher
+jemalloc	regex	cold	852.422	MB/s	22.5	0	higher
+jemalloc	regex	warm	853.441	MB/s	22.5	0	higher
+snmalloc	regex	cold	853.337	MB/s	28.4	0	higher
+snmalloc	regex	warm	871.732	MB/s	28.4	0	higher
+rpmalloc	regex	cold	872.899	MB/s	27.8	0	higher
+rpmalloc	regex	warm	878.464	MB/s	27.8	0	higher
+system	regex	cold	842.815	MB/s	18.2	0	higher
+system	regex	warm	834.261	MB/s	18.2	0	higher
+optimalloc	regex	cold	875.091	MB/s	25.4	0	higher
+optimalloc	regex	warm	880.205	MB/s	25.4	0	higher
+mimalloc	syn	cold	6.922	MB/s	109.6	0	higher
+mimalloc	syn	warm	6.879	MB/s	109.6	0	higher
+jemalloc	syn	cold	6.232	MB/s	96.6	0	higher
+jemalloc	syn	warm	6.442	MB/s	96.6	0	higher
+snmalloc	syn	cold	6.810	MB/s	79.0	0	higher
+snmalloc	syn	warm	6.902	MB/s	79.0	0	higher
+rpmalloc	syn	cold	6.610	MB/s	86.0	0	higher
+rpmalloc	syn	warm	6.599	MB/s	86.0	0	higher
+system	syn	cold	5.311	MB/s	65.0	0	higher
+system	syn	warm	5.428	MB/s	65.0	0	higher
+optimalloc	syn	cold	7.603	MB/s	69.2	0	higher
+optimalloc	syn	warm	7.678	MB/s	69.2	0	higher
+mailloc	syn	cold	7.481	MB/s	76.0	0	higher
+mailloc	syn	warm	7.507	MB/s	76.0	0	higher
+jemalloc	http	cold	78.479	kreq/s	6.9	0	higher
+jemalloc	http	warm	79.501	kreq/s	6.9	0	higher
+snmalloc	http	cold	79.159	kreq/s	11.8	0	higher
+snmalloc	http	warm	79.877	kreq/s	11.8	0	higher
+rpmalloc	http	cold	82.488	kreq/s	8.6	0	higher
+rpmalloc	http	warm	82.116	kreq/s	8.6	0	higher
+system	http	cold	79.569	kreq/s	5.6	0	higher
+system	http	warm	65.000	kreq/s	5.6	0	higher
+optimalloc	http	cold	77.199	kreq/s	9.6	0	higher
+optimalloc	http	warm	80.496	kreq/s	9.6	0	higher
+mailloc	http	cold	81.878	kreq/s	9.8	0	higher
+mailloc	http	warm	84.383	kreq/s	9.8	0	higher
+mimalloc	http	cold	81.293	kreq/s	15.8	0	higher
+mimalloc	http	warm	84.038	kreq/s	15.8	0	higher
+snmalloc	tokio channels	cold	2.757	Mmsg/s	12.1	0	higher
+snmalloc	tokio channels	warm	2.744	Mmsg/s	12.1	0	higher
+rpmalloc	tokio channels	cold	2.621	Mmsg/s	7.4	0	higher
+rpmalloc	tokio channels	warm	2.639	Mmsg/s	7.4	0	higher
+system	tokio channels	cold	1.782	Mmsg/s	6.0	0	higher
+system	tokio channels	warm	1.814	Mmsg/s	6.0	0	higher
+optimalloc	tokio channels	cold	2.754	Mmsg/s	10.3	0	higher
+optimalloc	tokio channels	warm	2.800	Mmsg/s	10.3	0	higher
+mailloc	tokio channels	cold	2.826	Mmsg/s	13.4	0	higher
+mailloc	tokio channels	warm	2.849	Mmsg/s	13.4	0	higher
+mimalloc	tokio channels	cold	2.409	Mmsg/s	13.7	0	higher
+mimalloc	tokio channels	warm	2.409	Mmsg/s	13.7	0	higher
+jemalloc	tokio channels	cold	2.697	Mmsg/s	7.1	0	higher
+jemalloc	tokio channels	warm	2.724	Mmsg/s	7.1	0	higher
+rpmalloc	kv store	cold	71799.815	ops/s	611.8	0	higher
+rpmalloc	kv store	warm	74775.697	ops/s	611.8	0	higher
+system	kv store	cold	61258.611	ops/s	532.6	0	higher
+system	kv store	warm	71786.540	ops/s	532.6	0	higher
+optimalloc	kv store	cold	78598.038	ops/s	581.9	0	higher
+optimalloc	kv store	warm	75271.652	ops/s	581.9	0	higher
+mailloc	kv store	cold	77208.916	ops/s	617.6	0	higher
+mailloc	kv store	warm	77942.855	ops/s	617.6	0	higher
+mimalloc	kv store	cold	77808.523	ops/s	721.9	0	higher
+mimalloc	kv store	warm	76410.706	ops/s	721.9	0	higher
+jemalloc	kv store	cold	67597.488	ops/s	1081.9	0	higher
+jemalloc	kv store	warm	72926.051	ops/s	1081.9	0	higher
+snmalloc	kv store	cold	70657.372	ops/s	1049.8	0	higher
+snmalloc	kv store	warm	71077.850	ops/s	1049.8	0	higher
+system	http many	cold	48632.824	req/s	21.4	0	higher
+system	http many	warm	48808.808	req/s	21.4	0	higher
+system	http many	p99	10139.000	us	21.4	0	higher
+optimalloc	http many	cold	60968.611	req/s	31.6	0	higher
+optimalloc	http many	warm	54090.769	req/s	31.6	0	higher
+optimalloc	http many	p99	10588.000	us	31.6	0	higher
+mailloc	http many	cold	62651.184	req/s	39.0	0	higher
+mailloc	http many	warm	62776.876	req/s	39.0	0	higher
+mailloc	http many	p99	7977.000	us	39.0	0	higher
+mimalloc	http many	cold	56787.549	req/s	35.6	0	higher
+mimalloc	http many	warm	57628.530	req/s	35.6	0	higher
+mimalloc	http many	p99	8858.000	us	35.6	0	higher
+jemalloc	http many	cold	59603.755	req/s	23.2	0	higher
+jemalloc	http many	warm	51255.362	req/s	23.2	0	higher
+jemalloc	http many	p99	12351.000	us	23.2	0	higher
+snmalloc	http many	cold	59566.871	req/s	30.6	0	higher
+snmalloc	http many	warm	60828.848	req/s	30.6	0	higher
+snmalloc	http many	p99	8246.000	us	30.6	0	higher
+rpmalloc	http many	cold	60187.877	req/s	56.1	0	higher
+rpmalloc	http many	warm	60571.386	req/s	56.1	0	higher
+rpmalloc	http many	p99	8371.000	us	56.1	0	higher
+optimalloc	rayon	cold	1089353.473	records/s	1186.9	0	higher
+optimalloc	rayon	warm	1213068.855	records/s	1186.9	0	higher
+mailloc	rayon	cold	1444859.156	records/s	1264.1	0	higher
+mailloc	rayon	warm	1434808.253	records/s	1264.1	0	higher
+mimalloc	rayon	cold	796261.699	records/s	1269.8	0	higher
+mimalloc	rayon	warm	825900.724	records/s	1269.8	0	higher
+jemalloc	rayon	cold	805773.606	records/s	1165.2	0	higher
+jemalloc	rayon	warm	892941.358	records/s	1165.2	0	higher
+snmalloc	rayon	cold	962472.931	records/s	1296.6	0	higher
+snmalloc	rayon	warm	951944.813	records/s	1296.6	0	higher
+rpmalloc	rayon	cold	1001810.580	records/s	1345.7	0	higher
+rpmalloc	rayon	warm	997171.095	records/s	1345.7	0	higher
+system	rayon	cold	592458.965	records/s	1320.5	0	higher
+system	rayon	warm	750758.044	records/s	1320.5	0	higher
+mailloc	json	cold	134.242	MB/s	64.6	1	higher
+mailloc	json	warm	132.955	MB/s	64.6	1	higher
+mimalloc	json	cold	111.490	MB/s	93.6	1	higher
+mimalloc	json	warm	111.552	MB/s	93.6	1	higher
+jemalloc	json	cold	112.148	MB/s	59.3	1	higher
+jemalloc	json	warm	112.692	MB/s	59.3	1	higher
+snmalloc	json	cold	118.080	MB/s	65.8	1	higher
+snmalloc	json	warm	121.134	MB/s	65.8	1	higher
+rpmalloc	json	cold	113.729	MB/s	60.3	1	higher
+rpmalloc	json	warm	117.222	MB/s	60.3	1	higher
+system	json	cold	91.249	MB/s	60.9	1	higher
+system	json	warm	92.570	MB/s	60.9	1	higher
+optimalloc	json	cold	126.832	MB/s	61.9	1	higher
+optimalloc	json	warm	130.110	MB/s	61.9	1	higher
+mimalloc	regex	cold	875.793	MB/s	51.7	1	higher
+mimalloc	regex	warm	870.450	MB/s	51.7	1	higher
+jemalloc	regex	cold	840.034	MB/s	22.7	1	higher
+jemalloc	regex	warm	858.500	MB/s	22.7	1	higher
+snmalloc	regex	cold	866.578	MB/s	28.7	1	higher
+snmalloc	regex	warm	871.730	MB/s	28.7	1	higher
+rpmalloc	regex	cold	858.828	MB/s	27.6	1	higher
+rpmalloc	regex	warm	870.050	MB/s	27.6	1	higher
+system	regex	cold	843.627	MB/s	18.3	1	higher
+system	regex	warm	844.244	MB/s	18.3	1	higher
+optimalloc	regex	cold	864.227	MB/s	25.3	1	higher
+optimalloc	regex	warm	883.453	MB/s	25.3	1	higher
+mailloc	regex	cold	882.782	MB/s	33.3	1	higher
+mailloc	regex	warm	886.612	MB/s	33.3	1	higher
+jemalloc	syn	cold	6.339	MB/s	105.7	1	higher
+jemalloc	syn	warm	6.360	MB/s	105.7	1	higher
+snmalloc	syn	cold	6.563	MB/s	87.1	1	higher
+snmalloc	syn	warm	6.693	MB/s	87.1	1	higher
+rpmalloc	syn	cold	6.589	MB/s	86.3	1	higher
+rpmalloc	syn	warm	6.701	MB/s	86.3	1	higher
+system	syn	cold	5.163	MB/s	65.1	1	higher
+system	syn	warm	5.213	MB/s	65.1	1	higher
+optimalloc	syn	cold	7.659	MB/s	69.1	1	higher
+optimalloc	syn	warm	7.798	MB/s	69.1	1	higher
+mailloc	syn	cold	7.542	MB/s	75.8	1	higher
+mailloc	syn	warm	7.509	MB/s	75.8	1	higher
+mimalloc	syn	cold	6.944	MB/s	109.6	1	higher
+mimalloc	syn	warm	6.854	MB/s	109.6	1	higher
+snmalloc	http	cold	82.818	kreq/s	11.6	1	higher
+snmalloc	http	warm	85.386	kreq/s	11.6	1	higher
+rpmalloc	http	cold	83.128	kreq/s	7.5	1	higher
+rpmalloc	http	warm	82.684	kreq/s	7.5	1	higher
+system	http	cold	82.356	kreq/s	5.5	1	higher
+system	http	warm	81.726	kreq/s	5.5	1	higher
+optimalloc	http	cold	82.274	kreq/s	9.1	1	higher
+optimalloc	http	warm	84.354	kreq/s	9.1	1	higher
+mailloc	http	cold	83.725	kreq/s	9.7	1	higher
+mailloc	http	warm	84.749	kreq/s	9.7	1	higher
+mimalloc	http	cold	82.641	kreq/s	15.6	1	higher
+mimalloc	http	warm	83.551	kreq/s	15.6	1	higher
+jemalloc	http	cold	83.354	kreq/s	6.7	1	higher
+jemalloc	http	warm	82.511	kreq/s	6.7	1	higher
+rpmalloc	tokio channels	cold	2.670	Mmsg/s	7.3	1	higher
+rpmalloc	tokio channels	warm	2.610	Mmsg/s	7.3	1	higher
+system	tokio channels	cold	1.798	Mmsg/s	5.9	1	higher
+system	tokio channels	warm	1.782	Mmsg/s	5.9	1	higher
+optimalloc	tokio channels	cold	2.777	Mmsg/s	10.5	1	higher
+optimalloc	tokio channels	warm	2.802	Mmsg/s	10.5	1	higher
+mailloc	tokio channels	cold	2.838	Mmsg/s	14.4	1	higher
+mailloc	tokio channels	warm	2.850	Mmsg/s	14.4	1	higher
+mimalloc	tokio channels	cold	2.418	Mmsg/s	13.5	1	higher
+mimalloc	tokio channels	warm	2.396	Mmsg/s	13.5	1	higher
+jemalloc	tokio channels	cold	2.745	Mmsg/s	7.3	1	higher
+jemalloc	tokio channels	warm	2.736	Mmsg/s	7.3	1	higher
+snmalloc	tokio channels	cold	2.764	Mmsg/s	11.5	1	higher
+snmalloc	tokio channels	warm	2.776	Mmsg/s	11.5	1	higher
+system	kv store	cold	62023.330	ops/s	533.3	1	higher
+system	kv store	warm	73730.526	ops/s	533.3	1	higher
+optimalloc	kv store	cold	77304.062	ops/s	584.0	1	higher
+optimalloc	kv store	warm	75774.534	ops/s	584.0	1	higher
+mailloc	kv store	cold	77524.640	ops/s	617.6	1	higher
+mailloc	kv store	warm	78203.712	ops/s	617.6	1	higher
+mimalloc	kv store	cold	76961.564	ops/s	725.8	1	higher
+mimalloc	kv store	warm	76254.544	ops/s	725.8	1	higher
+jemalloc	kv store	cold	66487.655	ops/s	788.8	1	higher
+jemalloc	kv store	warm	70941.558	ops/s	788.8	1	higher
+snmalloc	kv store	cold	70183.507	ops/s	1050.1	1	higher
+snmalloc	kv store	warm	69410.294	ops/s	1050.1	1	higher
+rpmalloc	kv store	cold	71431.437	ops/s	614.2	1	higher
+rpmalloc	kv store	warm	76618.435	ops/s	614.2	1	higher
+optimalloc	http many	cold	59900.238	req/s	30.3	1	higher
+optimalloc	http many	warm	59531.839	req/s	30.3	1	higher
+optimalloc	http many	p99	8506.000	us	30.3	1	higher
+mailloc	http many	cold	60474.589	req/s	37.9	1	higher
+mailloc	http many	warm	61549.064	req/s	37.9	1	higher
+mailloc	http many	p99	8298.000	us	37.9	1	higher
+mimalloc	http many	cold	56536.665	req/s	35.8	1	higher
+mimalloc	http many	warm	55518.229	req/s	35.8	1	higher
+mimalloc	http many	p99	9307.000	us	35.8	1	higher
+jemalloc	http many	cold	58432.873	req/s	23.2	1	higher
+jemalloc	http many	warm	58160.768	req/s	23.2	1	higher
+jemalloc	http many	p99	8506.000	us	23.2	1	higher
+snmalloc	http many	cold	57703.590	req/s	30.3	1	higher
+snmalloc	http many	warm	58178.640	req/s	30.3	1	higher
+snmalloc	http many	p99	8742.000	us	30.3	1	higher
+rpmalloc	http many	cold	52041.573	req/s	56.5	1	higher
+rpmalloc	http many	warm	59126.200	req/s	56.5	1	higher
+rpmalloc	http many	p99	8518.000	us	56.5	1	higher
+system	http many	cold	47310.047	req/s	21.4	1	higher
+system	http many	warm	47295.424	req/s	21.4	1	higher
+system	http many	p99	10634.000	us	21.4	1	higher
+mailloc	rayon	cold	1423187.672	records/s	1253.1	1	higher
+mailloc	rayon	warm	1410214.063	records/s	1253.1	1	higher
+mimalloc	rayon	cold	770638.776	records/s	1265.8	1	higher
+mimalloc	rayon	warm	779913.088	records/s	1265.8	1	higher
+jemalloc	rayon	cold	770451.912	records/s	1159.0	1	higher
+jemalloc	rayon	warm	860737.493	records/s	1159.0	1	higher
+snmalloc	rayon	cold	892102.985	records/s	1297.0	1	higher
+snmalloc	rayon	warm	872192.908	records/s	1297.0	1	higher
+rpmalloc	rayon	cold	947277.763	records/s	1334.0	1	higher
+rpmalloc	rayon	warm	986389.639	records/s	1334.0	1	higher
+system	rayon	cold	591225.261	records/s	1333.9	1	higher
+system	rayon	warm	714394.286	records/s	1333.9	1	higher
+optimalloc	rayon	cold	1021043.739	records/s	1192.8	1	higher
+optimalloc	rayon	warm	1078340.233	records/s	1192.8	1	higher
+mimalloc	json	cold	107.763	MB/s	93.7	2	higher
+mimalloc	json	warm	108.790	MB/s	93.7	2	higher
+jemalloc	json	cold	108.111	MB/s	65.5	2	higher
+jemalloc	json	warm	109.640	MB/s	65.5	2	higher
+snmalloc	json	cold	113.571	MB/s	66.0	2	higher
+snmalloc	json	warm	115.549	MB/s	66.0	2	higher
+rpmalloc	json	cold	110.357	MB/s	60.3	2	higher
+rpmalloc	json	warm	111.964	MB/s	60.3	2	higher
+system	json	cold	88.541	MB/s	60.7	2	higher
+system	json	warm	91.303	MB/s	60.7	2	higher
+optimalloc	json	cold	125.130	MB/s	61.9	2	higher
+optimalloc	json	warm	126.382	MB/s	61.9	2	higher
+mailloc	json	cold	128.567	MB/s	64.7	2	higher
+mailloc	json	warm	129.175	MB/s	64.7	2	higher
+jemalloc	regex	cold	849.774	MB/s	22.8	2	higher
+jemalloc	regex	warm	856.478	MB/s	22.8	2	higher
+snmalloc	regex	cold	858.061	MB/s	28.7	2	higher
+snmalloc	regex	warm	866.152	MB/s	28.7	2	higher
+rpmalloc	regex	cold	860.271	MB/s	27.7	2	higher
+rpmalloc	regex	warm	867.292	MB/s	27.7	2	higher
+system	regex	cold	827.637	MB/s	18.2	2	higher
+system	regex	warm	829.086	MB/s	18.2	2	higher
+optimalloc	regex	cold	869.587	MB/s	25.4	2	higher
+optimalloc	regex	warm	880.872	MB/s	25.4	2	higher
+mailloc	regex	cold	874.427	MB/s	33.3	2	higher
+mailloc	regex	warm	880.483	MB/s	33.3	2	higher
+mimalloc	regex	cold	860.693	MB/s	51.7	2	higher
+mimalloc	regex	warm	868.201	MB/s	51.7	2	higher
+snmalloc	syn	cold	6.525	MB/s	79.0	2	higher
+snmalloc	syn	warm	6.498	MB/s	79.0	2	higher
+rpmalloc	syn	cold	6.450	MB/s	86.2	2	higher
+rpmalloc	syn	warm	6.574	MB/s	86.2	2	higher
+system	syn	cold	5.185	MB/s	65.0	2	higher
+system	syn	warm	5.292	MB/s	65.0	2	higher
+optimalloc	syn	cold	7.545	MB/s	68.9	2	higher
+optimalloc	syn	warm	7.667	MB/s	68.9	2	higher
+mailloc	syn	cold	7.323	MB/s	76.1	2	higher
+mailloc	syn	warm	7.378	MB/s	76.1	2	higher
+mimalloc	syn	cold	6.596	MB/s	109.5	2	higher
+mimalloc	syn	warm	6.460	MB/s	109.5	2	higher
+jemalloc	syn	cold	6.143	MB/s	127.3	2	higher
+jemalloc	syn	warm	6.213	MB/s	127.3	2	higher
+rpmalloc	http	cold	83.359	kreq/s	7.6	2	higher
+rpmalloc	http	warm	83.813	kreq/s	7.6	2	higher
+system	http	cold	82.844	kreq/s	5.7	2	higher
+system	http	warm	82.091	kreq/s	5.7	2	higher
+optimalloc	http	cold	82.764	kreq/s	9.3	2	higher
+optimalloc	http	warm	84.458	kreq/s	9.3	2	higher
+mailloc	http	cold	82.583	kreq/s	9.7	2	higher
+mailloc	http	warm	84.262	kreq/s	9.7	2	higher
+mimalloc	http	cold	83.232	kreq/s	15.6	2	higher
+mimalloc	http	warm	84.174	kreq/s	15.6	2	higher
+jemalloc	http	cold	83.914	kreq/s	6.8	2	higher
+jemalloc	http	warm	83.692	kreq/s	6.8	2	higher
+snmalloc	http	cold	81.438	kreq/s	11.6	2	higher
+snmalloc	http	warm	84.363	kreq/s	11.6	2	higher
+system	tokio channels	cold	1.790	Mmsg/s	5.7	2	higher
+system	tokio channels	warm	1.781	Mmsg/s	5.7	2	higher
+optimalloc	tokio channels	cold	2.798	Mmsg/s	10.0	2	higher
+optimalloc	tokio channels	warm	2.789	Mmsg/s	10.0	2	higher
+mailloc	tokio channels	cold	2.796	Mmsg/s	10.7	2	higher
+mailloc	tokio channels	warm	2.829	Mmsg/s	10.7	2	higher
+mimalloc	tokio channels	cold	2.410	Mmsg/s	13.8	2	higher
+mimalloc	tokio channels	warm	2.417	Mmsg/s	13.8	2	higher
+jemalloc	tokio channels	cold	2.717	Mmsg/s	7.4	2	higher
+jemalloc	tokio channels	warm	2.725	Mmsg/s	7.4	2	higher
+snmalloc	tokio channels	cold	2.764	Mmsg/s	11.9	2	higher
+snmalloc	tokio channels	warm	2.802	Mmsg/s	11.9	2	higher
+rpmalloc	tokio channels	cold	2.603	Mmsg/s	7.4	2	higher
+rpmalloc	tokio channels	warm	2.666	Mmsg/s	7.4	2	higher
+optimalloc	kv store	cold	77395.840	ops/s	582.5	2	higher
+optimalloc	kv store	warm	76158.965	ops/s	582.5	2	higher
+mailloc	kv store	cold	77348.869	ops/s	617.9	2	higher
+mailloc	kv store	warm	76611.899	ops/s	617.9	2	higher
+mimalloc	kv store	cold	77434.075	ops/s	725.8	2	higher
+mimalloc	kv store	warm	76638.302	ops/s	725.8	2	higher
+jemalloc	kv store	cold	67289.060	ops/s	1097.9	2	higher
+jemalloc	kv store	warm	69820.390	ops/s	1097.9	2	higher
+snmalloc	kv store	cold	69808.977	ops/s	1049.7	2	higher
+snmalloc	kv store	warm	68780.835	ops/s	1049.7	2	higher
+rpmalloc	kv store	cold	70599.578	ops/s	613.8	2	higher
+rpmalloc	kv store	warm	76452.974	ops/s	613.8	2	higher
+system	kv store	cold	61091.046	ops/s	533.1	2	higher
+system	kv store	warm	71925.536	ops/s	533.1	2	higher
+mailloc	http many	cold	59281.829	req/s	40.1	2	higher
+mailloc	http many	warm	60396.294	req/s	40.1	2	higher
+mailloc	http many	p99	8270.000	us	40.1	2	higher
+mimalloc	http many	cold	54973.534	req/s	37.7	2	higher
+mimalloc	http many	warm	55588.120	req/s	37.7	2	higher
+mimalloc	http many	p99	8992.000	us	37.7	2	higher
+jemalloc	http many	cold	57453.898	req/s	23.3	2	higher
+jemalloc	http many	warm	56896.620	req/s	23.3	2	higher
+jemalloc	http many	p99	8857.000	us	23.3	2	higher
+snmalloc	http many	cold	56826.760	req/s	31.9	2	higher
+snmalloc	http many	warm	57528.165	req/s	31.9	2	higher
+snmalloc	http many	p99	8579.000	us	31.9	2	higher
+rpmalloc	http many	cold	58296.640	req/s	52.7	2	higher
+rpmalloc	http many	warm	58543.287	req/s	52.7	2	higher
+rpmalloc	http many	p99	8552.000	us	52.7	2	higher
+system	http many	cold	42210.231	req/s	21.7	2	higher
+system	http many	warm	46605.815	req/s	21.7	2	higher
+system	http many	p99	10933.000	us	21.7	2	higher
+optimalloc	http many	cold	60830.820	req/s	31.5	2	higher
+optimalloc	http many	warm	61265.008	req/s	31.5	2	higher
+optimalloc	http many	p99	8212.000	us	31.5	2	higher
+mimalloc	rayon	cold	771456.173	records/s	1267.7	2	higher
+mimalloc	rayon	warm	793308.303	records/s	1267.7	2	higher
+jemalloc	rayon	cold	778153.536	records/s	1160.6	2	higher
+jemalloc	rayon	warm	874354.943	records/s	1160.6	2	higher
+snmalloc	rayon	cold	913982.436	records/s	1280.3	2	higher
+snmalloc	rayon	warm	904203.439	records/s	1280.3	2	higher
+rpmalloc	rayon	failed	0		0	2	higher
+system	rayon	cold	598614.055	records/s	1333.1	2	higher
+system	rayon	warm	733210.576	records/s	1333.1	2	higher
+optimalloc	rayon	cold	1059319.434	records/s	1193.5	2	higher
+optimalloc	rayon	warm	1122618.407	records/s	1193.5	2	higher
+mailloc	rayon	cold	1432254.570	records/s	1246.0	2	higher
+mailloc	rayon	warm	1435040.624	records/s	1246.0	2	higher
+jemalloc	json	cold	109.609	MB/s	60.7	3	higher
+jemalloc	json	warm	111.333	MB/s	60.7	3	higher
+snmalloc	json	cold	113.980	MB/s	65.6	3	higher
+snmalloc	json	warm	121.219	MB/s	65.6	3	higher
+rpmalloc	json	cold	115.322	MB/s	60.3	3	higher
+rpmalloc	json	warm	118.086	MB/s	60.3	3	higher
+system	json	cold	89.134	MB/s	60.8	3	higher
+system	json	warm	90.228	MB/s	60.8	3	higher
+optimalloc	json	cold	125.181	MB/s	62.1	3	higher
+optimalloc	json	warm	127.019	MB/s	62.1	3	higher
+mailloc	json	cold	131.481	MB/s	64.5	3	higher
+mailloc	json	warm	131.688	MB/s	64.5	3	higher
+mimalloc	json	cold	108.490	MB/s	93.6	3	higher
+mimalloc	json	warm	109.702	MB/s	93.6	3	higher
+snmalloc	regex	cold	867.958	MB/s	28.7	3	higher
+snmalloc	regex	warm	880.179	MB/s	28.7	3	higher
+rpmalloc	regex	cold	865.926	MB/s	27.6	3	higher
+rpmalloc	regex	warm	871.416	MB/s	27.6	3	higher
+system	regex	cold	840.651	MB/s	18.3	3	higher
+system	regex	warm	842.753	MB/s	18.3	3	higher
+optimalloc	regex	cold	874.923	MB/s	25.4	3	higher
+optimalloc	regex	warm	884.659	MB/s	25.4	3	higher
+mailloc	regex	cold	876.307	MB/s	33.3	3	higher
+mailloc	regex	warm	882.325	MB/s	33.3	3	higher
+mimalloc	regex	cold	846.167	MB/s	51.7	3	higher
+mimalloc	regex	warm	846.648	MB/s	51.7	3	higher
+jemalloc	regex	cold	849.915	MB/s	22.4	3	higher
+jemalloc	regex	warm	857.607	MB/s	22.4	3	higher
+rpmalloc	syn	cold	6.573	MB/s	86.1	3	higher
+rpmalloc	syn	warm	6.761	MB/s	86.1	3	higher
+system	syn	cold	5.277	MB/s	65.0	3	higher
+system	syn	warm	5.324	MB/s	65.0	3	higher
+optimalloc	syn	cold	7.607	MB/s	69.0	3	higher
+optimalloc	syn	warm	7.731	MB/s	69.0	3	higher
+mailloc	syn	cold	7.431	MB/s	75.8	3	higher
+mailloc	syn	warm	7.514	MB/s	75.8	3	higher
+mimalloc	syn	cold	6.710	MB/s	109.6	3	higher
+mimalloc	syn	warm	6.678	MB/s	109.6	3	higher
+jemalloc	syn	cold	6.281	MB/s	88.4	3	higher
+jemalloc	syn	warm	6.373	MB/s	88.4	3	higher
+snmalloc	syn	cold	6.444	MB/s	79.1	3	higher
+snmalloc	syn	warm	6.641	MB/s	79.1	3	higher
+system	http	cold	81.826	kreq/s	5.6	3	higher
+system	http	warm	82.478	kreq/s	5.6	3	higher
+optimalloc	http	cold	80.950	kreq/s	9.3	3	higher
+optimalloc	http	warm	83.119	kreq/s	9.3	3	higher
+mailloc	http	cold	83.972	kreq/s	9.5	3	higher
+mailloc	http	warm	85.575	kreq/s	9.5	3	higher
+mimalloc	http	cold	83.260	kreq/s	15.8	3	higher
+mimalloc	http	warm	84.377	kreq/s	15.8	3	higher
+jemalloc	http	cold	83.274	kreq/s	6.4	3	higher
+jemalloc	http	warm	82.796	kreq/s	6.4	3	higher
+snmalloc	http	cold	82.233	kreq/s	11.6	3	higher
+snmalloc	http	warm	84.171	kreq/s	11.6	3	higher
+rpmalloc	http	cold	84.460	kreq/s	7.5	3	higher
+rpmalloc	http	warm	84.664	kreq/s	7.5	3	higher
+optimalloc	tokio channels	cold	2.790	Mmsg/s	10.4	3	higher
+optimalloc	tokio channels	warm	2.755	Mmsg/s	10.4	3	higher
+mailloc	tokio channels	cold	2.802	Mmsg/s	10.9	3	higher
+mailloc	tokio channels	warm	2.861	Mmsg/s	10.9	3	higher
+mimalloc	tokio channels	cold	2.415	Mmsg/s	13.6	3	higher
+mimalloc	tokio channels	warm	2.392	Mmsg/s	13.6	3	higher
+jemalloc	tokio channels	cold	2.724	Mmsg/s	7.2	3	higher
+jemalloc	tokio channels	warm	2.696	Mmsg/s	7.2	3	higher
+snmalloc	tokio channels	cold	2.738	Mmsg/s	11.8	3	higher
+snmalloc	tokio channels	warm	2.739	Mmsg/s	11.8	3	higher
+rpmalloc	tokio channels	cold	2.654	Mmsg/s	7.2	3	higher
+rpmalloc	tokio channels	warm	2.631	Mmsg/s	7.2	3	higher
+system	tokio channels	cold	1.776	Mmsg/s	5.7	3	higher
+system	tokio channels	warm	1.768	Mmsg/s	5.7	3	higher
+mailloc	kv store	cold	76489.176	ops/s	616.9	3	higher
+mailloc	kv store	warm	76675.588	ops/s	616.9	3	higher
+mimalloc	kv store	cold	76124.299	ops/s	721.9	3	higher
+mimalloc	kv store	warm	75183.369	ops/s	721.9	3	higher
+jemalloc	kv store	cold	66366.388	ops/s	762.4	3	higher
+jemalloc	kv store	warm	71574.492	ops/s	762.4	3	higher
+snmalloc	kv store	cold	70007.514	ops/s	1049.6	3	higher
+snmalloc	kv store	warm	68466.543	ops/s	1049.6	3	higher
+rpmalloc	kv store	cold	69997.596	ops/s	612.9	3	higher
+rpmalloc	kv store	warm	76593.648	ops/s	612.9	3	higher
+system	kv store	cold	60995.648	ops/s	532.8	3	higher
+system	kv store	warm	69243.864	ops/s	532.8	3	higher
+optimalloc	kv store	cold	76896.186	ops/s	579.8	3	higher
+optimalloc	kv store	warm	71133.936	ops/s	579.8	3	higher
+mimalloc	http many	cold	54265.930	req/s	35.7	3	higher
+mimalloc	http many	warm	54064.968	req/s	35.7	3	higher
+mimalloc	http many	p99	9343.000	us	35.7	3	higher
+jemalloc	http many	cold	58396.215	req/s	23.1	3	higher
+jemalloc	http many	warm	58328.399	req/s	23.1	3	higher
+jemalloc	http many	p99	8643.000	us	23.1	3	higher
+snmalloc	http many	cold	57323.776	req/s	32.9	3	higher
+snmalloc	http many	warm	57993.789	req/s	32.9	3	higher
+snmalloc	http many	p99	8664.000	us	32.9	3	higher
+rpmalloc	http many	cold	51140.900	req/s	56.4	3	higher
+rpmalloc	http many	warm	58895.256	req/s	56.4	3	higher
+rpmalloc	http many	p99	8492.000	us	56.4	3	higher
+system	http many	cold	47171.000	req/s	21.6	3	higher
+system	http many	warm	46686.919	req/s	21.6	3	higher
+system	http many	p99	10830.000	us	21.6	3	higher
+optimalloc	http many	cold	59289.403	req/s	28.9	3	higher
+optimalloc	http many	warm	58835.588	req/s	28.9	3	higher
+optimalloc	http many	p99	8626.000	us	28.9	3	higher
+mailloc	http many	cold	59311.636	req/s	42.1	3	higher
+mailloc	http many	warm	58997.754	req/s	42.1	3	higher
+mailloc	http many	p99	8602.000	us	42.1	3	higher
+jemalloc	rayon	cold	759487.340	records/s	1152.2	3	higher
+jemalloc	rayon	warm	858692.869	records/s	1152.2	3	higher
+snmalloc	rayon	cold	884127.030	records/s	1264.8	3	higher
+snmalloc	rayon	warm	904557.689	records/s	1264.8	3	higher
 rpmalloc	rayon	failed	0		0	3	higher
-system	rayon	cold	987593.406	records/s	1420.5	3	higher
-system	rayon	warm	1275680.329	records/s	1420.5	3	higher
-optimalloc	rayon	cold	2166420.345	records/s	1235.5	3	higher
-optimalloc	rayon	warm	2217255.541	records/s	1235.5	3	higher
-mailloc	rayon	cold	1077031.335	records/s	1282.7	3	higher
-mailloc	rayon	warm	1980584.688	records/s	1282.7	3	higher
-mimalloc	rayon	cold	782243.586	records/s	1348.6	3	higher
-mimalloc	rayon	warm	1198117.179	records/s	1348.6	3	higher
-snmalloc	json	cold	239.662	MB/s	62.0	4	higher
-snmalloc	json	warm	243.272	MB/s	62.0	4	higher
-rpmalloc	json	cold	209.833	MB/s	60.3	4	higher
-rpmalloc	json	warm	229.224	MB/s	60.3	4	higher
-system	json	cold	164.208	MB/s	60.6	4	higher
-system	json	warm	171.144	MB/s	60.6	4	higher
-optimalloc	json	cold	256.992	MB/s	58.6	4	higher
-optimalloc	json	warm	261.519	MB/s	58.6	4	higher
-mailloc	json	cold	243.709	MB/s	61.5	4	higher
-mailloc	json	warm	256.719	MB/s	61.5	4	higher
-mimalloc	json	cold	212.719	MB/s	90.4	4	higher
-mimalloc	json	warm	217.297	MB/s	90.4	4	higher
-jemalloc	json	cold	217.116	MB/s	59.2	4	higher
-jemalloc	json	warm	230.952	MB/s	59.2	4	higher
-rpmalloc	regex	cold	1273.842	MB/s	27.7	4	higher
-rpmalloc	regex	warm	1291.902	MB/s	27.7	4	higher
-system	regex	cold	1227.459	MB/s	18.0	4	higher
-system	regex	warm	1224.572	MB/s	18.0	4	higher
-optimalloc	regex	cold	1299.378	MB/s	23.1	4	higher
-optimalloc	regex	warm	1311.596	MB/s	23.1	4	higher
-mailloc	regex	cold	1289.895	MB/s	31.2	4	higher
-mailloc	regex	warm	1301.214	MB/s	31.2	4	higher
-mimalloc	regex	cold	1283.513	MB/s	49.4	4	higher
-mimalloc	regex	warm	1305.600	MB/s	49.4	4	higher
-jemalloc	regex	cold	1258.320	MB/s	23.6	4	higher
-jemalloc	regex	warm	1271.115	MB/s	23.6	4	higher
-snmalloc	regex	cold	1292.658	MB/s	25.8	4	higher
-snmalloc	regex	warm	1302.295	MB/s	25.8	4	higher
-system	syn	cold	9.521	MB/s	65.1	4	higher
-system	syn	warm	9.697	MB/s	65.1	4	higher
-optimalloc	syn	cold	13.702	MB/s	66.4	4	higher
-optimalloc	syn	warm	14.556	MB/s	66.4	4	higher
-mailloc	syn	cold	14.535	MB/s	73.8	4	higher
-mailloc	syn	warm	14.693	MB/s	73.8	4	higher
-mimalloc	syn	cold	13.053	MB/s	107.2	4	higher
-mimalloc	syn	warm	13.171	MB/s	107.2	4	higher
-jemalloc	syn	cold	12.199	MB/s	94.3	4	higher
-jemalloc	syn	warm	12.476	MB/s	94.3	4	higher
-snmalloc	syn	cold	12.611	MB/s	75.9	4	higher
-snmalloc	syn	warm	13.010	MB/s	75.9	4	higher
-rpmalloc	syn	cold	12.497	MB/s	86.3	4	higher
-rpmalloc	syn	warm	13.131	MB/s	86.3	4	higher
-optimalloc	http	cold	284.153	kreq/s	5.9	4	higher
-optimalloc	http	warm	287.097	kreq/s	5.9	4	higher
-mailloc	http	cold	280.282	kreq/s	7.0	4	higher
-mailloc	http	warm	279.585	kreq/s	7.0	4	higher
-mimalloc	http	cold	282.509	kreq/s	13.3	4	higher
-mimalloc	http	warm	281.878	kreq/s	13.3	4	higher
-jemalloc	http	cold	269.784	kreq/s	6.3	4	higher
-jemalloc	http	warm	284.809	kreq/s	6.3	4	higher
-snmalloc	http	cold	273.074	kreq/s	8.0	4	higher
-snmalloc	http	warm	279.876	kreq/s	8.0	4	higher
-rpmalloc	http	cold	276.790	kreq/s	7.1	4	higher
-rpmalloc	http	warm	271.609	kreq/s	7.1	4	higher
-system	http	cold	258.030	kreq/s	5.1	4	higher
-system	http	warm	262.239	kreq/s	5.1	4	higher
-mailloc	tokio channels	cold	4.417	Mmsg/s	10.5	4	higher
-mailloc	tokio channels	warm	4.281	Mmsg/s	10.5	4	higher
-mimalloc	tokio channels	cold	3.766	Mmsg/s	10.9	4	higher
-mimalloc	tokio channels	warm	3.817	Mmsg/s	10.9	4	higher
-jemalloc	tokio channels	cold	4.427	Mmsg/s	6.8	4	higher
-jemalloc	tokio channels	warm	4.323	Mmsg/s	6.8	4	higher
-snmalloc	tokio channels	cold	4.316	Mmsg/s	8.0	4	higher
-snmalloc	tokio channels	warm	4.431	Mmsg/s	8.0	4	higher
-rpmalloc	tokio channels	cold	3.883	Mmsg/s	6.7	4	higher
-rpmalloc	tokio channels	warm	3.870	Mmsg/s	6.7	4	higher
-system	tokio channels	cold	2.633	Mmsg/s	5.3	4	higher
-system	tokio channels	warm	2.613	Mmsg/s	5.3	4	higher
-optimalloc	tokio channels	cold	4.362	Mmsg/s	6.5	4	higher
-optimalloc	tokio channels	warm	4.466	Mmsg/s	6.5	4	higher
-mimalloc	kv store	cold	151730.530	ops/s	741.6	4	higher
-mimalloc	kv store	warm	336347.154	ops/s	741.6	4	higher
-jemalloc	kv store	cold	302142.981	ops/s	691.7	4	higher
-jemalloc	kv store	warm	335948.827	ops/s	691.7	4	higher
-snmalloc	kv store	cold	308605.405	ops/s	817.9	4	higher
-snmalloc	kv store	warm	324996.468	ops/s	817.9	4	higher
-rpmalloc	kv store	cold	304991.599	ops/s	613.3	4	higher
-rpmalloc	kv store	warm	299998.257	ops/s	613.3	4	higher
-system	kv store	cold	231423.961	ops/s	531.9	4	higher
-system	kv store	warm	298747.704	ops/s	531.9	4	higher
-optimalloc	kv store	cold	295360.193	ops/s	586.6	4	higher
-optimalloc	kv store	warm	325158.983	ops/s	586.6	4	higher
-mailloc	kv store	cold	143365.071	ops/s	612.8	4	higher
-mailloc	kv store	warm	185701.012	ops/s	612.8	4	higher
-jemalloc	http many	cold	280656.397	req/s	27.3	4	higher
-jemalloc	http many	warm	277019.711	req/s	27.3	4	higher
-jemalloc	http many	p99	1887.000	us	27.3	4	higher
-snmalloc	http many	cold	277956.880	req/s	33.4	4	higher
-snmalloc	http many	warm	265106.588	req/s	33.4	4	higher
-snmalloc	http many	p99	2005.000	us	33.4	4	higher
-rpmalloc	http many	cold	244939.117	req/s	95.7	4	higher
-rpmalloc	http many	warm	192064.528	req/s	95.7	4	higher
-rpmalloc	http many	p99	3198.000	us	95.7	4	higher
-system	http many	cold	195079.315	req/s	25.2	4	higher
-system	http many	warm	169276.269	req/s	25.2	4	higher
-system	http many	p99	3215.000	us	25.2	4	higher
-optimalloc	http many	cold	220854.665	req/s	32.2	4	higher
-optimalloc	http many	warm	287019.608	req/s	32.2	4	higher
-optimalloc	http many	p99	1746.000	us	32.2	4	higher
-mailloc	http many	cold	241029.538	req/s	45.3	4	higher
-mailloc	http many	warm	297846.036	req/s	45.3	4	higher
-mailloc	http many	p99	1672.000	us	45.3	4	higher
-mimalloc	http many	cold	251499.002	req/s	67.2	4	higher
-mimalloc	http many	warm	253189.016	req/s	67.2	4	higher
-mimalloc	http many	p99	1963.000	us	67.2	4	higher
-snmalloc	rayon	cold	1709413.171	records/s	1422.4	4	higher
-snmalloc	rayon	warm	1635395.816	records/s	1422.4	4	higher
-rpmalloc	rayon	failed	0		0	4	higher
-system	rayon	cold	1093040.638	records/s	1413.1	4	higher
-system	rayon	warm	1268254.107	records/s	1413.1	4	higher
-optimalloc	rayon	cold	2161002.537	records/s	1229.9	4	higher
-optimalloc	rayon	warm	2210648.079	records/s	1229.9	4	higher
-mailloc	rayon	cold	1052961.106	records/s	1291.0	4	higher
-mailloc	rayon	warm	1648885.697	records/s	1291.0	4	higher
-mimalloc	rayon	cold	751986.750	records/s	1339.6	4	higher
-mimalloc	rayon	warm	1219132.170	records/s	1339.6	4	higher
-jemalloc	rayon	cold	1533291.280	records/s	1276.5	4	higher
-jemalloc	rayon	warm	1613391.240	records/s	1276.5	4	higher
-rpmalloc	json	cold	233.608	MB/s	60.4	5	higher
-rpmalloc	json	warm	231.694	MB/s	60.4	5	higher
-system	json	cold	174.769	MB/s	60.6	5	higher
-system	json	warm	177.562	MB/s	60.6	5	higher
-optimalloc	json	cold	248.416	MB/s	58.8	5	higher
-optimalloc	json	warm	264.168	MB/s	58.8	5	higher
-mailloc	json	cold	259.499	MB/s	61.7	5	higher
-mailloc	json	warm	261.666	MB/s	61.7	5	higher
-mimalloc	json	cold	232.788	MB/s	90.7	5	higher
-mimalloc	json	warm	236.100	MB/s	90.7	5	higher
-jemalloc	json	cold	230.012	MB/s	58.9	5	higher
-jemalloc	json	warm	234.497	MB/s	58.9	5	higher
-snmalloc	json	cold	232.221	MB/s	62.0	5	higher
-snmalloc	json	warm	243.038	MB/s	62.0	5	higher
-system	regex	cold	1235.789	MB/s	18.1	5	higher
-system	regex	warm	1245.628	MB/s	18.1	5	higher
-optimalloc	regex	cold	1302.200	MB/s	22.8	5	higher
-optimalloc	regex	warm	1312.214	MB/s	22.8	5	higher
-mailloc	regex	cold	1295.940	MB/s	31.1	5	higher
-mailloc	regex	warm	1276.349	MB/s	31.1	5	higher
-mimalloc	regex	cold	1299.070	MB/s	49.4	5	higher
-mimalloc	regex	warm	1271.173	MB/s	49.4	5	higher
-jemalloc	regex	cold	1253.480	MB/s	21.3	5	higher
-jemalloc	regex	warm	1263.895	MB/s	21.3	5	higher
-snmalloc	regex	cold	1283.486	MB/s	25.6	5	higher
-snmalloc	regex	warm	1299.682	MB/s	25.6	5	higher
-rpmalloc	regex	cold	1270.049	MB/s	27.5	5	higher
-rpmalloc	regex	warm	1284.134	MB/s	27.5	5	higher
-optimalloc	syn	cold	14.358	MB/s	66.8	5	higher
-optimalloc	syn	warm	14.522	MB/s	66.8	5	higher
-mailloc	syn	cold	14.492	MB/s	74.7	5	higher
-mailloc	syn	warm	14.611	MB/s	74.7	5	higher
-mimalloc	syn	cold	13.031	MB/s	107.0	5	higher
-mimalloc	syn	warm	13.050	MB/s	107.0	5	higher
-jemalloc	syn	cold	12.022	MB/s	98.2	5	higher
-jemalloc	syn	warm	12.341	MB/s	98.2	5	higher
-snmalloc	syn	cold	12.656	MB/s	84.0	5	higher
-snmalloc	syn	warm	12.896	MB/s	84.0	5	higher
-rpmalloc	syn	cold	12.397	MB/s	86.3	5	higher
-rpmalloc	syn	warm	13.045	MB/s	86.3	5	higher
-system	syn	cold	9.658	MB/s	65.0	5	higher
-system	syn	warm	9.845	MB/s	65.0	5	higher
-mailloc	http	cold	283.751	kreq/s	6.8	5	higher
-mailloc	http	warm	286.045	kreq/s	6.8	5	higher
-mimalloc	http	cold	267.958	kreq/s	13.0	5	higher
-mimalloc	http	warm	271.082	kreq/s	13.0	5	higher
-jemalloc	http	cold	279.913	kreq/s	6.4	5	higher
-jemalloc	http	warm	274.287	kreq/s	6.4	5	higher
-snmalloc	http	cold	281.218	kreq/s	8.3	5	higher
-snmalloc	http	warm	283.417	kreq/s	8.3	5	higher
-rpmalloc	http	cold	278.303	kreq/s	7.4	5	higher
-rpmalloc	http	warm	278.668	kreq/s	7.4	5	higher
-system	http	cold	258.326	kreq/s	5.1	5	higher
-system	http	warm	257.537	kreq/s	5.1	5	higher
-optimalloc	http	cold	272.329	kreq/s	6.0	5	higher
-optimalloc	http	warm	267.322	kreq/s	6.0	5	higher
-mimalloc	tokio channels	cold	3.654	Mmsg/s	10.6	5	higher
-mimalloc	tokio channels	warm	3.714	Mmsg/s	10.6	5	higher
-jemalloc	tokio channels	cold	4.377	Mmsg/s	6.9	5	higher
-jemalloc	tokio channels	warm	4.392	Mmsg/s	6.9	5	higher
-snmalloc	tokio channels	cold	4.284	Mmsg/s	8.0	5	higher
-snmalloc	tokio channels	warm	4.327	Mmsg/s	8.0	5	higher
-rpmalloc	tokio channels	cold	3.849	Mmsg/s	6.9	5	higher
-rpmalloc	tokio channels	warm	3.948	Mmsg/s	6.9	5	higher
-system	tokio channels	cold	2.700	Mmsg/s	5.5	5	higher
-system	tokio channels	warm	2.633	Mmsg/s	5.5	5	higher
-optimalloc	tokio channels	cold	4.499	Mmsg/s	6.5	5	higher
-optimalloc	tokio channels	warm	4.336	Mmsg/s	6.5	5	higher
-mailloc	tokio channels	cold	4.283	Mmsg/s	9.8	5	higher
-mailloc	tokio channels	warm	4.486	Mmsg/s	9.8	5	higher
-jemalloc	kv store	cold	286410.396	ops/s	699.0	5	higher
-jemalloc	kv store	warm	315143.085	ops/s	699.0	5	higher
-snmalloc	kv store	cold	315400.093	ops/s	819.1	5	higher
-snmalloc	kv store	warm	327952.727	ops/s	819.1	5	higher
-rpmalloc	kv store	cold	314689.427	ops/s	614.9	5	higher
-rpmalloc	kv store	warm	375131.344	ops/s	614.9	5	higher
-system	kv store	cold	267699.350	ops/s	532.1	5	higher
-system	kv store	warm	325997.656	ops/s	532.1	5	higher
-optimalloc	kv store	cold	363115.464	ops/s	588.1	5	higher
-optimalloc	kv store	warm	370071.473	ops/s	588.1	5	higher
-mailloc	kv store	cold	187853.590	ops/s	613.5	5	higher
-mailloc	kv store	warm	203146.195	ops/s	613.5	5	higher
-mimalloc	kv store	cold	151785.620	ops/s	740.4	5	higher
-mimalloc	kv store	warm	339142.871	ops/s	740.4	5	higher
-snmalloc	http many	cold	283250.412	req/s	31.6	5	higher
-snmalloc	http many	warm	280992.191	req/s	31.6	5	higher
-snmalloc	http many	p99	1774.000	us	31.6	5	higher
-rpmalloc	http many	cold	270836.224	req/s	90.5	5	higher
-rpmalloc	http many	warm	272374.720	req/s	90.5	5	higher
-rpmalloc	http many	p99	1875.000	us	90.5	5	higher
-system	http many	cold	202768.357	req/s	25.1	5	higher
-system	http many	warm	192035.507	req/s	25.1	5	higher
-system	http many	p99	2641.000	us	25.1	5	higher
-optimalloc	http many	cold	288009.529	req/s	33.0	5	higher
-optimalloc	http many	warm	295057.032	req/s	33.0	5	higher
-optimalloc	http many	p99	1885.000	us	33.0	5	higher
-mailloc	http many	cold	283740.566	req/s	44.0	5	higher
-mailloc	http many	warm	296086.623	req/s	44.0	5	higher
-mailloc	http many	p99	1692.000	us	44.0	5	higher
-mimalloc	http many	cold	248998.235	req/s	67.4	5	higher
-mimalloc	http many	warm	249899.871	req/s	67.4	5	higher
-mimalloc	http many	p99	2040.000	us	67.4	5	higher
-jemalloc	http many	cold	279707.344	req/s	26.4	5	higher
-jemalloc	http many	warm	272804.219	req/s	26.4	5	higher
-jemalloc	http many	p99	1909.000	us	26.4	5	higher
-rpmalloc	rayon	failed	0		0	5	higher
-system	rayon	cold	1059688.435	records/s	1411.6	5	higher
-system	rayon	warm	1210092.911	records/s	1411.6	5	higher
-optimalloc	rayon	cold	2102626.217	records/s	1236.7	5	higher
-optimalloc	rayon	warm	2150339.765	records/s	1236.7	5	higher
-mailloc	rayon	cold	1052807.787	records/s	1282.5	5	higher
-mailloc	rayon	warm	1742799.411	records/s	1282.5	5	higher
-mimalloc	rayon	cold	774726.481	records/s	1329.3	5	higher
-mimalloc	rayon	warm	1168330.983	records/s	1329.3	5	higher
-jemalloc	rayon	cold	1460856.607	records/s	1265.0	5	higher
-jemalloc	rayon	warm	1578768.332	records/s	1265.0	5	higher
-snmalloc	rayon	cold	1702178.387	records/s	1430.5	5	higher
-snmalloc	rayon	warm	1582550.309	records/s	1430.5	5	higher
-system	json	cold	172.724	MB/s	60.4	6	higher
-system	json	warm	171.885	MB/s	60.4	6	higher
-optimalloc	json	cold	252.535	MB/s	58.8	6	higher
-optimalloc	json	warm	259.650	MB/s	58.8	6	higher
-mailloc	json	cold	253.304	MB/s	61.7	6	higher
-mailloc	json	warm	261.155	MB/s	61.7	6	higher
-mimalloc	json	cold	232.288	MB/s	90.6	6	higher
-mimalloc	json	warm	230.486	MB/s	90.6	6	higher
-jemalloc	json	cold	224.881	MB/s	65.8	6	higher
-jemalloc	json	warm	230.089	MB/s	65.8	6	higher
-snmalloc	json	cold	239.558	MB/s	61.9	6	higher
-snmalloc	json	warm	245.277	MB/s	61.9	6	higher
-rpmalloc	json	cold	231.122	MB/s	60.3	6	higher
-rpmalloc	json	warm	238.528	MB/s	60.3	6	higher
-optimalloc	regex	cold	1294.410	MB/s	23.0	6	higher
-optimalloc	regex	warm	1309.740	MB/s	23.0	6	higher
-mailloc	regex	cold	1300.140	MB/s	31.2	6	higher
-mailloc	regex	warm	1298.690	MB/s	31.2	6	higher
-mimalloc	regex	cold	1298.861	MB/s	49.2	6	higher
-mimalloc	regex	warm	1302.697	MB/s	49.2	6	higher
-jemalloc	regex	cold	1262.015	MB/s	22.7	6	higher
-jemalloc	regex	warm	1269.708	MB/s	22.7	6	higher
-snmalloc	regex	cold	1287.031	MB/s	25.3	6	higher
-snmalloc	regex	warm	1299.526	MB/s	25.3	6	higher
-rpmalloc	regex	cold	1275.719	MB/s	27.8	6	higher
-rpmalloc	regex	warm	1294.533	MB/s	27.8	6	higher
-system	regex	cold	1232.821	MB/s	18.0	6	higher
-system	regex	warm	1224.446	MB/s	18.0	6	higher
-mailloc	syn	cold	14.473	MB/s	73.9	6	higher
-mailloc	syn	warm	14.596	MB/s	73.9	6	higher
-mimalloc	syn	cold	12.895	MB/s	107.1	6	higher
-mimalloc	syn	warm	13.222	MB/s	107.1	6	higher
-jemalloc	syn	cold	12.127	MB/s	85.9	6	higher
-jemalloc	syn	warm	12.431	MB/s	85.9	6	higher
-snmalloc	syn	cold	12.276	MB/s	83.8	6	higher
-snmalloc	syn	warm	12.884	MB/s	83.8	6	higher
-rpmalloc	syn	cold	12.742	MB/s	86.3	6	higher
-rpmalloc	syn	warm	13.059	MB/s	86.3	6	higher
-system	syn	cold	9.455	MB/s	65.1	6	higher
-system	syn	warm	9.803	MB/s	65.1	6	higher
-optimalloc	syn	cold	14.103	MB/s	67.1	6	higher
-optimalloc	syn	warm	14.370	MB/s	67.1	6	higher
-mimalloc	http	cold	268.706	kreq/s	13.2	6	higher
-mimalloc	http	warm	279.829	kreq/s	13.2	6	higher
-jemalloc	http	cold	271.975	kreq/s	6.0	6	higher
-jemalloc	http	warm	275.627	kreq/s	6.0	6	higher
-snmalloc	http	cold	276.246	kreq/s	8.5	6	higher
-snmalloc	http	warm	279.754	kreq/s	8.5	6	higher
-rpmalloc	http	cold	280.221	kreq/s	7.4	6	higher
-rpmalloc	http	warm	278.269	kreq/s	7.4	6	higher
-system	http	cold	262.914	kreq/s	5.3	6	higher
-system	http	warm	260.478	kreq/s	5.3	6	higher
-optimalloc	http	cold	274.453	kreq/s	6.0	6	higher
-optimalloc	http	warm	280.744	kreq/s	6.0	6	higher
-mailloc	http	cold	281.490	kreq/s	7.0	6	higher
-mailloc	http	warm	287.925	kreq/s	7.0	6	higher
-jemalloc	tokio channels	cold	4.439	Mmsg/s	6.9	6	higher
-jemalloc	tokio channels	warm	4.509	Mmsg/s	6.9	6	higher
-snmalloc	tokio channels	cold	4.380	Mmsg/s	7.9	6	higher
-snmalloc	tokio channels	warm	4.342	Mmsg/s	7.9	6	higher
-rpmalloc	tokio channels	cold	3.901	Mmsg/s	6.6	6	higher
-rpmalloc	tokio channels	warm	3.892	Mmsg/s	6.6	6	higher
-system	tokio channels	cold	2.607	Mmsg/s	5.6	6	higher
-system	tokio channels	warm	2.638	Mmsg/s	5.6	6	higher
-optimalloc	tokio channels	cold	4.494	Mmsg/s	6.7	6	higher
-optimalloc	tokio channels	warm	4.372	Mmsg/s	6.7	6	higher
-mailloc	tokio channels	cold	4.313	Mmsg/s	10.9	6	higher
-mailloc	tokio channels	warm	4.371	Mmsg/s	10.9	6	higher
-mimalloc	tokio channels	cold	3.806	Mmsg/s	10.8	6	higher
-mimalloc	tokio channels	warm	3.793	Mmsg/s	10.8	6	higher
-snmalloc	kv store	cold	323672.600	ops/s	817.2	6	higher
-snmalloc	kv store	warm	318744.226	ops/s	817.2	6	higher
-rpmalloc	kv store	cold	304073.285	ops/s	615.1	6	higher
-rpmalloc	kv store	warm	336580.693	ops/s	615.1	6	higher
-system	kv store	cold	249841.498	ops/s	532.0	6	higher
-system	kv store	warm	294670.716	ops/s	532.0	6	higher
-optimalloc	kv store	cold	342292.728	ops/s	588.5	6	higher
-optimalloc	kv store	warm	351725.221	ops/s	588.5	6	higher
-mailloc	kv store	cold	158689.324	ops/s	611.5	6	higher
-mailloc	kv store	warm	232043.433	ops/s	611.5	6	higher
-mimalloc	kv store	cold	134669.482	ops/s	772.0	6	higher
-mimalloc	kv store	warm	252607.281	ops/s	772.0	6	higher
-jemalloc	kv store	cold	261849.713	ops/s	688.0	6	higher
-jemalloc	kv store	warm	329633.509	ops/s	688.0	6	higher
-rpmalloc	http many	cold	274674.696	req/s	89.8	6	higher
-rpmalloc	http many	warm	275903.956	req/s	89.8	6	higher
-rpmalloc	http many	p99	1808.000	us	89.8	6	higher
-system	http many	cold	196338.898	req/s	24.2	6	higher
-system	http many	warm	202585.863	req/s	24.2	6	higher
-system	http many	p99	2490.000	us	24.2	6	higher
-optimalloc	http many	cold	292890.905	req/s	31.8	6	higher
-optimalloc	http many	warm	297772.563	req/s	31.8	6	higher
-optimalloc	http many	p99	1777.000	us	31.8	6	higher
-mailloc	http many	cold	282686.299	req/s	46.2	6	higher
-mailloc	http many	warm	289192.625	req/s	46.2	6	higher
-mailloc	http many	p99	1812.000	us	46.2	6	higher
-mimalloc	http many	cold	240990.756	req/s	67.4	6	higher
-mimalloc	http many	warm	244768.542	req/s	67.4	6	higher
-mimalloc	http many	p99	2245.000	us	67.4	6	higher
-jemalloc	http many	cold	277405.016	req/s	27.4	6	higher
-jemalloc	http many	warm	275668.491	req/s	27.4	6	higher
-jemalloc	http many	p99	1857.000	us	27.4	6	higher
-snmalloc	http many	cold	276660.894	req/s	35.0	6	higher
-snmalloc	http many	warm	276910.816	req/s	35.0	6	higher
-snmalloc	http many	p99	1781.000	us	35.0	6	higher
-system	rayon	cold	945737.774	records/s	1421.4	6	higher
-system	rayon	warm	1228623.808	records/s	1421.4	6	higher
-optimalloc	rayon	cold	2021734.641	records/s	1242.4	6	higher
-optimalloc	rayon	warm	2030044.712	records/s	1242.4	6	higher
-mailloc	rayon	cold	1096475.715	records/s	1288.8	6	higher
-mailloc	rayon	warm	1690118.214	records/s	1288.8	6	higher
-mimalloc	rayon	cold	780493.393	records/s	1336.4	6	higher
-mimalloc	rayon	warm	1113507.154	records/s	1336.4	6	higher
-jemalloc	rayon	cold	1470781.409	records/s	1278.0	6	higher
-jemalloc	rayon	warm	1476320.462	records/s	1278.0	6	higher
-snmalloc	rayon	cold	1625969.775	records/s	1411.9	6	higher
-snmalloc	rayon	warm	1543683.940	records/s	1411.9	6	higher
-rpmalloc	rayon	failed	0		0	6	higher
-optimalloc	json	cold	248.968	MB/s	58.7	7	higher
-optimalloc	json	warm	237.364	MB/s	58.7	7	higher
-mailloc	json	cold	234.236	MB/s	61.5	7	higher
-mailloc	json	warm	242.237	MB/s	61.5	7	higher
-mimalloc	json	cold	172.824	MB/s	90.5	7	higher
-mimalloc	json	warm	177.476	MB/s	90.5	7	higher
-jemalloc	json	cold	204.199	MB/s	58.6	7	higher
-jemalloc	json	warm	223.045	MB/s	58.6	7	higher
-snmalloc	json	cold	238.640	MB/s	62.2	7	higher
-snmalloc	json	warm	237.672	MB/s	62.2	7	higher
-rpmalloc	json	cold	214.731	MB/s	60.5	7	higher
-rpmalloc	json	warm	215.280	MB/s	60.5	7	higher
-system	json	cold	165.656	MB/s	60.7	7	higher
-system	json	warm	170.105	MB/s	60.7	7	higher
-mailloc	regex	cold	1300.437	MB/s	31.3	7	higher
-mailloc	regex	warm	1305.478	MB/s	31.3	7	higher
-mimalloc	regex	cold	1290.412	MB/s	49.4	7	higher
-mimalloc	regex	warm	1304.733	MB/s	49.4	7	higher
-jemalloc	regex	cold	1251.784	MB/s	22.4	7	higher
-jemalloc	regex	warm	1264.525	MB/s	22.4	7	higher
-snmalloc	regex	cold	1273.463	MB/s	25.6	7	higher
-snmalloc	regex	warm	1298.915	MB/s	25.6	7	higher
-rpmalloc	regex	cold	1272.244	MB/s	27.6	7	higher
-rpmalloc	regex	warm	1292.338	MB/s	27.6	7	higher
-system	regex	cold	1197.281	MB/s	18.1	7	higher
-system	regex	warm	1225.873	MB/s	18.1	7	higher
-optimalloc	regex	cold	1290.619	MB/s	22.9	7	higher
-optimalloc	regex	warm	1305.080	MB/s	22.9	7	higher
-mimalloc	syn	cold	12.904	MB/s	107.0	7	higher
-mimalloc	syn	warm	13.062	MB/s	107.0	7	higher
-jemalloc	syn	cold	12.176	MB/s	86.4	7	higher
-jemalloc	syn	warm	12.461	MB/s	86.4	7	higher
-snmalloc	syn	cold	12.713	MB/s	75.9	7	higher
-snmalloc	syn	warm	12.992	MB/s	75.9	7	higher
-rpmalloc	syn	cold	12.784	MB/s	86.1	7	higher
-rpmalloc	syn	warm	12.921	MB/s	86.1	7	higher
-system	syn	cold	9.748	MB/s	65.1	7	higher
-system	syn	warm	9.921	MB/s	65.1	7	higher
-optimalloc	syn	cold	14.339	MB/s	67.0	7	higher
-optimalloc	syn	warm	14.383	MB/s	67.0	7	higher
-mailloc	syn	cold	14.443	MB/s	74.2	7	higher
-mailloc	syn	warm	14.695	MB/s	74.2	7	higher
-jemalloc	http	cold	276.157	kreq/s	6.2	7	higher
-jemalloc	http	warm	284.305	kreq/s	6.2	7	higher
-snmalloc	http	cold	284.542	kreq/s	8.1	7	higher
-snmalloc	http	warm	278.757	kreq/s	8.1	7	higher
-rpmalloc	http	cold	283.036	kreq/s	7.2	7	higher
-rpmalloc	http	warm	282.015	kreq/s	7.2	7	higher
-system	http	cold	265.086	kreq/s	5.1	7	higher
-system	http	warm	262.269	kreq/s	5.1	7	higher
-optimalloc	http	cold	255.734	kreq/s	5.9	7	higher
-optimalloc	http	warm	210.256	kreq/s	5.9	7	higher
-mailloc	http	cold	211.486	kreq/s	7.0	7	higher
-mailloc	http	warm	202.108	kreq/s	7.0	7	higher
-mimalloc	http	cold	203.350	kreq/s	13.2	7	higher
-mimalloc	http	warm	203.495	kreq/s	13.2	7	higher
-snmalloc	tokio channels	cold	3.363	Mmsg/s	8.0	7	higher
-snmalloc	tokio channels	warm	3.512	Mmsg/s	8.0	7	higher
-rpmalloc	tokio channels	cold	3.077	Mmsg/s	7.1	7	higher
-rpmalloc	tokio channels	warm	3.111	Mmsg/s	7.1	7	higher
-system	tokio channels	cold	2.173	Mmsg/s	5.6	7	higher
-system	tokio channels	warm	2.126	Mmsg/s	5.6	7	higher
-optimalloc	tokio channels	cold	3.366	Mmsg/s	6.8	7	higher
-optimalloc	tokio channels	warm	3.621	Mmsg/s	6.8	7	higher
-mailloc	tokio channels	cold	3.617	Mmsg/s	7.8	7	higher
-mailloc	tokio channels	warm	3.530	Mmsg/s	7.8	7	higher
-mimalloc	tokio channels	cold	3.127	Mmsg/s	10.9	7	higher
-mimalloc	tokio channels	warm	3.153	Mmsg/s	10.9	7	higher
-jemalloc	tokio channels	cold	3.622	Mmsg/s	7.2	7	higher
-jemalloc	tokio channels	warm	3.694	Mmsg/s	7.2	7	higher
-rpmalloc	kv store	cold	291478.190	ops/s	614.9	7	higher
-rpmalloc	kv store	warm	343371.165	ops/s	614.9	7	higher
-system	kv store	cold	244440.141	ops/s	532.0	7	higher
-system	kv store	warm	284370.796	ops/s	532.0	7	higher
-optimalloc	kv store	cold	332170.992	ops/s	586.4	7	higher
-optimalloc	kv store	warm	343086.379	ops/s	586.4	7	higher
-mailloc	kv store	cold	189106.341	ops/s	613.9	7	higher
-mailloc	kv store	warm	219934.000	ops/s	613.9	7	higher
-mimalloc	kv store	cold	153613.651	ops/s	742.0	7	higher
-mimalloc	kv store	warm	295352.882	ops/s	742.0	7	higher
-jemalloc	kv store	cold	296356.674	ops/s	698.8	7	higher
-jemalloc	kv store	warm	338999.122	ops/s	698.8	7	higher
-snmalloc	kv store	cold	311922.671	ops/s	817.3	7	higher
-snmalloc	kv store	warm	297313.214	ops/s	817.3	7	higher
-system	http many	cold	185099.357	req/s	25.3	7	higher
-system	http many	warm	191997.844	req/s	25.3	7	higher
-system	http many	p99	2828.000	us	25.3	7	higher
-optimalloc	http many	cold	297839.715	req/s	36.1	7	higher
-optimalloc	http many	warm	293232.672	req/s	36.1	7	higher
-optimalloc	http many	p99	1736.000	us	36.1	7	higher
-mailloc	http many	cold	281097.988	req/s	46.6	7	higher
-mailloc	http many	warm	278695.343	req/s	46.6	7	higher
-mailloc	http many	p99	2111.000	us	46.6	7	higher
-mimalloc	http many	cold	250566.078	req/s	67.3	7	higher
-mimalloc	http many	warm	254406.957	req/s	67.3	7	higher
-mimalloc	http many	p99	1919.000	us	67.3	7	higher
-jemalloc	http many	cold	276476.823	req/s	26.7	7	higher
-jemalloc	http many	warm	286705.487	req/s	26.7	7	higher
-jemalloc	http many	p99	1743.000	us	26.7	7	higher
-snmalloc	http many	cold	289922.054	req/s	31.7	7	higher
-snmalloc	http many	warm	283094.437	req/s	31.7	7	higher
-snmalloc	http many	p99	1784.000	us	31.7	7	higher
-rpmalloc	http many	cold	266322.841	req/s	92.1	7	higher
-rpmalloc	http many	warm	275697.902	req/s	92.1	7	higher
-rpmalloc	http many	p99	1810.000	us	92.1	7	higher
-optimalloc	rayon	cold	2082808.451	records/s	1242.6	7	higher
-optimalloc	rayon	warm	2141062.730	records/s	1242.6	7	higher
-mailloc	rayon	cold	1020961.527	records/s	1288.6	7	higher
-mailloc	rayon	warm	1994365.605	records/s	1288.6	7	higher
-mimalloc	rayon	cold	750486.462	records/s	1364.7	7	higher
-mimalloc	rayon	warm	1166129.133	records/s	1364.7	7	higher
-jemalloc	rayon	cold	1482662.635	records/s	1261.1	7	higher
-jemalloc	rayon	warm	1571720.692	records/s	1261.1	7	higher
-snmalloc	rayon	cold	1663731.731	records/s	1431.0	7	higher
-snmalloc	rayon	warm	1557859.380	records/s	1431.0	7	higher
-rpmalloc	rayon	failed	0		0	7	higher
-system	rayon	cold	1052074.739	records/s	1421.9	7	higher
-system	rayon	warm	1251646.519	records/s	1421.9	7	higher
-mailloc	json	cold	257.608	MB/s	61.6	8	higher
-mailloc	json	warm	259.237	MB/s	61.6	8	higher
-mimalloc	json	cold	208.472	MB/s	90.5	8	higher
-mimalloc	json	warm	210.158	MB/s	90.5	8	higher
-jemalloc	json	cold	224.739	MB/s	58.2	8	higher
-jemalloc	json	warm	230.640	MB/s	58.2	8	higher
-snmalloc	json	cold	233.653	MB/s	62.2	8	higher
-snmalloc	json	warm	243.302	MB/s	62.2	8	higher
-rpmalloc	json	cold	209.026	MB/s	60.2	8	higher
-rpmalloc	json	warm	234.061	MB/s	60.2	8	higher
-system	json	cold	169.940	MB/s	60.5	8	higher
-system	json	warm	174.883	MB/s	60.5	8	higher
-optimalloc	json	cold	255.355	MB/s	58.8	8	higher
-optimalloc	json	warm	258.043	MB/s	58.8	8	higher
-mimalloc	regex	cold	1296.538	MB/s	49.3	8	higher
-mimalloc	regex	warm	1291.999	MB/s	49.3	8	higher
-jemalloc	regex	cold	1243.627	MB/s	23.4	8	higher
-jemalloc	regex	warm	1269.304	MB/s	23.4	8	higher
-snmalloc	regex	cold	1284.159	MB/s	25.7	8	higher
-snmalloc	regex	warm	1228.317	MB/s	25.7	8	higher
-rpmalloc	regex	cold	1259.288	MB/s	27.8	8	higher
-rpmalloc	regex	warm	1270.847	MB/s	27.8	8	higher
-system	regex	cold	1228.926	MB/s	18.1	8	higher
-system	regex	warm	1232.996	MB/s	18.1	8	higher
-optimalloc	regex	cold	1256.364	MB/s	22.5	8	higher
-optimalloc	regex	warm	1302.575	MB/s	22.5	8	higher
-mailloc	regex	cold	1282.029	MB/s	31.1	8	higher
-mailloc	regex	warm	1252.862	MB/s	31.1	8	higher
-jemalloc	syn	cold	11.116	MB/s	91.2	8	higher
-jemalloc	syn	warm	12.045	MB/s	91.2	8	higher
-snmalloc	syn	cold	12.434	MB/s	76.0	8	higher
-snmalloc	syn	warm	12.699	MB/s	76.0	8	higher
-rpmalloc	syn	cold	12.459	MB/s	86.1	8	higher
-rpmalloc	syn	warm	12.303	MB/s	86.1	8	higher
-system	syn	cold	9.445	MB/s	65.1	8	higher
-system	syn	warm	9.933	MB/s	65.1	8	higher
-optimalloc	syn	cold	14.374	MB/s	66.2	8	higher
-optimalloc	syn	warm	14.441	MB/s	66.2	8	higher
-mailloc	syn	cold	13.964	MB/s	74.1	8	higher
-mailloc	syn	warm	13.771	MB/s	74.1	8	higher
-mimalloc	syn	cold	12.399	MB/s	107.2	8	higher
-mimalloc	syn	warm	12.250	MB/s	107.2	8	higher
-snmalloc	http	cold	270.473	kreq/s	8.0	8	higher
-snmalloc	http	warm	236.968	kreq/s	8.0	8	higher
-rpmalloc	http	cold	266.630	kreq/s	7.1	8	higher
-rpmalloc	http	warm	280.765	kreq/s	7.1	8	higher
-system	http	cold	225.151	kreq/s	5.2	8	higher
-system	http	warm	235.294	kreq/s	5.2	8	higher
-optimalloc	http	cold	264.230	kreq/s	5.7	8	higher
-optimalloc	http	warm	231.952	kreq/s	5.7	8	higher
-mailloc	http	cold	232.961	kreq/s	6.7	8	higher
-mailloc	http	warm	224.778	kreq/s	6.7	8	higher
-mimalloc	http	cold	232.554	kreq/s	13.4	8	higher
-mimalloc	http	warm	206.589	kreq/s	13.4	8	higher
-jemalloc	http	cold	236.561	kreq/s	6.3	8	higher
-jemalloc	http	warm	239.790	kreq/s	6.3	8	higher
-rpmalloc	tokio channels	cold	3.146	Mmsg/s	7.0	8	higher
-rpmalloc	tokio channels	warm	3.571	Mmsg/s	7.0	8	higher
-system	tokio channels	cold	2.420	Mmsg/s	5.8	8	higher
-system	tokio channels	warm	2.366	Mmsg/s	5.8	8	higher
-optimalloc	tokio channels	cold	4.024	Mmsg/s	6.5	8	higher
-optimalloc	tokio channels	warm	3.989	Mmsg/s	6.5	8	higher
-mailloc	tokio channels	cold	4.021	Mmsg/s	7.4	8	higher
-mailloc	tokio channels	warm	4.059	Mmsg/s	7.4	8	higher
-mimalloc	tokio channels	cold	2.770	Mmsg/s	10.8	8	higher
-mimalloc	tokio channels	warm	3.081	Mmsg/s	10.8	8	higher
-jemalloc	tokio channels	cold	3.921	Mmsg/s	7.2	8	higher
-jemalloc	tokio channels	warm	3.953	Mmsg/s	7.2	8	higher
-snmalloc	tokio channels	cold	3.655	Mmsg/s	8.1	8	higher
-snmalloc	tokio channels	warm	3.849	Mmsg/s	8.1	8	higher
-system	kv store	cold	247446.890	ops/s	530.5	8	higher
-system	kv store	warm	299463.826	ops/s	530.5	8	higher
-optimalloc	kv store	cold	329195.659	ops/s	589.5	8	higher
-optimalloc	kv store	warm	306481.639	ops/s	589.5	8	higher
-mailloc	kv store	cold	170705.231	ops/s	612.9	8	higher
-mailloc	kv store	warm	221066.276	ops/s	612.9	8	higher
-mimalloc	kv store	cold	145795.720	ops/s	741.6	8	higher
-mimalloc	kv store	warm	277948.576	ops/s	741.6	8	higher
-jemalloc	kv store	cold	227776.893	ops/s	695.6	8	higher
-jemalloc	kv store	warm	332982.243	ops/s	695.6	8	higher
-snmalloc	kv store	cold	262063.713	ops/s	817.2	8	higher
-snmalloc	kv store	warm	325565.573	ops/s	817.2	8	higher
-rpmalloc	kv store	cold	250377.241	ops/s	615.1	8	higher
-rpmalloc	kv store	warm	236925.524	ops/s	615.1	8	higher
-optimalloc	http many	cold	119416.810	req/s	37.8	8	higher
-optimalloc	http many	warm	127262.390	req/s	37.8	8	higher
-optimalloc	http many	p99	5764.000	us	37.8	8	higher
-mailloc	http many	cold	158978.533	req/s	46.4	8	higher
-mailloc	http many	warm	174293.204	req/s	46.4	8	higher
-mailloc	http many	p99	3281.000	us	46.4	8	higher
-mimalloc	http many	cold	111751.526	req/s	71.2	8	higher
-mimalloc	http many	warm	152464.820	req/s	71.2	8	higher
-mimalloc	http many	p99	3669.000	us	71.2	8	higher
-jemalloc	http many	cold	181731.764	req/s	27.1	8	higher
-jemalloc	http many	warm	163495.056	req/s	27.1	8	higher
-jemalloc	http many	p99	3294.000	us	27.1	8	higher
-snmalloc	http many	cold	211191.491	req/s	35.9	8	higher
-snmalloc	http many	warm	174469.072	req/s	35.9	8	higher
-snmalloc	http many	p99	3147.000	us	35.9	8	higher
-rpmalloc	http many	cold	188079.560	req/s	88.6	8	higher
-rpmalloc	http many	warm	252314.732	req/s	88.6	8	higher
-rpmalloc	http many	p99	2020.000	us	88.6	8	higher
-system	http many	cold	183660.981	req/s	24.3	8	higher
-system	http many	warm	181260.928	req/s	24.3	8	higher
-system	http many	p99	2820.000	us	24.3	8	higher
-mailloc	rayon	cold	1062014.983	records/s	1299.0	8	higher
-mailloc	rayon	warm	1755132.933	records/s	1299.0	8	higher
-mimalloc	rayon	cold	755672.133	records/s	1320.1	8	higher
-mimalloc	rayon	warm	1146676.589	records/s	1320.1	8	higher
-jemalloc	rayon	cold	1397205.533	records/s	1324.0	8	higher
-jemalloc	rayon	warm	1533482.509	records/s	1324.0	8	higher
-snmalloc	rayon	cold	1638479.758	records/s	1484.1	8	higher
-snmalloc	rayon	warm	1432938.587	records/s	1484.1	8	higher
-rpmalloc	rayon	failed	0		0	8	higher
-system	rayon	cold	1006528.663	records/s	1413.0	8	higher
-system	rayon	warm	1216817.976	records/s	1413.0	8	higher
-optimalloc	rayon	cold	2021186.981	records/s	1247.3	8	higher
-optimalloc	rayon	warm	2091164.264	records/s	1247.3	8	higher
-mimalloc	json	cold	220.334	MB/s	90.5	9	higher
-mimalloc	json	warm	223.114	MB/s	90.5	9	higher
-jemalloc	json	cold	208.484	MB/s	60.8	9	higher
-jemalloc	json	warm	218.186	MB/s	60.8	9	higher
-snmalloc	json	cold	221.744	MB/s	62.1	9	higher
-snmalloc	json	warm	240.822	MB/s	62.1	9	higher
-rpmalloc	json	cold	226.515	MB/s	60.3	9	higher
-rpmalloc	json	warm	233.205	MB/s	60.3	9	higher
-system	json	cold	170.880	MB/s	60.5	9	higher
-system	json	warm	173.921	MB/s	60.5	9	higher
-optimalloc	json	cold	251.793	MB/s	58.7	9	higher
-optimalloc	json	warm	258.677	MB/s	58.7	9	higher
-mailloc	json	cold	255.699	MB/s	61.7	9	higher
-mailloc	json	warm	257.792	MB/s	61.7	9	higher
-jemalloc	regex	cold	1251.470	MB/s	22.7	9	higher
-jemalloc	regex	warm	1254.026	MB/s	22.7	9	higher
-snmalloc	regex	cold	1280.344	MB/s	25.5	9	higher
-snmalloc	regex	warm	1283.855	MB/s	25.5	9	higher
-rpmalloc	regex	cold	1251.750	MB/s	27.8	9	higher
-rpmalloc	regex	warm	1284.764	MB/s	27.8	9	higher
-system	regex	cold	1191.802	MB/s	17.9	9	higher
-system	regex	warm	1157.760	MB/s	17.9	9	higher
-optimalloc	regex	cold	1257.217	MB/s	23.0	9	higher
-optimalloc	regex	warm	1291.819	MB/s	23.0	9	higher
-mailloc	regex	cold	1294.326	MB/s	31.3	9	higher
-mailloc	regex	warm	1292.427	MB/s	31.3	9	higher
-mimalloc	regex	cold	1269.697	MB/s	49.4	9	higher
-mimalloc	regex	warm	1263.138	MB/s	49.4	9	higher
-snmalloc	syn	cold	12.575	MB/s	75.8	9	higher
-snmalloc	syn	warm	12.437	MB/s	75.8	9	higher
-rpmalloc	syn	cold	12.221	MB/s	86.2	9	higher
-rpmalloc	syn	warm	12.705	MB/s	86.2	9	higher
-system	syn	cold	9.413	MB/s	65.1	9	higher
-system	syn	warm	9.629	MB/s	65.1	9	higher
-optimalloc	syn	cold	14.211	MB/s	66.5	9	higher
-optimalloc	syn	warm	13.271	MB/s	66.5	9	higher
-mailloc	syn	cold	13.964	MB/s	74.0	9	higher
-mailloc	syn	warm	14.220	MB/s	74.0	9	higher
-mimalloc	syn	cold	12.430	MB/s	107.1	9	higher
-mimalloc	syn	warm	12.915	MB/s	107.1	9	higher
-jemalloc	syn	cold	11.657	MB/s	83.2	9	higher
-jemalloc	syn	warm	12.231	MB/s	83.2	9	higher
-rpmalloc	http	cold	253.803	kreq/s	7.5	9	higher
-rpmalloc	http	warm	216.559	kreq/s	7.5	9	higher
-system	http	cold	234.986	kreq/s	5.1	9	higher
-system	http	warm	261.237	kreq/s	5.1	9	higher
-optimalloc	http	cold	272.013	kreq/s	5.6	9	higher
-optimalloc	http	warm	273.941	kreq/s	5.6	9	higher
-mailloc	http	cold	277.760	kreq/s	7.0	9	higher
-mailloc	http	warm	274.997	kreq/s	7.0	9	higher
-mimalloc	http	cold	271.984	kreq/s	13.2	9	higher
-mimalloc	http	warm	280.146	kreq/s	13.2	9	higher
-jemalloc	http	cold	271.495	kreq/s	6.2	9	higher
-jemalloc	http	warm	276.816	kreq/s	6.2	9	higher
-snmalloc	http	cold	271.072	kreq/s	8.3	9	higher
-snmalloc	http	warm	274.078	kreq/s	8.3	9	higher
-system	tokio channels	cold	2.623	Mmsg/s	5.6	9	higher
-system	tokio channels	warm	2.581	Mmsg/s	5.6	9	higher
-optimalloc	tokio channels	cold	4.357	Mmsg/s	6.3	9	higher
-optimalloc	tokio channels	warm	4.453	Mmsg/s	6.3	9	higher
-mailloc	tokio channels	cold	4.385	Mmsg/s	7.0	9	higher
-mailloc	tokio channels	warm	4.485	Mmsg/s	7.0	9	higher
-mimalloc	tokio channels	cold	3.666	Mmsg/s	10.8	9	higher
-mimalloc	tokio channels	warm	3.640	Mmsg/s	10.8	9	higher
-jemalloc	tokio channels	cold	4.428	Mmsg/s	6.6	9	higher
-jemalloc	tokio channels	warm	4.414	Mmsg/s	6.6	9	higher
-snmalloc	tokio channels	cold	3.828	Mmsg/s	8.4	9	higher
-snmalloc	tokio channels	warm	4.374	Mmsg/s	8.4	9	higher
-rpmalloc	tokio channels	cold	3.832	Mmsg/s	7.1	9	higher
-rpmalloc	tokio channels	warm	3.664	Mmsg/s	7.1	9	higher
-optimalloc	kv store	cold	301468.373	ops/s	587.2	9	higher
-optimalloc	kv store	warm	331032.468	ops/s	587.2	9	higher
-mailloc	kv store	cold	189636.735	ops/s	613.6	9	higher
-mailloc	kv store	warm	187875.800	ops/s	613.6	9	higher
-mimalloc	kv store	cold	166658.458	ops/s	772.6	9	higher
-mimalloc	kv store	warm	295665.677	ops/s	772.6	9	higher
-jemalloc	kv store	cold	279141.665	ops/s	688.2	9	higher
-jemalloc	kv store	warm	344122.927	ops/s	688.2	9	higher
-snmalloc	kv store	cold	318947.983	ops/s	818.5	9	higher
-snmalloc	kv store	warm	341449.178	ops/s	818.5	9	higher
-rpmalloc	kv store	cold	318304.366	ops/s	615.5	9	higher
-rpmalloc	kv store	warm	361390.311	ops/s	615.5	9	higher
-system	kv store	cold	270936.116	ops/s	532.4	9	higher
-system	kv store	warm	287274.271	ops/s	532.4	9	higher
-mailloc	http many	cold	232165.200	req/s	46.8	9	higher
-mailloc	http many	warm	261830.669	req/s	46.8	9	higher
-mailloc	http many	p99	2005.000	us	46.8	9	higher
-mimalloc	http many	cold	138915.720	req/s	67.3	9	higher
-mimalloc	http many	warm	234576.399	req/s	67.3	9	higher
-mimalloc	http many	p99	2279.000	us	67.3	9	higher
-jemalloc	http many	cold	236470.503	req/s	26.8	9	higher
-jemalloc	http many	warm	281542.161	req/s	26.8	9	higher
-jemalloc	http many	p99	1813.000	us	26.8	9	higher
-snmalloc	http many	cold	246448.289	req/s	35.4	9	higher
-snmalloc	http many	warm	216276.555	req/s	35.4	9	higher
-snmalloc	http many	p99	3184.000	us	35.4	9	higher
-rpmalloc	http many	cold	188012.219	req/s	96.0	9	higher
-rpmalloc	http many	warm	251651.838	req/s	96.0	9	higher
-rpmalloc	http many	p99	2102.000	us	96.0	9	higher
-system	http many	cold	161653.483	req/s	24.7	9	higher
-system	http many	warm	172445.068	req/s	24.7	9	higher
-system	http many	p99	2935.000	us	24.7	9	higher
-optimalloc	http many	cold	282071.809	req/s	31.9	9	higher
-optimalloc	http many	warm	290868.974	req/s	31.9	9	higher
-optimalloc	http many	p99	1736.000	us	31.9	9	higher
-mimalloc	rayon	cold	695151.763	records/s	1335.3	9	higher
-mimalloc	rayon	warm	1163023.762	records/s	1335.3	9	higher
-jemalloc	rayon	cold	1387517.023	records/s	1316.3	9	higher
-jemalloc	rayon	warm	1423555.529	records/s	1316.3	9	higher
-snmalloc	rayon	cold	1635764.164	records/s	1438.8	9	higher
-snmalloc	rayon	warm	1505559.327	records/s	1438.8	9	higher
-rpmalloc	rayon	failed	0		0	9	higher
-system	rayon	cold	1065617.405	records/s	1417.0	9	higher
-system	rayon	warm	1281039.602	records/s	1417.0	9	higher
-optimalloc	rayon	cold	2109567.026	records/s	1240.2	9	higher
-optimalloc	rayon	warm	2187732.725	records/s	1240.2	9	higher
-mailloc	rayon	cold	1147719.162	records/s	1302.0	9	higher
-mailloc	rayon	warm	1892427.235	records/s	1302.0	9	higher
+system	rayon	cold	570130.203	records/s	1322.8	3	higher
+system	rayon	warm	697732.982	records/s	1322.8	3	higher
+optimalloc	rayon	cold	1016357.888	records/s	1193.4	3	higher
+optimalloc	rayon	warm	1077145.911	records/s	1193.4	3	higher
+mailloc	rayon	cold	1411780.853	records/s	1258.7	3	higher
+mailloc	rayon	warm	1404493.983	records/s	1258.7	3	higher
+mimalloc	rayon	cold	760882.894	records/s	1277.9	3	higher
+mimalloc	rayon	warm	792791.177	records/s	1277.9	3	higher
+snmalloc	json	cold	113.339	MB/s	65.7	4	higher
+snmalloc	json	warm	117.103	MB/s	65.7	4	higher
+rpmalloc	json	cold	109.340	MB/s	60.4	4	higher
+rpmalloc	json	warm	110.833	MB/s	60.4	4	higher
+system	json	cold	87.705	MB/s	60.6	4	higher
+system	json	warm	89.004	MB/s	60.6	4	higher
+optimalloc	json	cold	122.177	MB/s	62.0	4	higher
+optimalloc	json	warm	123.547	MB/s	62.0	4	higher
+mailloc	json	cold	129.291	MB/s	64.6	4	higher
+mailloc	json	warm	131.579	MB/s	64.6	4	higher
+mimalloc	json	cold	108.180	MB/s	93.6	4	higher
+mimalloc	json	warm	109.466	MB/s	93.6	4	higher
+jemalloc	json	cold	107.546	MB/s	59.2	4	higher
+jemalloc	json	warm	108.979	MB/s	59.2	4	higher
+rpmalloc	regex	cold	858.347	MB/s	27.5	4	higher
+rpmalloc	regex	warm	860.264	MB/s	27.5	4	higher
+system	regex	cold	813.083	MB/s	18.2	4	higher
+system	regex	warm	837.915	MB/s	18.2	4	higher
+optimalloc	regex	cold	872.219	MB/s	25.4	4	higher
+optimalloc	regex	warm	880.572	MB/s	25.4	4	higher
+mailloc	regex	cold	873.564	MB/s	33.0	4	higher
+mailloc	regex	warm	877.035	MB/s	33.0	4	higher
+mimalloc	regex	cold	864.820	MB/s	51.6	4	higher
+mimalloc	regex	warm	865.138	MB/s	51.6	4	higher
+jemalloc	regex	cold	848.984	MB/s	22.6	4	higher
+jemalloc	regex	warm	855.539	MB/s	22.6	4	higher
+snmalloc	regex	cold	859.321	MB/s	28.6	4	higher
+snmalloc	regex	warm	871.092	MB/s	28.6	4	higher
+system	syn	cold	5.201	MB/s	65.0	4	higher
+system	syn	warm	5.315	MB/s	65.0	4	higher
+optimalloc	syn	cold	7.594	MB/s	69.1	4	higher
+optimalloc	syn	warm	7.710	MB/s	69.1	4	higher
+mailloc	syn	cold	7.385	MB/s	75.9	4	higher
+mailloc	syn	warm	7.463	MB/s	75.9	4	higher
+mimalloc	syn	cold	6.602	MB/s	109.5	4	higher
+mimalloc	syn	warm	6.523	MB/s	109.5	4	higher
+jemalloc	syn	cold	6.261	MB/s	94.8	4	higher
+jemalloc	syn	warm	6.384	MB/s	94.8	4	higher
+snmalloc	syn	cold	6.497	MB/s	79.1	4	higher
+snmalloc	syn	warm	6.671	MB/s	79.1	4	higher
+rpmalloc	syn	cold	6.593	MB/s	86.0	4	higher
+rpmalloc	syn	warm	6.728	MB/s	86.0	4	higher
+optimalloc	http	cold	82.745	kreq/s	9.1	4	higher
+optimalloc	http	warm	84.770	kreq/s	9.1	4	higher
+mailloc	http	cold	83.294	kreq/s	9.6	4	higher
+mailloc	http	warm	85.045	kreq/s	9.6	4	higher
+mimalloc	http	cold	83.093	kreq/s	15.7	4	higher
+mimalloc	http	warm	83.358	kreq/s	15.7	4	higher
+jemalloc	http	cold	83.977	kreq/s	6.6	4	higher
+jemalloc	http	warm	83.776	kreq/s	6.6	4	higher
+snmalloc	http	cold	81.416	kreq/s	11.8	4	higher
+snmalloc	http	warm	83.278	kreq/s	11.8	4	higher
+rpmalloc	http	cold	83.460	kreq/s	7.8	4	higher
+rpmalloc	http	warm	83.026	kreq/s	7.8	4	higher
+system	http	cold	81.788	kreq/s	5.6	4	higher
+system	http	warm	82.188	kreq/s	5.6	4	higher
+mailloc	tokio channels	cold	2.853	Mmsg/s	10.8	4	higher
+mailloc	tokio channels	warm	2.822	Mmsg/s	10.8	4	higher
+mimalloc	tokio channels	cold	2.404	Mmsg/s	13.6	4	higher
+mimalloc	tokio channels	warm	2.377	Mmsg/s	13.6	4	higher
+jemalloc	tokio channels	cold	2.731	Mmsg/s	7.1	4	higher
+jemalloc	tokio channels	warm	2.731	Mmsg/s	7.1	4	higher
+snmalloc	tokio channels	cold	2.771	Mmsg/s	12.2	4	higher
+snmalloc	tokio channels	warm	2.792	Mmsg/s	12.2	4	higher
+rpmalloc	tokio channels	cold	2.574	Mmsg/s	7.8	4	higher
+rpmalloc	tokio channels	warm	2.611	Mmsg/s	7.8	4	higher
+system	tokio channels	cold	1.787	Mmsg/s	5.6	4	higher
+system	tokio channels	warm	1.783	Mmsg/s	5.6	4	higher
+optimalloc	tokio channels	cold	2.767	Mmsg/s	10.2	4	higher
+optimalloc	tokio channels	warm	2.827	Mmsg/s	10.2	4	higher
+mimalloc	kv store	cold	77301.480	ops/s	725.8	4	higher
+mimalloc	kv store	warm	76480.564	ops/s	725.8	4	higher
+jemalloc	kv store	cold	66040.491	ops/s	820.2	4	higher
+jemalloc	kv store	warm	70576.419	ops/s	820.2	4	higher
+snmalloc	kv store	cold	70874.028	ops/s	1049.9	4	higher
+snmalloc	kv store	warm	69911.984	ops/s	1049.9	4	higher
+rpmalloc	kv store	cold	71443.351	ops/s	613.0	4	higher
+rpmalloc	kv store	warm	74737.958	ops/s	613.0	4	higher
+system	kv store	cold	62052.143	ops/s	533.5	4	higher
+system	kv store	warm	72467.729	ops/s	533.5	4	higher
+optimalloc	kv store	cold	78342.159	ops/s	580.0	4	higher
+optimalloc	kv store	warm	73510.282	ops/s	580.0	4	higher
+mailloc	kv store	cold	78022.763	ops/s	617.7	4	higher
+mailloc	kv store	warm	78561.595	ops/s	617.7	4	higher
+jemalloc	http many	cold	60413.959	req/s	23.4	4	higher
+jemalloc	http many	warm	60422.035	req/s	23.4	4	higher
+jemalloc	http many	p99	8208.000	us	23.4	4	higher
+snmalloc	http many	cold	59937.570	req/s	31.9	4	higher
+snmalloc	http many	warm	55994.436	req/s	31.9	4	higher
+snmalloc	http many	p99	10988.000	us	31.9	4	higher
+rpmalloc	http many	cold	60569.846	req/s	53.4	4	higher
+rpmalloc	http many	warm	61566.555	req/s	53.4	4	higher
+rpmalloc	http many	p99	8115.000	us	53.4	4	higher
+system	http many	cold	48870.232	req/s	21.6	4	higher
+system	http many	warm	48493.234	req/s	21.6	4	higher
+system	http many	p99	10232.000	us	21.6	4	higher
+optimalloc	http many	cold	61903.018	req/s	28.2	4	higher
+optimalloc	http many	warm	62428.237	req/s	28.2	4	higher
+optimalloc	http many	p99	8104.000	us	28.2	4	higher
+mailloc	http many	cold	61994.600	req/s	40.3	4	higher
+mailloc	http many	warm	63559.434	req/s	40.3	4	higher
+mailloc	http many	p99	7967.000	us	40.3	4	higher
+mimalloc	http many	cold	57612.380	req/s	35.7	4	higher
+mimalloc	http many	warm	56866.702	req/s	35.7	4	higher
+mimalloc	http many	p99	8660.000	us	35.7	4	higher
+snmalloc	rayon	cold	953902.299	records/s	1266.9	4	higher
+snmalloc	rayon	warm	941441.279	records/s	1266.9	4	higher
+rpmalloc	rayon	cold	987864.200	records/s	1394.9	4	higher
+rpmalloc	rayon	warm	996747.969	records/s	1394.9	4	higher
+system	rayon	cold	637863.749	records/s	1330.0	4	higher
+system	rayon	warm	746914.073	records/s	1330.0	4	higher
+optimalloc	rayon	cold	1072735.189	records/s	1196.9	4	higher
+optimalloc	rayon	warm	1211795.754	records/s	1196.9	4	higher
+mailloc	rayon	cold	1458855.359	records/s	1260.4	4	higher
+mailloc	rayon	warm	1427376.441	records/s	1260.4	4	higher
+mimalloc	rayon	cold	772479.078	records/s	1263.8	4	higher
+mimalloc	rayon	warm	801311.053	records/s	1263.8	4	higher
+jemalloc	rayon	cold	785101.252	records/s	1151.3	4	higher
+jemalloc	rayon	warm	881845.052	records/s	1151.3	4	higher
+rpmalloc	json	cold	111.955	MB/s	60.5	5	higher
+rpmalloc	json	warm	114.492	MB/s	60.5	5	higher
+system	json	cold	90.911	MB/s	61.0	5	higher
+system	json	warm	91.020	MB/s	61.0	5	higher
+optimalloc	json	cold	126.430	MB/s	61.9	5	higher
+optimalloc	json	warm	126.772	MB/s	61.9	5	higher
+mailloc	json	cold	132.308	MB/s	64.6	5	higher
+mailloc	json	warm	133.563	MB/s	64.6	5	higher
+mimalloc	json	cold	113.195	MB/s	93.6	5	higher
+mimalloc	json	warm	113.759	MB/s	93.6	5	higher
+jemalloc	json	cold	114.134	MB/s	59.5	5	higher
+jemalloc	json	warm	115.578	MB/s	59.5	5	higher
+snmalloc	json	cold	116.959	MB/s	65.6	5	higher
+snmalloc	json	warm	118.278	MB/s	65.6	5	higher
+system	regex	cold	840.839	MB/s	18.4	5	higher
+system	regex	warm	826.883	MB/s	18.4	5	higher
+optimalloc	regex	cold	830.798	MB/s	25.2	5	higher
+optimalloc	regex	warm	879.689	MB/s	25.2	5	higher
+mailloc	regex	cold	878.311	MB/s	33.3	5	higher
+mailloc	regex	warm	881.114	MB/s	33.3	5	higher
+mimalloc	regex	cold	872.072	MB/s	51.8	5	higher
+mimalloc	regex	warm	870.897	MB/s	51.8	5	higher
+jemalloc	regex	cold	850.821	MB/s	23.4	5	higher
+jemalloc	regex	warm	849.843	MB/s	23.4	5	higher
+snmalloc	regex	cold	866.921	MB/s	28.5	5	higher
+snmalloc	regex	warm	872.580	MB/s	28.5	5	higher
+rpmalloc	regex	cold	860.962	MB/s	27.8	5	higher
+rpmalloc	regex	warm	870.592	MB/s	27.8	5	higher
+optimalloc	syn	cold	7.618	MB/s	69.5	5	higher
+optimalloc	syn	warm	7.725	MB/s	69.5	5	higher
+mailloc	syn	cold	7.380	MB/s	76.0	5	higher
+mailloc	syn	warm	7.493	MB/s	76.0	5	higher
+mimalloc	syn	cold	6.744	MB/s	109.6	5	higher
+mimalloc	syn	warm	6.774	MB/s	109.6	5	higher
+jemalloc	syn	cold	6.254	MB/s	107.9	5	higher
+jemalloc	syn	warm	6.292	MB/s	107.9	5	higher
+snmalloc	syn	cold	6.579	MB/s	78.9	5	higher
+snmalloc	syn	warm	6.739	MB/s	78.9	5	higher
+rpmalloc	syn	cold	6.673	MB/s	86.2	5	higher
+rpmalloc	syn	warm	6.798	MB/s	86.2	5	higher
+system	syn	cold	5.411	MB/s	64.8	5	higher
+system	syn	warm	5.453	MB/s	64.8	5	higher
+mailloc	http	cold	83.445	kreq/s	9.7	5	higher
+mailloc	http	warm	84.735	kreq/s	9.7	5	higher
+mimalloc	http	cold	82.545	kreq/s	15.7	5	higher
+mimalloc	http	warm	82.117	kreq/s	15.7	5	higher
+jemalloc	http	cold	83.585	kreq/s	6.7	5	higher
+jemalloc	http	warm	83.586	kreq/s	6.7	5	higher
+snmalloc	http	cold	81.311	kreq/s	11.8	5	higher
+snmalloc	http	warm	83.241	kreq/s	11.8	5	higher
+rpmalloc	http	cold	84.616	kreq/s	7.6	5	higher
+rpmalloc	http	warm	84.713	kreq/s	7.6	5	higher
+system	http	cold	82.400	kreq/s	5.7	5	higher
+system	http	warm	82.434	kreq/s	5.7	5	higher
+optimalloc	http	cold	81.908	kreq/s	9.2	5	higher
+optimalloc	http	warm	84.084	kreq/s	9.2	5	higher
+mimalloc	tokio channels	cold	2.375	Mmsg/s	13.6	5	higher
+mimalloc	tokio channels	warm	2.382	Mmsg/s	13.6	5	higher
+jemalloc	tokio channels	cold	2.738	Mmsg/s	7.3	5	higher
+jemalloc	tokio channels	warm	2.755	Mmsg/s	7.3	5	higher
+snmalloc	tokio channels	cold	2.781	Mmsg/s	12.1	5	higher
+snmalloc	tokio channels	warm	2.792	Mmsg/s	12.1	5	higher
+rpmalloc	tokio channels	cold	2.654	Mmsg/s	7.2	5	higher
+rpmalloc	tokio channels	warm	2.660	Mmsg/s	7.2	5	higher
+system	tokio channels	cold	1.922	Mmsg/s	5.5	5	higher
+system	tokio channels	warm	1.916	Mmsg/s	5.5	5	higher
+optimalloc	tokio channels	cold	2.795	Mmsg/s	10.0	5	higher
+optimalloc	tokio channels	warm	2.832	Mmsg/s	10.0	5	higher
+mailloc	tokio channels	cold	2.889	Mmsg/s	10.4	5	higher
+mailloc	tokio channels	warm	2.886	Mmsg/s	10.4	5	higher
+jemalloc	kv store	cold	67790.836	ops/s	727.6	5	higher
+jemalloc	kv store	warm	76273.204	ops/s	727.6	5	higher
+snmalloc	kv store	cold	72094.581	ops/s	1049.8	5	higher
+snmalloc	kv store	warm	70530.219	ops/s	1049.8	5	higher
+rpmalloc	kv store	cold	72623.131	ops/s	614.0	5	higher
+rpmalloc	kv store	warm	77925.429	ops/s	614.0	5	higher
+system	kv store	cold	61517.862	ops/s	531.8	5	higher
+system	kv store	warm	73384.968	ops/s	531.8	5	higher
+optimalloc	kv store	cold	79165.934	ops/s	581.6	5	higher
+optimalloc	kv store	warm	74695.372	ops/s	581.6	5	higher
+mailloc	kv store	cold	77407.959	ops/s	616.9	5	higher
+mailloc	kv store	warm	78935.037	ops/s	616.9	5	higher
+mimalloc	kv store	cold	77840.292	ops/s	723.9	5	higher
+mimalloc	kv store	warm	78689.816	ops/s	723.9	5	higher
+snmalloc	http many	cold	60413.320	req/s	32.3	5	higher
+snmalloc	http many	warm	60874.037	req/s	32.3	5	higher
+snmalloc	http many	p99	8200.000	us	32.3	5	higher
+rpmalloc	http many	cold	62281.848	req/s	55.4	5	higher
+rpmalloc	http many	warm	62001.916	req/s	55.4	5	higher
+rpmalloc	http many	p99	8172.000	us	55.4	5	higher
+system	http many	cold	39391.337	req/s	22.1	5	higher
+system	http many	warm	46903.282	req/s	22.1	5	higher
+system	http many	p99	12815.000	us	22.1	5	higher
+optimalloc	http many	cold	64211.959	req/s	30.9	5	higher
+optimalloc	http many	warm	64556.604	req/s	30.9	5	higher
+optimalloc	http many	p99	7685.000	us	30.9	5	higher
+mailloc	http many	cold	64491.310	req/s	40.1	5	higher
+mailloc	http many	warm	64991.113	req/s	40.1	5	higher
+mailloc	http many	p99	7693.000	us	40.1	5	higher
+mimalloc	http many	cold	58356.147	req/s	37.8	5	higher
+mimalloc	http many	warm	58749.734	req/s	37.8	5	higher
+mimalloc	http many	p99	8463.000	us	37.8	5	higher
+jemalloc	http many	cold	61123.510	req/s	23.4	5	higher
+jemalloc	http many	warm	61078.847	req/s	23.4	5	higher
+jemalloc	http many	p99	8316.000	us	23.4	5	higher
+rpmalloc	rayon	cold	1011843.437	records/s	1428.2	5	higher
+rpmalloc	rayon	warm	1025868.521	records/s	1428.2	5	higher
+system	rayon	cold	634463.490	records/s	1336.8	5	higher
+system	rayon	warm	775320.533	records/s	1336.8	5	higher
+optimalloc	rayon	cold	1094670.151	records/s	1192.1	5	higher
+optimalloc	rayon	warm	1231664.772	records/s	1192.1	5	higher
+mailloc	rayon	cold	1463833.807	records/s	1255.2	5	higher
+mailloc	rayon	warm	1470478.977	records/s	1255.2	5	higher
+mimalloc	rayon	cold	843431.264	records/s	1267.8	5	higher
+mimalloc	rayon	warm	867716.512	records/s	1267.8	5	higher
+jemalloc	rayon	cold	816436.956	records/s	1161.0	5	higher
+jemalloc	rayon	warm	955775.870	records/s	1161.0	5	higher
+snmalloc	rayon	cold	981147.125	records/s	1292.0	5	higher
+snmalloc	rayon	warm	963040.819	records/s	1292.0	5	higher
+system	json	cold	100.392	MB/s	60.8	6	higher
+system	json	warm	99.233	MB/s	60.8	6	higher
+optimalloc	json	cold	139.975	MB/s	62.1	6	higher
+optimalloc	json	warm	143.382	MB/s	62.1	6	higher
+mailloc	json	cold	145.096	MB/s	64.6	6	higher
+mailloc	json	warm	146.983	MB/s	64.6	6	higher
+mimalloc	json	cold	131.778	MB/s	93.8	6	higher
+mimalloc	json	warm	131.502	MB/s	93.8	6	higher
+jemalloc	json	cold	122.027	MB/s	58.1	6	higher
+jemalloc	json	warm	123.802	MB/s	58.1	6	higher
+snmalloc	json	cold	130.247	MB/s	65.9	6	higher
+snmalloc	json	warm	133.966	MB/s	65.9	6	higher
+rpmalloc	json	cold	128.824	MB/s	60.3	6	higher
+rpmalloc	json	warm	131.808	MB/s	60.3	6	higher
+optimalloc	regex	cold	882.922	MB/s	25.3	6	higher
+optimalloc	regex	warm	891.693	MB/s	25.3	6	higher
+mailloc	regex	cold	879.249	MB/s	33.2	6	higher
+mailloc	regex	warm	882.972	MB/s	33.2	6	higher
+mimalloc	regex	cold	884.938	MB/s	51.7	6	higher
+mimalloc	regex	warm	886.973	MB/s	51.7	6	higher
+jemalloc	regex	cold	857.649	MB/s	23.0	6	higher
+jemalloc	regex	warm	864.779	MB/s	23.0	6	higher
+snmalloc	regex	cold	870.718	MB/s	28.8	6	higher
+snmalloc	regex	warm	876.052	MB/s	28.8	6	higher
+rpmalloc	regex	cold	873.531	MB/s	27.7	6	higher
+rpmalloc	regex	warm	881.125	MB/s	27.7	6	higher
+system	regex	cold	848.425	MB/s	18.2	6	higher
+system	regex	warm	853.025	MB/s	18.2	6	higher
+mailloc	syn	cold	7.778	MB/s	76.0	6	higher
+mailloc	syn	warm	7.839	MB/s	76.0	6	higher
+mimalloc	syn	cold	7.242	MB/s	109.4	6	higher
+mimalloc	syn	warm	7.207	MB/s	109.4	6	higher
+jemalloc	syn	cold	6.491	MB/s	105.5	6	higher
+jemalloc	syn	warm	6.571	MB/s	105.5	6	higher
+snmalloc	syn	cold	6.782	MB/s	87.0	6	higher
+snmalloc	syn	warm	6.977	MB/s	87.0	6	higher
+rpmalloc	syn	cold	6.810	MB/s	86.3	6	higher
+rpmalloc	syn	warm	6.895	MB/s	86.3	6	higher
+system	syn	cold	5.500	MB/s	65.0	6	higher
+system	syn	warm	5.475	MB/s	65.0	6	higher
+optimalloc	syn	cold	7.778	MB/s	69.2	6	higher
+optimalloc	syn	warm	7.891	MB/s	69.2	6	higher
+mimalloc	http	cold	83.177	kreq/s	15.7	6	higher
+mimalloc	http	warm	83.465	kreq/s	15.7	6	higher
+jemalloc	http	cold	83.545	kreq/s	6.6	6	higher
+jemalloc	http	warm	83.124	kreq/s	6.6	6	higher
+snmalloc	http	cold	81.912	kreq/s	11.6	6	higher
+snmalloc	http	warm	84.283	kreq/s	11.6	6	higher
+rpmalloc	http	cold	85.094	kreq/s	7.6	6	higher
+rpmalloc	http	warm	85.920	kreq/s	7.6	6	higher
+system	http	cold	81.518	kreq/s	5.5	6	higher
+system	http	warm	81.226	kreq/s	5.5	6	higher
+optimalloc	http	cold	81.908	kreq/s	9.2	6	higher
+optimalloc	http	warm	84.889	kreq/s	9.2	6	higher
+mailloc	http	cold	83.203	kreq/s	9.9	6	higher
+mailloc	http	warm	85.147	kreq/s	9.9	6	higher
+jemalloc	tokio channels	cold	2.729	Mmsg/s	6.9	6	higher
+jemalloc	tokio channels	warm	2.763	Mmsg/s	6.9	6	higher
+snmalloc	tokio channels	cold	2.729	Mmsg/s	11.9	6	higher
+snmalloc	tokio channels	warm	2.802	Mmsg/s	11.9	6	higher
+rpmalloc	tokio channels	cold	2.646	Mmsg/s	7.3	6	higher
+rpmalloc	tokio channels	warm	2.698	Mmsg/s	7.3	6	higher
+system	tokio channels	cold	1.778	Mmsg/s	5.5	6	higher
+system	tokio channels	warm	1.790	Mmsg/s	5.5	6	higher
+optimalloc	tokio channels	cold	2.794	Mmsg/s	10.3	6	higher
+optimalloc	tokio channels	warm	2.846	Mmsg/s	10.3	6	higher
+mailloc	tokio channels	cold	2.840	Mmsg/s	10.5	6	higher
+mailloc	tokio channels	warm	2.893	Mmsg/s	10.5	6	higher
+mimalloc	tokio channels	cold	2.423	Mmsg/s	13.6	6	higher
+mimalloc	tokio channels	warm	2.437	Mmsg/s	13.6	6	higher
+snmalloc	kv store	cold	73090.221	ops/s	1050.9	6	higher
+snmalloc	kv store	warm	71525.942	ops/s	1050.9	6	higher
+rpmalloc	kv store	cold	72307.135	ops/s	615.5	6	higher
+rpmalloc	kv store	warm	77459.014	ops/s	615.5	6	higher
+system	kv store	cold	60185.375	ops/s	532.0	6	higher
+system	kv store	warm	71077.237	ops/s	532.0	6	higher
+optimalloc	kv store	cold	77993.345	ops/s	579.6	6	higher
+optimalloc	kv store	warm	72338.406	ops/s	579.6	6	higher
+mailloc	kv store	cold	76601.763	ops/s	617.6	6	higher
+mailloc	kv store	warm	76904.250	ops/s	617.6	6	higher
+mimalloc	kv store	cold	74805.874	ops/s	721.9	6	higher
+mimalloc	kv store	warm	75568.910	ops/s	721.9	6	higher
+jemalloc	kv store	cold	65722.421	ops/s	1004.1	6	higher
+jemalloc	kv store	warm	71479.707	ops/s	1004.1	6	higher
+rpmalloc	http many	cold	54695.577	req/s	55.9	6	higher
+rpmalloc	http many	warm	55571.787	req/s	55.9	6	higher
+rpmalloc	http many	p99	8864.000	us	55.9	6	higher
+system	http many	cold	44161.460	req/s	21.6	6	higher
+system	http many	warm	45498.437	req/s	21.6	6	higher
+system	http many	p99	11109.000	us	21.6	6	higher
+optimalloc	http many	cold	58351.470	req/s	30.7	6	higher
+optimalloc	http many	warm	58754.705	req/s	30.7	6	higher
+optimalloc	http many	p99	8542.000	us	30.7	6	higher
+mailloc	http many	cold	53669.523	req/s	41.4	6	higher
+mailloc	http many	warm	45344.335	req/s	41.4	6	higher
+mailloc	http many	p99	14096.000	us	41.4	6	higher
+mimalloc	http many	cold	53549.206	req/s	35.7	6	higher
+mimalloc	http many	warm	54317.783	req/s	35.7	6	higher
+mimalloc	http many	p99	9413.000	us	35.7	6	higher
+jemalloc	http many	cold	57406.640	req/s	23.5	6	higher
+jemalloc	http many	warm	57756.761	req/s	23.5	6	higher
+jemalloc	http many	p99	8691.000	us	23.5	6	higher
+snmalloc	http many	cold	56796.731	req/s	30.7	6	higher
+snmalloc	http many	warm	57193.110	req/s	30.7	6	higher
+snmalloc	http many	p99	8792.000	us	30.7	6	higher
+system	rayon	cold	565030.881	records/s	1335.8	6	higher
+system	rayon	warm	715808.905	records/s	1335.8	6	higher
+optimalloc	rayon	cold	1041454.384	records/s	1192.7	6	higher
+optimalloc	rayon	warm	1094905.387	records/s	1192.7	6	higher
+mailloc	rayon	cold	1441427.926	records/s	1254.4	6	higher
+mailloc	rayon	warm	1449551.532	records/s	1254.4	6	higher
+mimalloc	rayon	cold	808484.242	records/s	1269.7	6	higher
+mimalloc	rayon	warm	850527.179	records/s	1269.7	6	higher
+jemalloc	rayon	cold	824935.804	records/s	1161.1	6	higher
+jemalloc	rayon	warm	918210.415	records/s	1161.1	6	higher
+snmalloc	rayon	cold	937622.117	records/s	1285.1	6	higher
+snmalloc	rayon	warm	984493.917	records/s	1285.1	6	higher
+rpmalloc	rayon	cold	1007130.986	records/s	1354.1	6	higher
+rpmalloc	rayon	warm	978827.393	records/s	1354.1	6	higher
+optimalloc	json	cold	128.169	MB/s	62.1	7	higher
+optimalloc	json	warm	127.995	MB/s	62.1	7	higher
+mailloc	json	cold	134.580	MB/s	64.7	7	higher
+mailloc	json	warm	139.038	MB/s	64.7	7	higher
+mimalloc	json	cold	122.000	MB/s	93.7	7	higher
+mimalloc	json	warm	126.063	MB/s	93.7	7	higher
+jemalloc	json	cold	117.151	MB/s	59.2	7	higher
+jemalloc	json	warm	112.879	MB/s	59.2	7	higher
+snmalloc	json	cold	122.249	MB/s	65.8	7	higher
+snmalloc	json	warm	125.921	MB/s	65.8	7	higher
+rpmalloc	json	cold	121.902	MB/s	60.4	7	higher
+rpmalloc	json	warm	124.565	MB/s	60.4	7	higher
+system	json	cold	96.132	MB/s	60.7	7	higher
+system	json	warm	94.603	MB/s	60.7	7	higher
+mailloc	regex	cold	878.183	MB/s	33.2	7	higher
+mailloc	regex	warm	886.130	MB/s	33.2	7	higher
+mimalloc	regex	cold	872.334	MB/s	51.8	7	higher
+mimalloc	regex	warm	880.153	MB/s	51.8	7	higher
+jemalloc	regex	cold	857.250	MB/s	22.3	7	higher
+jemalloc	regex	warm	864.631	MB/s	22.3	7	higher
+snmalloc	regex	cold	870.989	MB/s	28.6	7	higher
+snmalloc	regex	warm	880.340	MB/s	28.6	7	higher
+rpmalloc	regex	cold	869.043	MB/s	27.5	7	higher
+rpmalloc	regex	warm	876.838	MB/s	27.5	7	higher
+system	regex	cold	841.320	MB/s	18.3	7	higher
+system	regex	warm	829.666	MB/s	18.3	7	higher
+optimalloc	regex	cold	857.968	MB/s	25.4	7	higher
+optimalloc	regex	warm	876.756	MB/s	25.4	7	higher
+mimalloc	syn	cold	7.055	MB/s	109.5	7	higher
+mimalloc	syn	warm	7.138	MB/s	109.5	7	higher
+jemalloc	syn	cold	6.380	MB/s	92.6	7	higher
+jemalloc	syn	warm	6.448	MB/s	92.6	7	higher
+snmalloc	syn	cold	6.733	MB/s	79.1	7	higher
+snmalloc	syn	warm	6.885	MB/s	79.1	7	higher
+rpmalloc	syn	cold	6.748	MB/s	86.1	7	higher
+rpmalloc	syn	warm	6.951	MB/s	86.1	7	higher
+system	syn	cold	5.401	MB/s	65.1	7	higher
+system	syn	warm	5.571	MB/s	65.1	7	higher
+optimalloc	syn	cold	7.682	MB/s	69.2	7	higher
+optimalloc	syn	warm	7.747	MB/s	69.2	7	higher
+mailloc	syn	cold	7.548	MB/s	76.2	7	higher
+mailloc	syn	warm	7.571	MB/s	76.2	7	higher
+jemalloc	http	cold	83.840	kreq/s	7.0	7	higher
+jemalloc	http	warm	84.741	kreq/s	7.0	7	higher
+snmalloc	http	cold	81.538	kreq/s	11.6	7	higher
+snmalloc	http	warm	83.341	kreq/s	11.6	7	higher
+rpmalloc	http	cold	82.993	kreq/s	7.6	7	higher
+rpmalloc	http	warm	83.585	kreq/s	7.6	7	higher
+system	http	cold	82.101	kreq/s	5.6	7	higher
+system	http	warm	81.996	kreq/s	5.6	7	higher
+optimalloc	http	cold	82.335	kreq/s	9.3	7	higher
+optimalloc	http	warm	84.240	kreq/s	9.3	7	higher
+mailloc	http	cold	83.711	kreq/s	10.0	7	higher
+mailloc	http	warm	83.949	kreq/s	10.0	7	higher
+mimalloc	http	cold	82.998	kreq/s	15.6	7	higher
+mimalloc	http	warm	84.500	kreq/s	15.6	7	higher
+snmalloc	tokio channels	cold	2.746	Mmsg/s	12.0	7	higher
+snmalloc	tokio channels	warm	2.801	Mmsg/s	12.0	7	higher
+rpmalloc	tokio channels	cold	2.631	Mmsg/s	7.2	7	higher
+rpmalloc	tokio channels	warm	2.641	Mmsg/s	7.2	7	higher
+system	tokio channels	cold	1.872	Mmsg/s	5.2	7	higher
+system	tokio channels	warm	1.783	Mmsg/s	5.2	7	higher
+optimalloc	tokio channels	cold	2.784	Mmsg/s	9.8	7	higher
+optimalloc	tokio channels	warm	2.817	Mmsg/s	9.8	7	higher
+mailloc	tokio channels	cold	2.873	Mmsg/s	13.7	7	higher
+mailloc	tokio channels	warm	2.848	Mmsg/s	13.7	7	higher
+mimalloc	tokio channels	cold	2.404	Mmsg/s	13.6	7	higher
+mimalloc	tokio channels	warm	2.421	Mmsg/s	13.6	7	higher
+jemalloc	tokio channels	cold	2.708	Mmsg/s	7.5	7	higher
+jemalloc	tokio channels	warm	2.719	Mmsg/s	7.5	7	higher
+rpmalloc	kv store	cold	72149.398	ops/s	611.9	7	higher
+rpmalloc	kv store	warm	74694.690	ops/s	611.9	7	higher
+system	kv store	cold	62607.657	ops/s	533.2	7	higher
+system	kv store	warm	71617.420	ops/s	533.2	7	higher
+optimalloc	kv store	cold	78081.583	ops/s	579.3	7	higher
+optimalloc	kv store	warm	72700.962	ops/s	579.3	7	higher
+mailloc	kv store	cold	78454.970	ops/s	616.8	7	higher
+mailloc	kv store	warm	78106.759	ops/s	616.8	7	higher
+mimalloc	kv store	cold	76787.740	ops/s	723.8	7	higher
+mimalloc	kv store	warm	76714.559	ops/s	723.8	7	higher
+jemalloc	kv store	cold	67621.838	ops/s	784.5	7	higher
+jemalloc	kv store	warm	71262.476	ops/s	784.5	7	higher
+snmalloc	kv store	cold	70324.513	ops/s	1051.1	7	higher
+snmalloc	kv store	warm	70900.697	ops/s	1051.1	7	higher
+system	http many	cold	47518.774	req/s	21.7	7	higher
+system	http many	warm	47384.139	req/s	21.7	7	higher
+system	http many	p99	10617.000	us	21.7	7	higher
+optimalloc	http many	cold	61082.929	req/s	29.8	7	higher
+optimalloc	http many	warm	61745.769	req/s	29.8	7	higher
+optimalloc	http many	p99	8099.000	us	29.8	7	higher
+mailloc	http many	cold	60823.332	req/s	38.8	7	higher
+mailloc	http many	warm	60901.709	req/s	38.8	7	higher
+mailloc	http many	p99	8279.000	us	38.8	7	higher
+mimalloc	http many	cold	56402.516	req/s	35.6	7	higher
+mimalloc	http many	warm	50446.558	req/s	35.6	7	higher
+mimalloc	http many	p99	12414.000	us	35.6	7	higher
+jemalloc	http many	cold	59255.915	req/s	23.5	7	higher
+jemalloc	http many	warm	57840.943	req/s	23.5	7	higher
+jemalloc	http many	p99	8751.000	us	23.5	7	higher
+snmalloc	http many	cold	58746.535	req/s	30.8	7	higher
+snmalloc	http many	warm	58551.151	req/s	30.8	7	higher
+snmalloc	http many	p99	8481.000	us	30.8	7	higher
+rpmalloc	http many	cold	58928.193	req/s	52.8	7	higher
+rpmalloc	http many	warm	58937.412	req/s	52.8	7	higher
+rpmalloc	http many	p99	8619.000	us	52.8	7	higher
+optimalloc	rayon	cold	1036023.785	records/s	1194.9	7	higher
+optimalloc	rayon	warm	1113167.204	records/s	1194.9	7	higher
+mailloc	rayon	cold	1436094.444	records/s	1254.3	7	higher
+mailloc	rayon	warm	1429325.170	records/s	1254.3	7	higher
+mimalloc	rayon	cold	772310.366	records/s	1265.9	7	higher
+mimalloc	rayon	warm	807407.984	records/s	1265.9	7	higher
+jemalloc	rayon	cold	800872.712	records/s	1157.3	7	higher
+jemalloc	rayon	warm	872930.787	records/s	1157.3	7	higher
+snmalloc	rayon	cold	926371.201	records/s	1283.8	7	higher
+snmalloc	rayon	warm	934753.371	records/s	1283.8	7	higher
+rpmalloc	rayon	cold	972640.456	records/s	1379.7	7	higher
+rpmalloc	rayon	warm	991961.459	records/s	1379.7	7	higher
+system	rayon	cold	618496.389	records/s	1334.6	7	higher
+system	rayon	warm	741765.709	records/s	1334.6	7	higher
+mailloc	json	cold	130.336	MB/s	64.5	8	higher
+mailloc	json	warm	132.685	MB/s	64.5	8	higher
+mimalloc	json	cold	110.168	MB/s	93.7	8	higher
+mimalloc	json	warm	110.484	MB/s	93.7	8	higher
+jemalloc	json	cold	108.815	MB/s	60.6	8	higher
+jemalloc	json	warm	111.538	MB/s	60.6	8	higher
+snmalloc	json	cold	115.210	MB/s	65.6	8	higher
+snmalloc	json	warm	120.665	MB/s	65.6	8	higher
+rpmalloc	json	cold	114.001	MB/s	60.3	8	higher
+rpmalloc	json	warm	115.892	MB/s	60.3	8	higher
+system	json	cold	90.444	MB/s	60.8	8	higher
+system	json	warm	91.606	MB/s	60.8	8	higher
+optimalloc	json	cold	126.446	MB/s	62.1	8	higher
+optimalloc	json	warm	126.458	MB/s	62.1	8	higher
+mimalloc	regex	cold	875.623	MB/s	51.8	8	higher
+mimalloc	regex	warm	865.801	MB/s	51.8	8	higher
+jemalloc	regex	cold	844.127	MB/s	22.5	8	higher
+jemalloc	regex	warm	857.776	MB/s	22.5	8	higher
+snmalloc	regex	cold	865.774	MB/s	28.7	8	higher
+snmalloc	regex	warm	874.235	MB/s	28.7	8	higher
+rpmalloc	regex	cold	855.256	MB/s	27.8	8	higher
+rpmalloc	regex	warm	859.765	MB/s	27.8	8	higher
+system	regex	cold	835.316	MB/s	18.3	8	higher
+system	regex	warm	826.496	MB/s	18.3	8	higher
+optimalloc	regex	cold	861.242	MB/s	25.3	8	higher
+optimalloc	regex	warm	861.072	MB/s	25.3	8	higher
+mailloc	regex	cold	873.351	MB/s	33.3	8	higher
+mailloc	regex	warm	877.198	MB/s	33.3	8	higher
+jemalloc	syn	cold	6.330	MB/s	107.3	8	higher
+jemalloc	syn	warm	6.425	MB/s	107.3	8	higher
+snmalloc	syn	cold	6.477	MB/s	79.1	8	higher
+snmalloc	syn	warm	6.735	MB/s	79.1	8	higher
+rpmalloc	syn	cold	6.644	MB/s	86.2	8	higher
+rpmalloc	syn	warm	6.803	MB/s	86.2	8	higher
+system	syn	cold	5.331	MB/s	65.0	8	higher
+system	syn	warm	5.419	MB/s	65.0	8	higher
+optimalloc	syn	cold	7.714	MB/s	69.1	8	higher
+optimalloc	syn	warm	7.818	MB/s	69.1	8	higher
+mailloc	syn	cold	7.563	MB/s	76.0	8	higher
+mailloc	syn	warm	7.576	MB/s	76.0	8	higher
+mimalloc	syn	cold	6.764	MB/s	109.5	8	higher
+mimalloc	syn	warm	6.767	MB/s	109.5	8	higher
+snmalloc	http	cold	81.531	kreq/s	11.6	8	higher
+snmalloc	http	warm	83.775	kreq/s	11.6	8	higher
+rpmalloc	http	cold	83.425	kreq/s	7.7	8	higher
+rpmalloc	http	warm	83.371	kreq/s	7.7	8	higher
+system	http	cold	81.453	kreq/s	5.6	8	higher
+system	http	warm	82.173	kreq/s	5.6	8	higher
+optimalloc	http	cold	82.439	kreq/s	9.0	8	higher
+optimalloc	http	warm	84.823	kreq/s	9.0	8	higher
+mailloc	http	cold	83.912	kreq/s	9.8	8	higher
+mailloc	http	warm	85.217	kreq/s	9.8	8	higher
+mimalloc	http	cold	81.565	kreq/s	15.6	8	higher
+mimalloc	http	warm	84.320	kreq/s	15.6	8	higher
+jemalloc	http	cold	83.699	kreq/s	6.7	8	higher
+jemalloc	http	warm	83.622	kreq/s	6.7	8	higher
+rpmalloc	tokio channels	cold	2.650	Mmsg/s	7.5	8	higher
+rpmalloc	tokio channels	warm	2.647	Mmsg/s	7.5	8	higher
+system	tokio channels	cold	1.786	Mmsg/s	5.5	8	higher
+system	tokio channels	warm	1.808	Mmsg/s	5.5	8	higher
+optimalloc	tokio channels	cold	2.787	Mmsg/s	10.0	8	higher
+optimalloc	tokio channels	warm	2.823	Mmsg/s	10.0	8	higher
+mailloc	tokio channels	cold	2.858	Mmsg/s	10.6	8	higher
+mailloc	tokio channels	warm	2.869	Mmsg/s	10.6	8	higher
+mimalloc	tokio channels	cold	2.429	Mmsg/s	13.6	8	higher
+mimalloc	tokio channels	warm	2.404	Mmsg/s	13.6	8	higher
+jemalloc	tokio channels	cold	2.714	Mmsg/s	7.1	8	higher
+jemalloc	tokio channels	warm	2.719	Mmsg/s	7.1	8	higher
+snmalloc	tokio channels	cold	2.766	Mmsg/s	12.0	8	higher
+snmalloc	tokio channels	warm	2.792	Mmsg/s	12.0	8	higher
+system	kv store	cold	63625.942	ops/s	532.7	8	higher
+system	kv store	warm	74837.773	ops/s	532.7	8	higher
+optimalloc	kv store	cold	77918.603	ops/s	581.9	8	higher
+optimalloc	kv store	warm	75526.976	ops/s	581.9	8	higher
+mailloc	kv store	cold	77960.668	ops/s	617.0	8	higher
+mailloc	kv store	warm	78468.289	ops/s	617.0	8	higher
+mimalloc	kv store	cold	77840.597	ops/s	726.0	8	higher
+mimalloc	kv store	warm	76756.102	ops/s	726.0	8	higher
+jemalloc	kv store	cold	66803.341	ops/s	1217.0	8	higher
+jemalloc	kv store	warm	68466.157	ops/s	1217.0	8	higher
+snmalloc	kv store	cold	69760.873	ops/s	1050.1	8	higher
+snmalloc	kv store	warm	71407.733	ops/s	1050.1	8	higher
+rpmalloc	kv store	cold	72331.915	ops/s	615.7	8	higher
+rpmalloc	kv store	warm	76314.278	ops/s	615.7	8	higher
+optimalloc	http many	cold	60576.417	req/s	30.5	8	higher
+optimalloc	http many	warm	59266.608	req/s	30.5	8	higher
+optimalloc	http many	p99	8475.000	us	30.5	8	higher
+mailloc	http many	cold	56477.048	req/s	39.3	8	higher
+mailloc	http many	warm	56891.378	req/s	39.3	8	higher
+mailloc	http many	p99	8842.000	us	39.3	8	higher
+mimalloc	http many	cold	53840.598	req/s	35.8	8	higher
+mimalloc	http many	warm	51932.393	req/s	35.8	8	higher
+mimalloc	http many	p99	9803.000	us	35.8	8	higher
+jemalloc	http many	cold	55982.956	req/s	23.5	8	higher
+jemalloc	http many	warm	43213.501	req/s	23.5	8	higher
+jemalloc	http many	p99	14982.000	us	23.5	8	higher
+snmalloc	http many	cold	55666.445	req/s	31.4	8	higher
+snmalloc	http many	warm	55612.161	req/s	31.4	8	higher
+snmalloc	http many	p99	9148.000	us	31.4	8	higher
+rpmalloc	http many	cold	55983.764	req/s	56.8	8	higher
+rpmalloc	http many	warm	55650.672	req/s	56.8	8	higher
+rpmalloc	http many	p99	8989.000	us	56.8	8	higher
+system	http many	cold	44051.844	req/s	21.8	8	higher
+system	http many	warm	43165.274	req/s	21.8	8	higher
+system	http many	p99	11592.000	us	21.8	8	higher
+mailloc	rayon	cold	1349120.776	records/s	1251.1	8	higher
+mailloc	rayon	warm	1367121.247	records/s	1251.1	8	higher
+mimalloc	rayon	cold	686730.779	records/s	1287.7	8	higher
+mimalloc	rayon	warm	718227.865	records/s	1287.7	8	higher
+jemalloc	rayon	cold	733845.861	records/s	1160.7	8	higher
+jemalloc	rayon	warm	801895.148	records/s	1160.7	8	higher
+snmalloc	rayon	cold	835171.455	records/s	1284.8	8	higher
+snmalloc	rayon	warm	818712.970	records/s	1284.8	8	higher
+rpmalloc	rayon	cold	870755.430	records/s	1330.6	8	higher
+rpmalloc	rayon	warm	819586.820	records/s	1330.6	8	higher
+system	rayon	cold	546974.569	records/s	1327.3	8	higher
+system	rayon	warm	675452.752	records/s	1327.3	8	higher
+optimalloc	rayon	cold	969224.486	records/s	1196.2	8	higher
+optimalloc	rayon	warm	1053671.918	records/s	1196.2	8	higher
+mimalloc	json	cold	106.140	MB/s	93.5	9	higher
+mimalloc	json	warm	97.726	MB/s	93.5	9	higher
+jemalloc	json	cold	104.278	MB/s	58.5	9	higher
+jemalloc	json	warm	107.801	MB/s	58.5	9	higher
+snmalloc	json	cold	112.196	MB/s	66.0	9	higher
+snmalloc	json	warm	115.147	MB/s	66.0	9	higher
+rpmalloc	json	cold	111.685	MB/s	60.3	9	higher
+rpmalloc	json	warm	110.912	MB/s	60.3	9	higher
+system	json	cold	87.170	MB/s	60.8	9	higher
+system	json	warm	92.228	MB/s	60.8	9	higher
+optimalloc	json	cold	128.452	MB/s	62.0	9	higher
+optimalloc	json	warm	129.212	MB/s	62.0	9	higher
+mailloc	json	cold	133.044	MB/s	64.6	9	higher
+mailloc	json	warm	133.379	MB/s	64.6	9	higher
+jemalloc	regex	cold	849.553	MB/s	22.8	9	higher
+jemalloc	regex	warm	857.957	MB/s	22.8	9	higher
+snmalloc	regex	cold	861.172	MB/s	28.2	9	higher
+snmalloc	regex	warm	875.235	MB/s	28.2	9	higher
+rpmalloc	regex	cold	859.139	MB/s	27.7	9	higher
+rpmalloc	regex	warm	874.104	MB/s	27.7	9	higher
+system	regex	cold	784.130	MB/s	18.2	9	higher
+system	regex	warm	676.465	MB/s	18.2	9	higher
+optimalloc	regex	cold	853.297	MB/s	25.2	9	higher
+optimalloc	regex	warm	881.849	MB/s	25.2	9	higher
+mailloc	regex	cold	875.517	MB/s	33.3	9	higher
+mailloc	regex	warm	882.176	MB/s	33.3	9	higher
+mimalloc	regex	cold	871.580	MB/s	51.7	9	higher
+mimalloc	regex	warm	870.310	MB/s	51.7	9	higher
+snmalloc	syn	cold	6.637	MB/s	79.0	9	higher
+snmalloc	syn	warm	6.813	MB/s	79.0	9	higher
+rpmalloc	syn	cold	6.637	MB/s	86.2	9	higher
+rpmalloc	syn	warm	6.739	MB/s	86.2	9	higher
+system	syn	cold	5.152	MB/s	65.0	9	higher
+system	syn	warm	5.328	MB/s	65.0	9	higher
+optimalloc	syn	cold	7.621	MB/s	69.1	9	higher
+optimalloc	syn	warm	7.739	MB/s	69.1	9	higher
+mailloc	syn	cold	7.485	MB/s	75.8	9	higher
+mailloc	syn	warm	7.512	MB/s	75.8	9	higher
+mimalloc	syn	cold	6.932	MB/s	109.5	9	higher
+mimalloc	syn	warm	6.892	MB/s	109.5	9	higher
+jemalloc	syn	cold	6.320	MB/s	89.6	9	higher
+jemalloc	syn	warm	6.453	MB/s	89.6	9	higher
+rpmalloc	http	cold	84.196	kreq/s	7.5	9	higher
+rpmalloc	http	warm	84.826	kreq/s	7.5	9	higher
+system	http	cold	81.584	kreq/s	5.5	9	higher
+system	http	warm	81.501	kreq/s	5.5	9	higher
+optimalloc	http	cold	83.025	kreq/s	9.1	9	higher
+optimalloc	http	warm	85.758	kreq/s	9.1	9	higher
+mailloc	http	cold	84.743	kreq/s	9.6	9	higher
+mailloc	http	warm	86.266	kreq/s	9.6	9	higher
+mimalloc	http	cold	83.228	kreq/s	15.8	9	higher
+mimalloc	http	warm	85.009	kreq/s	15.8	9	higher
+jemalloc	http	cold	84.440	kreq/s	6.5	9	higher
+jemalloc	http	warm	83.627	kreq/s	6.5	9	higher
+snmalloc	http	cold	82.018	kreq/s	11.6	9	higher
+snmalloc	http	warm	83.687	kreq/s	11.6	9	higher
+system	tokio channels	cold	1.801	Mmsg/s	5.4	9	higher
+system	tokio channels	warm	1.801	Mmsg/s	5.4	9	higher
+optimalloc	tokio channels	cold	2.811	Mmsg/s	10.1	9	higher
+optimalloc	tokio channels	warm	2.841	Mmsg/s	10.1	9	higher
+mailloc	tokio channels	cold	2.788	Mmsg/s	13.9	9	higher
+mailloc	tokio channels	warm	2.864	Mmsg/s	13.9	9	higher
+mimalloc	tokio channels	cold	2.431	Mmsg/s	13.6	9	higher
+mimalloc	tokio channels	warm	2.401	Mmsg/s	13.6	9	higher
+jemalloc	tokio channels	cold	2.706	Mmsg/s	7.1	9	higher
+jemalloc	tokio channels	warm	2.732	Mmsg/s	7.1	9	higher
+snmalloc	tokio channels	cold	2.764	Mmsg/s	12.1	9	higher
+snmalloc	tokio channels	warm	2.790	Mmsg/s	12.1	9	higher
+rpmalloc	tokio channels	cold	2.622	Mmsg/s	7.2	9	higher
+rpmalloc	tokio channels	warm	2.689	Mmsg/s	7.2	9	higher
+optimalloc	kv store	cold	75624.818	ops/s	581.2	9	higher
+optimalloc	kv store	warm	71884.605	ops/s	581.2	9	higher
+mailloc	kv store	cold	76750.997	ops/s	617.9	9	higher
+mailloc	kv store	warm	75138.790	ops/s	617.9	9	higher
+mimalloc	kv store	cold	75885.257	ops/s	725.9	9	higher
+mimalloc	kv store	warm	74845.510	ops/s	725.9	9	higher
+jemalloc	kv store	cold	67518.299	ops/s	732.6	9	higher
+jemalloc	kv store	warm	72327.061	ops/s	732.6	9	higher
+snmalloc	kv store	cold	69069.127	ops/s	1049.7	9	higher
+snmalloc	kv store	warm	68484.936	ops/s	1049.7	9	higher
+rpmalloc	kv store	cold	70743.261	ops/s	613.7	9	higher
+rpmalloc	kv store	warm	75950.137	ops/s	613.7	9	higher
+system	kv store	cold	60946.605	ops/s	531.5	9	higher
+system	kv store	warm	72538.018	ops/s	531.5	9	higher
+mailloc	http many	cold	55620.950	req/s	40.5	9	higher
+mailloc	http many	warm	60647.978	req/s	40.5	9	higher
+mailloc	http many	p99	8404.000	us	40.5	9	higher
+mimalloc	http many	cold	55230.378	req/s	37.6	9	higher
+mimalloc	http many	warm	53289.086	req/s	37.6	9	higher
+mimalloc	http many	p99	9396.000	us	37.6	9	higher
+jemalloc	http many	cold	57057.004	req/s	23.3	9	higher
+jemalloc	http many	warm	58437.376	req/s	23.3	9	higher
+jemalloc	http many	p99	8741.000	us	23.3	9	higher
+snmalloc	http many	cold	44030.085	req/s	33.1	9	higher
+snmalloc	http many	warm	56948.172	req/s	33.1	9	higher
+snmalloc	http many	p99	8935.000	us	33.1	9	higher
+rpmalloc	http many	cold	59286.516	req/s	56.3	9	higher
+rpmalloc	http many	warm	58797.762	req/s	56.3	9	higher
+rpmalloc	http many	p99	8372.000	us	56.3	9	higher
+system	http many	cold	45299.382	req/s	21.2	9	higher
+system	http many	warm	45531.611	req/s	21.2	9	higher
+system	http many	p99	10932.000	us	21.2	9	higher
+optimalloc	http many	cold	61513.094	req/s	30.6	9	higher
+optimalloc	http many	warm	63142.229	req/s	30.6	9	higher
+optimalloc	http many	p99	7843.000	us	30.6	9	higher
+mimalloc	rayon	cold	778337.957	records/s	1275.8	9	higher
+mimalloc	rayon	warm	805076.145	records/s	1275.8	9	higher
+jemalloc	rayon	cold	784425.716	records/s	1166.6	9	higher
+jemalloc	rayon	warm	892942.964	records/s	1166.6	9	higher
+snmalloc	rayon	cold	957070.361	records/s	1298.2	9	higher
+snmalloc	rayon	warm	924290.845	records/s	1298.2	9	higher
+rpmalloc	rayon	cold	966285.253	records/s	1364.0	9	higher
+rpmalloc	rayon	warm	1015588.156	records/s	1364.0	9	higher
+system	rayon	cold	598844.775	records/s	1360.2	9	higher
+system	rayon	warm	746149.617	records/s	1360.2	9	higher
+optimalloc	rayon	cold	1062126.739	records/s	1199.5	9	higher
+optimalloc	rayon	warm	1179476.898	records/s	1199.5	9	higher
+mailloc	rayon	cold	1442632.997	records/s	1258.6	9	higher
+mailloc	rayon	warm	1429864.797	records/s	1258.6	9	higher
