@@ -2,7 +2,7 @@
 
 use std::alloc::{GlobalAlloc, Layout};
 use std::ptr::{NonNull, null_mut};
-use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use optimalloc::{Optimalloc, c};
 
@@ -13,9 +13,25 @@ pub struct CAllocator;
 const MAX_LARGE: usize = 1 << 30;
 const MAX_ALIGN: usize = 1 << 16;
 
+/// A block with its own mapping. `at` is 0 while the entry is free.
+struct Mapped {
+    at: AtomicUsize,
+    size: AtomicUsize,
+    align: AtomicUsize,
+}
+
 // The blocks with their own mapping. Such blocks are rare. If the table is full, the allocation
-// fails.
-static MAPPED: Mutex<[(usize, usize, usize); 1024]> = Mutex::new([(0, 0, 0); 1024]);
+// fails. There is no lock: after a fork, the child would never get one that another thread held.
+static MAPPED: [Mapped; 1024] = [const {
+    Mapped {
+        at: AtomicUsize::new(0),
+        size: AtomicUsize::new(0),
+        align: AtomicUsize::new(0),
+    }
+}; 1024];
+
+// Reserves an entry until its block is known. No block has this address.
+const RESERVED: usize = 1;
 
 fn is_mapped(layout: Layout) -> bool {
     layout.size() > MAX_LARGE || layout.align() > MAX_ALIGN
@@ -23,10 +39,12 @@ fn is_mapped(layout: Layout) -> bool {
 
 #[cold]
 fn map(layout: Layout, is_zero: bool) -> *mut u8 {
-    let Ok(mut all) = MAPPED.lock() else {
-        return null_mut();
-    };
-    let Some(place) = all.iter_mut().find(|(at, ..)| *at == 0) else {
+    let Some(entry) = MAPPED.iter().find(|entry| {
+        entry
+            .at
+            .compare_exchange(0, RESERVED, Ordering::Acquire, Ordering::Relaxed)
+            .is_ok()
+    }) else {
         return null_mut();
     };
     // SAFETY: the size is not zero.
@@ -37,24 +55,23 @@ fn map(layout: Layout, is_zero: bool) -> *mut u8 {
             Optimalloc.alloc(layout)
         }
     };
-    if !block.is_null() {
-        *place = (block.addr(), layout.size(), layout.align());
-    }
+    entry.size.store(layout.size(), Ordering::Relaxed);
+    entry.align.store(layout.align(), Ordering::Relaxed);
+    // If the allocation failed, this is 0 and frees the entry.
+    entry.at.store(block.addr(), Ordering::Release);
     block
 }
 
-/// The layout of a block with its own mapping. `None` if the block is not from this allocator.
+/// The entry and the layout of a block with its own mapping. `None` if the block is not from this
+/// allocator.
 #[cold]
-fn mapped(block: *mut u8, is_freed: bool) -> Option<Layout> {
-    let mut all = MAPPED.lock().ok()?;
-    let place = all
-        .iter_mut()
-        .find(|(at, ..)| *at == block.addr() && *at != 0)?;
-    let layout = Layout::from_size_align(place.1, place.2).ok();
-    if is_freed {
-        *place = (0, 0, 0);
-    }
-    layout
+fn mapped(block: *mut u8) -> Option<(&'static Mapped, Layout)> {
+    let entry = MAPPED
+        .iter()
+        .find(|entry| entry.at.load(Ordering::Acquire) == block.addr())?;
+    let size = entry.size.load(Ordering::Relaxed);
+    let layout = Layout::from_size_align(size, entry.align.load(Ordering::Relaxed)).ok()?;
+    Some((entry, layout))
 }
 
 impl CAllocator {
@@ -121,7 +138,7 @@ impl CAllocator {
     pub unsafe fn usable_size(&self, block: NonNull<u8>) -> Option<usize> {
         // SAFETY: `init` has initialized the allocator.
         match unsafe { c::size_of(block.as_ptr()) } {
-            0 => mapped(block.as_ptr(), false).map(|layout| layout.size()),
+            0 => mapped(block.as_ptr()).map(|(_, layout)| layout.size()),
             size => Some(size),
         }
     }
@@ -157,7 +174,9 @@ impl CAllocator {
 /// As for [`CAllocator::free_unsized`].
 #[cold]
 unsafe fn free_mapped(block: *mut u8) {
-    if let Some(layout) = mapped(block, true) {
+    if let Some((entry, layout)) = mapped(block) {
+        // First, because another thread can get the same address as soon as the memory is unmapped.
+        entry.at.store(0, Ordering::Release);
         // SAFETY: the block was allocated with this layout, and the caller guarantees that it is
         // not used again.
         unsafe { Optimalloc.dealloc(block, layout) };

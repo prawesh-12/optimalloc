@@ -374,4 +374,42 @@ mod test {
             free((&raw mut outside).cast());
         }
     }
+
+    // If a lock protected these blocks, the child could inherit it from a thread that it does not have.
+    #[test]
+    fn a_child_can_allocate_a_huge_block_while_the_parent_does() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        let is_done = AtomicBool::new(false);
+        // SAFETY: the C contract.
+        let huge = || unsafe {
+            let block = malloc(3 << 30);
+            free(block);
+            !block.is_null()
+        };
+        let failed = std::thread::scope(|scope| {
+            for _ in 0..3 {
+                scope.spawn(|| {
+                    while !is_done.load(Ordering::Relaxed) {
+                        huge();
+                    }
+                });
+            }
+            let failed = (0..200).any(|_| {
+                // SAFETY: the child only allocates and exits. `alarm` ends it if it hangs.
+                unsafe {
+                    let child = libc::fork();
+                    if child == 0 {
+                        libc::alarm(2);
+                        libc::_exit(c_int::from(!huge()));
+                    }
+                    let mut status = 0;
+                    libc::waitpid(child, &raw mut status, 0);
+                    status != 0
+                }
+            });
+            is_done.store(true, Ordering::Relaxed);
+            failed
+        });
+        assert!(!failed);
+    }
 }
