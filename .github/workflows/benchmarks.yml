@@ -1,14 +1,14 @@
 name: Benchmarks
 
-# Started by hand: Actions, Benchmarks, "Run workflow". The tables stand on the page of the run when it is done.
+# Started manually. The results are in the summary of the run.
 on:
   workflow_dispatch:
     inputs:
       rounds:
-        description: Rounds. 10 is what we publish, 2 gives a first look
+        description: Rounds (the published results use 10)
         default: "10"
       parts:
-        description: Which parts, as a list
+        description: Parts, as a JSON list
         default: '["rust-programs", "small-tests", "c-programs", "frame"]'
 
 permissions:
@@ -29,11 +29,11 @@ jobs:
           sudo apt-get install -qy --no-install-recommends autoconf clang cmake ghostscript ninja-build patch python3 time unzip wget
           rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
       - run: ./bench/setup.sh ${{ matrix.part }}
-      # All allocators take turns on the same machine, so they can be compared, whatever machine this is.
+      # One job runs all allocators, so that they are compared on the same machine.
       - run: ./bench/run.sh ${{ matrix.part }}
         env:
           ROUNDS: ${{ inputs.rounds }}
-          # Not on top of the results in the repository, which are from another machine.
+          # The results in the repository are from another machine.
           FRESH: 1
       - uses: actions/upload-artifact@v7
         if: always()

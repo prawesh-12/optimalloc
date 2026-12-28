@@ -1,16 +1,15 @@
 #!/bin/sh
-# setup.sh [small-tests | rust-programs | c-programs | frame]...
-# Fetches and builds what these parts of the benchmarks need, or all of them without a name: the suites and the other
-# allocators, each at a fixed version. Nothing is installed on your system. All parts take about 2 GB and, on a laptop,
-# 10 minutes.
+# Usage: setup.sh [small-tests | rust-programs | c-programs | frame]...
+# Downloads and builds the suites and allocators for the given parts of the benchmarks, or for all of them. All versions
+# are fixed. This takes about 10 minutes and 2 GB, and installs nothing on your system.
 #
-# All of it goes to $WORK. Its path must have no space, as the build of jemalloc and LD_PRELOAD can't handle one.
+# Everything goes to $WORK. Its path must not contain a space, because LD_PRELOAD and the build of jemalloc do not support it.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 WORK=${WORK:-$HOME/.cache/optimalloc-bench}
 JOBS=${JOBS:-4}
 export CARGO_BUILD_JOBS="$JOBS"
-case "$WORK" in *" "*) echo "WORK must not have a space: $WORK"; exit 1 ;; esac
+case "$WORK" in *" "*) echo "WORK must not contain a space: $WORK"; exit 1 ;; esac
 
 [ $# -gt 0 ] || set -- small-tests rust-programs c-programs frame
 needs_rust="" needs_c="" needs_programs=""
@@ -34,7 +33,7 @@ done
 mkdir -p "$WORK/lib" "$WORK/log" "$WORK/bin"
 cd "$WORK"
 
-# again COMMAND...: up to five times, as a server may be busy for a moment
+# again COMMAND...: tries up to five times, because downloads can fail temporarily
 again() {
     for wait in 5 15 30 60 0; do
         "$@" && return
@@ -52,14 +51,14 @@ fetch() {
 download() {
     echo "$2  $1" | sha256sum -c --status > /dev/null 2>&1 && return
     again wget -q --timeout=30 -O "$1" "$3"
-    echo "$2  $1" | sha256sum -c --status || { echo "$3 is not the file it was"; exit 1; }
+    echo "$2  $1" | sha256sum -c --status || { echo "The checksum of $3 has changed"; exit 1; }
 }
-# step NAME COMMAND...: once, with its output in a log
+# step NAME COMMAND...: runs a build step once and writes its output to a log
 step() {
     name=$1; shift
     [ -e "log/$name.done" ] && return
     echo "building $name"
-    # On its own with `&`, as `sh` goes on after an error in a function that stands before `||`.
+    # In the background, because `set -e` has no effect in a command that is followed by `||`.
     (set -e; "$@") > "log/$name.txt" 2>&1 &
     wait $! || { tail -20 "log/$name.txt"; echo "$name failed, see $WORK/log/$name.txt"; exit 1; }
     touch "log/$name.done"
@@ -85,7 +84,7 @@ if [ -n "$needs_programs" ]; then
     download programs/bench/shbench/SH8BENCH.zip 12a8e75248c9dcbfee28245c12bc937a16ef56ec9cbfab88d0e348271667726f http://www.microquill.com/smartheap/SH8BENCH.zip
 fi
 
-# Two of the programs come as archives with patches for them in mimalloc-bench.
+# Two programs are downloaded as archives, and mimalloc-bench has patches for them.
 shbench() (
     cd programs/bench/shbench
     unzip -qo bench.zip; unzip -qo SH8BENCH.zip
@@ -99,7 +98,7 @@ mimalloc() ( cd $E/mi && cmake -B out/release -DMI_BUILD_TESTS=OFF && cmake --bu
 jemalloc() ( cd $E/je && ./autogen.sh && ./configure && make -j "$JOBS" build_lib_shared && cp lib/libjemalloc.so "$WORK/lib/" )
 snmalloc() ( mkdir -p $E/sn/release && cd $E/sn/release && CXX=clang++ cmake -G Ninja .. -DCMAKE_BUILD_TYPE=Release -DSNMALLOC_BUILD_TESTING=OFF && ninja -j "$JOBS" snmallocshim && cp libsnmallocshim.so "$WORK/lib/libsnmalloc.so" )
 rpmalloc() ( cd $E/rp && python3 configure.py && ninja -j "$JOBS" && cp bin/linux/release/x86-64/librpmalloc.so "$WORK/lib/" )
-# With the flags of its own build recipe.
+# These flags are from mailloc's own build instructions.
 mailloc() ( cd suites && RUSTC_BOOTSTRAP=1 RUSTFLAGS="-Z tls-model=initial-exec -C panic=abort -C llvm-args=-align-all-functions=6 --cfg commonware_stability_ALPHA" \
     cargo build -p commonware-allocator-mailloc-cabi --profile mailloc --target-dir "$WORK/target/c" && cp "$WORK/target/c/mailloc/libmailloc_c.so" "$WORK/lib/libmailloc.so" )
 patches() (
@@ -108,7 +107,7 @@ patches() (
         for suite in bench bench-apps; do cp "$HERE/patches/$allocator.rs" "allocator/mailloc/$suite/benches/"; done
     done
 )
-# suite NAME: one program for each allocator
+# suite NAME: builds one program per allocator
 suite() (
     cd suites
     RUSTFLAGS="--cfg commonware_stability_ALPHA" cargo build --profile mailloc --benches --features jemalloc,snmalloc \
@@ -136,11 +135,11 @@ if [ -n "$needs_c" ]; then
     step mailloc mailloc
     cc -O2 -fno-builtin -o bin/frame "$HERE/frame.c"
 fi
-# For the Rust parts, and for the script that runs the C programs.
+# The Rust parts need the patches, and so does the script that runs the C programs.
 step patches patches
 ln -sfn "$(dirname "$HERE")" optimalloc
 
-# Optimalloc itself is built every time, so a change to it is measured.
+# optimalloc is always rebuilt, so that changes to it are measured.
 rm -f log/small-tests.done log/rust-programs.done log/optimalloc.done
 for part in "$@"; do
     rm -f "log/$part.ready"

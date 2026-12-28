@@ -11,14 +11,14 @@ on:
 permissions:
   contents: read
 
-# A newer push makes the run of the one before it needless.
+# In a pull request, a new push cancels the previous run.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   NIGHTLY: nightly-2026-11-26
-  # Every night with more seeds, as rare bugs need many tries.
+  # More seeds at night, because rare bugs need many attempts.
   SEEDS: ${{ github.event_name == 'schedule' && '200' || '20' }}
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
         run: rustup toolchain install $NIGHTLY --profile minimal --component rust-src
       - run: ./scripts/check.sh ${{ matrix.part }}
 
-  # The oldest Rust that the README promises.
+  # The oldest supported version, see `rust-version` in Cargo.toml.
   oldest-rust:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
@@ -45,7 +45,7 @@ jobs:
       - run: rustup toolchain install 1.94.1 --profile minimal
       - run: cargo +1.94.1 test -p optimalloc
 
-  # Elsewhere the crate is empty, but a program that names it for Linux only must still build.
+  # The crate is empty on these systems, but programs that depend on it must still build.
   other-systems:
     strategy:
       fail-fast: false
@@ -58,11 +58,9 @@ jobs:
       - run: rustup toolchain install 1.100.1 --profile minimal
       - run: cargo +1.100.1 build -p optimalloc
 
-  # Nobody has tried it on ARM yet, so a failure there does not stop anything. It shows what is left to do.
   arm:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1

@@ -5,14 +5,14 @@ edition = "2024"
 rust-version = "1.94"
 license = "MIT"
 repository = "https://github.com/prawesh-12/optimalloc"
-description = "A fast, lean memory allocator for 64-bit Linux, written in Rust"
+description = "A memory allocator for 64-bit Linux, usable from Rust or as a replacement for malloc"
 readme = "README.md"
 keywords = ["allocator", "malloc", "memory", "heap"]
 categories = ["memory-management"]
 exclude = ["bench/results", "c"]
 
 [features]
-# What a C library needs: to free a block without being told its size.
+# For the C library: free a block without knowing its size.
 c = []
 
 [target.'cfg(all(target_os = "linux", target_pointer_width = "64"))'.dependencies]

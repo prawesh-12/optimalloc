@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""rust.py FOLDER ROUNDS OUT: runs each workload of a suite with each allocator.
+"""Usage: rust.py FOLDER ROUNDS OUT. Runs each workload of a suite with each allocator.
 
-Every measurement is a new process. In each round the allocators take turns, and who begins moves on from round to
-round and from workload to workload, so that a machine that gets warm or busy hits all of them alike. The
-environment has another length each time, as that moves the stack and can change a result by some percent.
+Every measurement is a new process. The order of the allocators rotates, so that slow changes of the machine affect all of
+them alike. The size of the environment is random, because it moves the stack, which can change a result by a few percent.
 """
 import os
 import random
@@ -27,7 +26,7 @@ def main():
                 for allocator in ALLOCATORS[first:] + ALLOCATORS[:first]:
                     if (allocator, workload, str(turn)) in done:
                         continue
-                    # A shell in between, or the peak memory of a large parent would count for the child.
+                    # Through a shell, because the peak memory of a process starts with that of the parent it was forked from.
                     run = subprocess.run(
                         ["/bin/sh", "-c", '"$0" "$@"; exit $?', f"{folder}/{allocator}", "--workload", workload],
                         capture_output=True, text=True, timeout=600,

@@ -1,9 +1,10 @@
 #!/bin/sh
-# check.sh [tests | seeds | threads]...   All of them without a name, in about six minutes.
-#   tests    the lints, then the tests of the allocator and of the C library, in debug and in release
-#   seeds    the tests with 20 other random seeds, in debug and in release (SEEDS=100 for more)
-#   threads  the tests under ThreadSanitizer, with the standard library built for it too. Needs a nightly Rust
-#            with rust-src: rustup toolchain install nightly --component rust-src
+# Usage: check.sh [tests | seeds | threads]...
+# Runs the given checks, or all of them, which takes about six minutes.
+#   tests    lints, then the tests of the allocator and the C library in debug and release builds
+#   seeds    the tests with 20 different random seeds, or as many as SEEDS says
+#   threads  the tests under ThreadSanitizer. This needs a nightly toolchain:
+#            rustup toolchain install nightly --component rust-src
 set -eu
 cd "$(dirname "$0")/.."
 [ $# -gt 0 ] || set -- tests seeds threads

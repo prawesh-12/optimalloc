@@ -3,7 +3,7 @@ name = "optimalloc-c"
 version = "0.1.0"
 edition = "2024"
 license = "MIT AND (MIT OR Apache-2.0)"
-description = "Optimalloc as a C library that takes the place of malloc and free"
+description = "optimalloc as a C library that replaces malloc and free"
 publish = false
 
 [lib]

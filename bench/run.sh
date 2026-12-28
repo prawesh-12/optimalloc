@@ -1,8 +1,9 @@
 #!/bin/sh
-# run.sh [small-tests | rust-programs | c-programs | frame]...
-# Runs the benchmarks, all of them without a name, and writes each measurement to bench/results. The Rust
-# parts go on where they were stopped, and the C programs begin anew. ROUNDS=10 is what we publish and takes about 2.5 hours. Leave the machine alone
-# meanwhile. ROUNDS=2 gives a first look in half an hour. FRESH=1 begins anew, and OUT=folder keeps the results that are there.
+# Usage: run.sh [small-tests | rust-programs | c-programs | frame]...
+# Runs the given parts of the benchmarks, or all of them, and writes every measurement to bench/results.
+#   ROUNDS  10 by default, which takes about 2.5 hours. 2 rounds take half an hour.
+#   OUT     another folder for the results
+#   FRESH   set to 1 to discard earlier results. Otherwise, the Rust parts continue an interrupted run.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 export WORK="${WORK:-$HOME/.cache/optimalloc-bench}"
@@ -19,7 +20,7 @@ for part in "$@"; do
     [ -z "${FRESH:-}" ] || rm -f "$OUT/$part.tsv"
     echo "$(date +%H:%M) $part, $ROUNDS rounds"
     if [ -s "$OUT/$part.tsv" ] && [ "$(cat "$OUT/$part.machine" 2> /dev/null)" != "$(machine)" ]; then
-        echo "$OUT/$part.tsv is from another machine. Set FRESH=1 to begin anew, or OUT to another folder."
+        echo "$OUT/$part.tsv is from another machine. Set FRESH=1 to replace it, or set OUT to another folder."
         exit 1
     fi
     machine > "$OUT/$part.machine"
@@ -32,7 +33,7 @@ for part in "$@"; do
             for name in optimalloc mailloc mimalloc jemalloc snmalloc rpmalloc; do
                 set -- "$@" --alloc "$name=$WORK/lib/lib$name.so"
             done
-            # Left out: rocksdb, lean and the Linux kernel, which take very long to build.
+            # rocksdb, lean and the Linux kernel take very long to build.
             python3 "$WORK/suites/allocator/mailloc/scripts/mbrun.py" --dir "$WORK/programs" "$@" --alloc sys --runs "$ROUNDS" \
                 --out "$OUT/$part.tsv" --tests all --skip rocksdb,leanN,linux --baseline optimalloc > "$WORK/log/$part.txt" 2>&1 \
                 || { tail -5 "$WORK/log/$part.txt"; exit 1; } ;;

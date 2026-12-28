@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tables.py: makes BENCHMARKS.md, the chart and the table in the README from the measurements in bench/results."""
+"""Generates BENCHMARKS.md, the chart and the table in the README from the measurements in bench/results."""
 import math
 import os
 import re
@@ -13,10 +13,15 @@ OURS = "optimalloc"
 OTHERS = ["mailloc", "mimalloc", "jemalloc", "snmalloc", "rpmalloc", "glibc"]
 SUITES = [("rust-programs", "Rust programs"), ("c-programs", "C and C++ programs"), ("small-tests", "Small tests")]
 LEVEL = 0.02
+CHART = """![Average speed and memory of optimalloc against six other allocators](bench/results/overview.svg)
+
+Bars to the right of the line mean that optimalloc is better.
+
+"""
 
 
 class Suite:
-    """The middle value of all rounds: `speed[row][allocator]` and `memory[workload][allocator]`."""
+    """The median of all rounds: `speed[row][allocator]` and `memory[workload][allocator]`."""
 
     def __init__(self, path):
         speed, memory = defaultdict(lambda: defaultdict(list)), defaultdict(lambda: defaultdict(list))
@@ -42,12 +47,12 @@ class Suite:
             self.unit[row], self.lower[row] = unit, lower
         self.rounds = len(rounds)
         middle = lambda table: {row: {name: statistics.median(v) for name, v in all.items()} for row, all in table.items()}
-        # A row that a stopped run left without Optimalloc or without the others says nothing yet.
+        # An interrupted run can leave rows without optimalloc or without the others.
         whole = lambda table: {row: all for row, all in table.items() if OURS in all and len(all) > 1}
         self.speed, self.memory = whole(middle(speed)), whole(middle(memory))
 
     def ratios(self, what, name):
-        """How many times better Optimalloc is, for each row."""
+        """How many times better optimalloc is, for each row."""
         table = getattr(self, what)
         out = {}
         for row, all in table.items():
@@ -57,7 +62,7 @@ class Suite:
         return out
 
     def best(self, what):
-        """The rival that does best in each row, and Optimalloc against it."""
+        """For each row, the best other allocator, and how optimalloc compares with it."""
         out = {}
         for name in OTHERS:
             for row, ratio in self.ratios(what, name).items():
@@ -67,7 +72,7 @@ class Suite:
 
 
 def average(ratios):
-    """The geometric mean, in which twice as fast and half as fast cancel out. None without a row."""
+    """The geometric mean, or None if there are no rows."""
     return math.exp(statistics.mean(math.log(r) for r in ratios.values())) if ratios else None
 
 
@@ -90,7 +95,7 @@ def overview(suites):
     for name in OTHERS:
         rows.append([name] + [words(average(s.ratios(what, name)), *pair)
                               for what, pair in (("speed", ("faster", "slower")), ("memory", ("less", "more"))) for _, s in suites])
-    return table(["Optimalloc against"] + [f"{t}, speed" for t, _ in suites] + [f"{t}, memory" for t, _ in suites], rows)
+    return table(["optimalloc against"] + [f"{t}, speed" for t, _ in suites] + [f"{t}, memory" for t, _ in suites], rows)
 
 
 def counts(suite, what):
@@ -113,7 +118,7 @@ def full(suite, what):
 
 
 def chart(suites):
-    """Speed and memory against each rival. Right of the line is better for Optimalloc."""
+    """An SVG with speed and memory against each other allocator. Bars to the right mean that optimalloc is better."""
     row, left, width, gap = 22, 104, 250, 50
     low, high = math.log(0.6), math.log(2.8)
     place = lambda ratio: (math.log(min(max(ratio, 0.6), 2.8)) - low) / (high - low) * width
@@ -142,7 +147,7 @@ def chart(suites):
     style = ("text{font:13px system-ui,sans-serif;fill:#191919}.b{font-weight:600}.g{fill:#257de0}.r{fill:#ec4647}.n{fill:#999}.l{stroke:#999}"
              "@media(prefers-color-scheme:dark){text{fill:#efefef}.g{fill:#338ced}.r{fill:#eb6263}}")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size}" width="{size.split()[0]}" role="img" '
-            f'aria-label="Average speed and memory of Optimalloc against six other allocators"><style>{style}</style>{"".join(out)}</svg>\n')
+            f'aria-label="Average speed and memory of optimalloc against six other allocators"><style>{style}</style>{"".join(out)}</svg>\n')
 
 
 def frame():
@@ -154,7 +159,7 @@ def frame():
     for name in [OURS] + OTHERS:
         cells = [f"{statistics.median(column):.2f}" for huge in "10" for column in list(zip(*took[name, huge]))[1:]]
         rows.append([name] + cells)
-    return table(["", "middle", "slowest", "middle, no huge pages", "slowest, no huge pages"], rows)
+    return table(["", "median", "slowest", "median, no huge pages", "slowest, no huge pages"], rows)
 
 
 def machine(part):
@@ -164,17 +169,17 @@ def machine(part):
 
 def main():
     suites = [(title, Suite(f"{RESULTS}/{name}.tsv")) for name, title in SUITES if os.path.exists(f"{RESULTS}/{name}.tsv")]
-    text = open(f"{HERE}/benchmarks.head.md").read().rstrip() + "\n\n## On average\n\n" + overview(suites) + "\n\n## Against the best in each test\n\n"
-    text += "The best is another allocator from row to row. Won and lost begin at 2%.\n\n"
-    text += table(["", "speed won", "level", "lost", "memory won", "level", "lost"],
+    text = open(f"{HERE}/benchmarks.head.md").read().rstrip() + "\n\n## Averages\n\n" + CHART + overview(suites) + "\n\n## Against the best allocator in each test\n\n"
+    text += "The number of rows in which optimalloc is better than all others, within 2% of the best, or worse.\n\n"
+    text += table(["", "speed: better", "level", "worse", "memory: better", "level", "worse"],
                   [[f"{title}, {s.rounds} rounds"] + counts(s, "speed") + counts(s, "memory") for title, s in suites]) + "\n"
     names = {title: name for name, title in SUITES}
     for title, suite in suites:
         text += f"\n## {title}\n\n{machine(names[title])}### Speed\n\n{full(suite, 'speed')}\n\n### Peak memory in MiB\n\n{full(suite, 'memory')}\n"
         for (name, workload), times in suite.failed.items():
-            text += f"\n{name} crashed in {workload} in {times} of {suite.rounds} rounds. Its number comes from the others.\n"
+            text += f"\n{name} crashed in {workload} in {times} of {suite.rounds} rounds. Its values are from the other rounds.\n"
     if os.path.exists(f"{RESULTS}/frame.tsv"):
-        text += f"\n## An 8 MiB frame\n\n{machine('frame')}Milliseconds to allocate, fill and free 8 MiB, 60 times in a row.\n\n{frame()}\n"
+        text += f"\n## An 8 MiB frame\n\n{machine('frame')}Milliseconds to allocate, fill and free 8 MiB, over 60 iterations.\n\n{frame()}\n"
     open(f"{ROOT}/BENCHMARKS.md", "w").write(text)
     open(f"{RESULTS}/overview.svg", "w").write(chart(suites))
     readme = open(f"{ROOT}/README.md").read()

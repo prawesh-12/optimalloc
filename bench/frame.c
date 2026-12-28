@@ -1,6 +1,6 @@
-/* A window that draws 60 frames, each into 8 MB that it allocates, fills and frees.
-   frame 1 lets the allocator use huge pages, and frame 0 turns them off for the process, so that all have the same.
-   Prints the first, the middle and the slowest frame in milliseconds. */
+/* Allocates, fills and frees 8 MiB, 60 times, like a program that draws frames into a new buffer.
+   `frame 1` allows huge pages, and `frame 0` turns them off for the process.
+   Prints the first, the median and the slowest time in milliseconds. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
