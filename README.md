@@ -11,6 +11,10 @@
 Optimalloc is a memory allocator for 64-bit Linux, written in Rust. It takes the place of the system's `malloc`, for a
 Rust program with two lines of code, and for any other program without changing it.
 
+![How Optimalloc works, and its speed and memory next to mimalloc and glibc: 11% faster and 30% less memory than mimalloc](assets/optimalloc.png)
+
+The bars are averages of 8 real Rust programs. In C and C++ programs mimalloc is faster, see [how it compares](#how-it-compares).
+
 The name is made of *optimal* and *malloc*. That is the goal, and [the numbers](BENCHMARKS.md) show how close it is.
 
 - **Fast.** On average faster than glibc, jemalloc and snmalloc in all our benchmarks. mailloc is still faster for whole
