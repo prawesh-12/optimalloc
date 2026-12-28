@@ -236,7 +236,7 @@ pub(super) unsafe fn send(to: *mut Heap, link: usize, next: *mut usize) {
 /// # Safety
 ///
 /// Only the caller uses `heap`.
-pub(super) unsafe fn has_remote_frees(heap: *mut Heap) -> bool {
+pub(crate) unsafe fn has_remote_frees(heap: *mut Heap) -> bool {
     // SAFETY: only the caller uses `heap`, apart from the inbox, which is atomic.
     unsafe { (*heap).pending != 0 || (*heap).inbox.load(Ordering::Relaxed) != 0 }
 }

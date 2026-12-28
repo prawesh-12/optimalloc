@@ -104,6 +104,7 @@ pub(crate) struct Region {
     state: UnsafeCell<SliceState>,
     // The time at which there may be memory to purge.
     next_purge: AtomicU64,
+    next_drain: AtomicU64,
     // One bit per 2 MiB: whether a huge page may be there.
     huge: [AtomicU64; BITSET_WORDS / HUGE_SLICES],
 }
@@ -145,6 +146,7 @@ pub(crate) static REGION: Region = Region {
         warms: 0,
     }),
     next_purge: AtomicU64::new(0),
+    next_drain: AtomicU64::new(0),
     huge: [const { AtomicU64::new(0) }; BITSET_WORDS / HUGE_SLICES],
 };
 
@@ -240,6 +242,7 @@ impl Region {
         if !head.is_null() {
             return head;
         }
+        sys::init();
         let mut size = MAX_REGION;
         while size >= MIN_REGION {
             let count = size / SLICE;
@@ -267,7 +270,10 @@ impl Region {
             let first = base.map_addr(|at| at - before - at / SLICE * size_of::<SliceInfo>());
             #[cfg(feature = "c")]
             let Some(first) = map_info_table(first, base, infos) else {
-                return null_mut();
+                // SAFETY: the mapping is not in use yet.
+                unsafe { sys::unmap(at, len) };
+                size /= 2;
+                continue;
             };
             self.infos.store(first.cast(), Ordering::Relaxed);
             state.count = count;
@@ -481,7 +487,11 @@ impl Region {
 /// zero and use no memory.
 #[cfg(feature = "c")]
 fn map_info_table(own: *mut u8, base: *mut u8, len: usize) -> Option<*mut u8> {
-    const ADDRESSES: usize = 1 << 47;
+    const ADDRESSES: usize = if cfg!(target_arch = "x86_64") {
+        1 << 47
+    } else {
+        1 << 48
+    };
     let all = sys::map(ADDRESSES / SLICE * size_of::<SliceInfo>(), libc::PROT_READ);
     if all.is_null() {
         return None;

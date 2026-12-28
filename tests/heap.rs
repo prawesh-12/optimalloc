@@ -257,6 +257,25 @@ fn memory_stays_the_same_when_one_thread_allocates_and_another_frees() {
     assert!(after[59] < after[9] + 20_000_000, "{after:?}");
 }
 
+// Nobody owns these blocks any more, so another thread has to return their memory.
+#[test]
+fn memory_of_a_thread_that_has_exited_goes_back() {
+    let _serial = SERIAL.lock().unwrap();
+    let blocks: Vec<Box<[u8; 100]>> =
+        std::thread::spawn(|| (0..1_000_000).map(|_| Box::new([1; 100])).collect())
+            .join()
+            .unwrap();
+    let full = resident();
+    drop(blocks);
+    let start = std::time::Instant::now();
+    while resident() + 80_000_000 > full {
+        assert!(start.elapsed().as_secs() < 20, "{} of {full}", resident());
+        // Memory is only returned while the program allocates.
+        drop((0..100).map(|_| vec![1_u8; 3000]).collect::<Vec<_>>());
+        std::thread::sleep(std::time::Duration::from_millis(1));
+    }
+}
+
 // A thread that frees blocks of many others must still send them in batches, not one by one.
 #[test]
 fn blocks_of_many_threads_go_home_together() {

@@ -64,6 +64,35 @@ impl Region {
         spare
     }
 
+    /// Removes one unused heap to which other threads have sent blocks. Returns null if there is none.
+    pub(crate) fn take_spare_with_frees(&self) -> *mut Heap {
+        let mut state = self.lock();
+        for is_warm in [true, false] {
+            let mut before: *mut Heap = null_mut();
+            let mut heap = if is_warm { state.warm } else { state.spare };
+            while !heap.is_null() {
+                // SAFETY: the heaps in both lists belong to no thread, and the lock is held.
+                unsafe {
+                    let next = heap::next_heap(heap);
+                    if !heap::has_remote_frees(heap) {
+                        (before, heap) = (heap, next);
+                        continue;
+                    }
+                    if !before.is_null() {
+                        heap::set_next_heap(before, next);
+                    } else if is_warm {
+                        state.warm = next;
+                    } else {
+                        state.spare = next;
+                    }
+                }
+                state.warms -= usize::from(is_warm);
+                return heap;
+            }
+        }
+        null_mut()
+    }
+
     /// Removes all unused heaps from the lists and returns them as one list.
     pub(crate) fn take_spares(&self) -> *mut Heap {
         let mut state = self.lock();

@@ -46,9 +46,9 @@ pub fn give_back() {
 /// Returns all free memory to the kernel: empty pages, and the unused parts of pages that are still
 /// in use.
 ///
-/// This covers the calling thread and threads that have exited, but not other running threads. It
-/// takes a few milliseconds and stops after a time limit. It returns `false` if it reached the
-/// limit, and then another call continues the work.
+/// This covers the calling thread and threads that have exited, but not other running threads. The
+/// search for unused parts stops after a few milliseconds. It then returns `false`, and another call
+/// continues.
 ///
 /// Calling it is optional. Free memory also goes back over time, while the program allocates.
 pub fn give_back_all() -> bool {

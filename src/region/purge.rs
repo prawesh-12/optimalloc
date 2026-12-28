@@ -11,6 +11,10 @@ const REFAULT_MS: u64 = 50;
 // lock is not held during the call.
 const MAX_PURGE_US: u64 = 500;
 const PURGE_CHUNK: usize = 128;
+// How often heaps of exited threads are checked for freed blocks, and how soon again if there was no
+// time for all of them.
+const DRAIN_MS: u64 = 100;
+const DRAIN_SOON_MS: u64 = 5;
 // In slices. `purge_before_growth` ignores less than this.
 const MIN_DIRTY: usize = 64;
 
@@ -53,8 +57,21 @@ impl Region {
     /// Purges if it is time. Allocations that need no slices call this too, so that a program that
     /// only makes small requests also returns memory.
     pub(crate) fn poll_purge(&self) {
-        if sys::now_ms() >= self.next_purge.load(Ordering::Relaxed) {
+        let now = sys::now_ms();
+        if now >= self.next_purge.load(Ordering::Relaxed) {
             self.purge_if_due(self.lock());
+        }
+        let next = self.next_drain.load(Ordering::Relaxed);
+        // One thread does this. The others see the later time.
+        if now >= next
+            && self
+                .next_drain
+                .compare_exchange(next, now + DRAIN_MS, Ordering::Relaxed, Ordering::Relaxed)
+                .is_ok()
+            && !heap::drain_unused_heaps()
+        {
+            self.next_drain
+                .store(now + DRAIN_SOON_MS, Ordering::Relaxed);
         }
     }
 

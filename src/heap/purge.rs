@@ -4,6 +4,10 @@ use super::*;
 // call continues.
 const MAX_PURGE_MS: u64 = 8;
 
+// The time limit for `drain_unused_heaps`, and the number of messages between two looks at the clock.
+const MAX_DRAIN_US: u64 = 500;
+const DRAIN_BATCH: usize = 64;
+
 /// Returns everything that a heap has cached: remote frees, runs, the blocks in its stacks, empty
 /// pages and reserved slices.
 ///
@@ -110,4 +114,42 @@ pub(crate) fn purge_all_holes() -> bool {
         heap = next;
     }
     is_done
+}
+
+/// Takes back the blocks that were sent to heaps of threads that have exited, so that their pages can
+/// be released. Returns `false` if there is more to do.
+pub(crate) fn drain_unused_heaps() -> bool {
+    let until = sys::now_us() + MAX_DRAIN_US;
+    loop {
+        let heap = REGION.take_spare_with_frees();
+        if heap.is_null() {
+            return true;
+        }
+        // SAFETY: the heap was removed from the lists, so nobody else uses it.
+        unsafe {
+            while has_remote_frees(heap) {
+                if sys::now_us() >= until {
+                    REGION.add_spare(heap);
+                    return false;
+                }
+                (*heap).batch = DRAIN_BATCH;
+                drain_some(heap);
+            }
+            retire(heap);
+        }
+    }
+}
+
+/// Makes a heap available to new threads. A few heaps keep their pages, so that new threads start
+/// faster.
+///
+/// # Safety
+///
+/// Only the caller uses `heap`, and does not use it again.
+pub(super) unsafe fn retire(heap: *mut Heap) {
+    if !REGION.add_warm(heap) {
+        // SAFETY: only the caller uses `heap`.
+        unsafe { flush_heap(heap) };
+        REGION.add_spare(heap);
+    }
 }

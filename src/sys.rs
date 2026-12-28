@@ -1,9 +1,22 @@
 //! System calls. Nothing here allocates.
 
 use std::ptr::null_mut;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 pub(crate) const OS_PAGE: usize = 4096;
+
+/// Runs system calls whose failure is handled here, and leaves `errno` as it was. `free` must not
+/// change it.
+fn keep_errno<T>(calls: impl FnOnce() -> T) -> T {
+    // SAFETY: the address of `errno` is valid for this thread.
+    unsafe {
+        let errno = libc::__errno_location();
+        let before = *errno;
+        let answer = calls();
+        *errno = before;
+        answer
+    }
+}
 
 pub(crate) fn map(len: usize, access: libc::c_int) -> *mut u8 {
     let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE;
@@ -22,7 +35,7 @@ pub(crate) fn map(len: usize, access: libc::c_int) -> *mut u8 {
 /// `at..at + len` is mapped and not used again.
 pub(crate) unsafe fn unmap(at: *mut u8, len: usize) {
     // SAFETY: the caller guarantees that nothing uses the range.
-    unsafe { libc::munmap(at.cast(), len) };
+    keep_errno(|| unsafe { libc::munmap(at.cast(), len) });
 }
 
 /// Resizes a mapping. It may move.
@@ -40,16 +53,83 @@ pub(crate) unsafe fn remap(at: *mut u8, old: usize, new: usize) -> *mut u8 {
     }
 }
 
+/// Linux 6.17 is the first version that can move a range which consists of several mappings, as a run
+/// with huge pages does. Older versions fail, and have already unmapped the target by then.
+static CAN_MOVE: AtomicBool = AtomicBool::new(false);
+
+/// Checks what the kernel supports. Ends the process if its pages are not 4 KiB, because `purge`
+/// would then also discard memory next to the range that it gets.
+pub(crate) fn init() {
+    // SAFETY: `sysconf` has no preconditions.
+    if unsafe { libc::sysconf(libc::_SC_PAGESIZE) } != OS_PAGE as libc::c_long {
+        abort(b"optimalloc: this system does not use pages of 4 KiB\n");
+    }
+    let mut about = std::mem::MaybeUninit::<libc::utsname>::uninit();
+    // SAFETY: `uname` fills the struct if it returns 0, and ends the text with a zero.
+    let release = unsafe {
+        if libc::uname(about.as_mut_ptr()) != 0 {
+            return;
+        }
+        std::ffi::CStr::from_ptr((&raw const (*about.as_ptr()).release).cast())
+    };
+    CAN_MOVE.store(can_move(release.to_bytes()), Ordering::Relaxed);
+}
+
+/// Whether a kernel release such as `6.17.0-19-generic` is 6.17 or newer.
+fn can_move(release: &[u8]) -> bool {
+    let mut numbers = release.split(|byte| !byte.is_ascii_digit()).map(|part| {
+        part.iter().fold(0_u32, |number, digit| {
+            number
+                .saturating_mul(10)
+                .saturating_add(u32::from(digit - b'0'))
+        })
+    });
+    (numbers.next(), numbers.next()) >= (Some(6), Some(17))
+}
+
 /// Moves the memory of `from` to `to` without copying it. `from` stays mapped and reads as zeros.
-/// Returns `false` and changes nothing if the kernel does not support this.
+/// Returns `false` if nothing was moved.
 ///
 /// # Safety
 ///
-/// Both ranges are committed and only the caller uses them. The content of `to` is lost.
+/// Both ranges are committed and only the caller uses them. `to` reads as zeros.
 pub(crate) unsafe fn move_pages(from: *mut u8, to: *mut u8, len: usize) -> bool {
+    if !CAN_MOVE.load(Ordering::Relaxed) {
+        return false;
+    }
     let flags = libc::MREMAP_MAYMOVE | libc::MREMAP_FIXED | libc::MREMAP_DONTUNMAP;
     // SAFETY: the caller owns both ranges, so replacing the mapping at `to` affects nobody else.
-    unsafe { libc::mremap(from.cast(), len, len, flags, to) != libc::MAP_FAILED }
+    let is_moved = keep_errno(|| unsafe {
+        libc::mremap(from.cast(), len, len, flags, to) != libc::MAP_FAILED
+    });
+    if !is_moved {
+        // SAFETY: as above. The kernel moves one mapping after the other, so a part may be gone.
+        unsafe { move_back(from, to, len) };
+    }
+    is_moved
+}
+
+/// Copies back what a failed move has already taken from `from`.
+///
+/// # Safety
+///
+/// As for [`move_pages`], which has just failed for these ranges.
+unsafe fn move_back(from: *mut u8, to: *mut u8, len: usize) {
+    // SAFETY: `msync` only reads the state of the mapping. It fails if a part is not mapped.
+    if keep_errno(|| unsafe { libc::msync(to.cast(), len, libc::MS_ASYNC) }) != 0 {
+        abort(b"optimalloc: the kernel lost memory during mremap, probably at the limit vm.max_map_count\n");
+    }
+    for at in (0..len).step_by(OS_PAGE) {
+        // SAFETY: both ranges are mapped and `len` long. `to` was zero before, so anything else in it
+        // came from the same place in `from`.
+        unsafe {
+            let moved = std::slice::from_raw_parts(to.add(at), OS_PAGE);
+            if moved.iter().any(|byte| *byte != 0) {
+                from.add(at)
+                    .copy_from_nonoverlapping(moved.as_ptr(), OS_PAGE);
+            }
+        }
+    }
 }
 
 /// Makes reserved addresses readable and writable.
@@ -70,7 +150,7 @@ pub(crate) unsafe fn commit(at: *mut u8, len: usize) -> bool {
 /// `at..at + len` is part of a mapping that this allocator made.
 pub(crate) unsafe fn only_small_pages(at: *mut u8, len: usize) {
     // SAFETY: this advice does not change the content of the range.
-    unsafe { libc::madvise(at.cast(), len, libc::MADV_NOHUGEPAGE) };
+    keep_errno(|| unsafe { libc::madvise(at.cast(), len, libc::MADV_NOHUGEPAGE) });
 }
 
 /// Asks for huge pages in a range. The kernel supplies them on the first write.
@@ -80,7 +160,7 @@ pub(crate) unsafe fn only_small_pages(at: *mut u8, len: usize) {
 /// `at..at + len` is committed and only the caller uses it.
 pub(crate) unsafe fn want_huge(at: *mut u8, len: usize) -> bool {
     // SAFETY: this advice does not change the content of the range.
-    unsafe { libc::madvise(at.cast(), len, libc::MADV_HUGEPAGE) == 0 }
+    keep_errno(|| unsafe { libc::madvise(at.cast(), len, libc::MADV_HUGEPAGE) == 0 })
 }
 
 /// Backs a range with a huge page now, and returns how many microseconds that took. The range is
@@ -94,9 +174,9 @@ pub(crate) unsafe fn populate_huge(at: *mut u8, len: usize) -> u64 {
     let start = now_us();
     // SAFETY: the caller owns the range. `MADV_POPULATE_WRITE` faults pages in without changing
     // their content.
-    let is_populated = unsafe {
+    let is_populated = keep_errno(|| unsafe {
         want_huge(at, len) && libc::madvise(at.cast(), len, libc::MADV_POPULATE_WRITE) == 0
-    };
+    });
     // SAFETY: the caller owns the range.
     unsafe { only_small_pages(at, len) };
     if is_populated {
@@ -114,7 +194,7 @@ pub(crate) unsafe fn populate_huge(at: *mut u8, len: usize) -> u64 {
 /// `at..at + len` is inside of a huge page, and its content is not needed any more.
 pub(crate) unsafe fn split_huge(at: *mut u8, len: usize) {
     // SAFETY: `MADV_FREE` may discard the content, which the caller does not need.
-    unsafe { libc::madvise(at.cast(), len, libc::MADV_FREE) };
+    keep_errno(|| unsafe { libc::madvise(at.cast(), len, libc::MADV_FREE) });
 }
 
 /// Returns memory to the kernel. It stays mapped and reads as zeros. Returns `false` if the call
@@ -125,7 +205,7 @@ pub(crate) unsafe fn split_huge(at: *mut u8, len: usize) {
 /// The content of `at..at + len` is not needed any more.
 pub(crate) unsafe fn purge(at: *mut u8, len: usize) -> bool {
     // SAFETY: the call discards the content, which the caller does not need.
-    unsafe { libc::madvise(at.cast(), len, libc::MADV_DONTNEED) == 0 }
+    keep_errno(|| unsafe { libc::madvise(at.cast(), len, libc::MADV_DONTNEED) == 0 })
 }
 
 /// [`purge`] for many ranges with one system call. Kernels that do not support this get one call
@@ -138,7 +218,7 @@ pub(crate) unsafe fn purge_many(all: &[libc::iovec]) {
     let len = all.iter().map(|one| one.iov_len).sum::<usize>();
     // SAFETY: the call discards the content of the ranges, which the caller does not need.
     // `PIDFD_SELF` refers to this process.
-    let purged = unsafe {
+    let purged = keep_errno(|| unsafe {
         libc::syscall(
             libc::SYS_process_madvise,
             PIDFD_SELF,
@@ -147,7 +227,7 @@ pub(crate) unsafe fn purge_many(all: &[libc::iovec]) {
             libc::MADV_DONTNEED,
             0,
         )
-    };
+    });
     if purged != len as libc::c_long {
         for one in all {
             // SAFETY: as above. Purging a range a second time has no effect.
@@ -183,16 +263,19 @@ pub(crate) fn pause() {
     unsafe { libc::sched_yield() };
 }
 
-/// Ends the process with a message. It does not use the heap, whose state can't be trusted at this
-/// point.
+/// Ends the process because the state of the heap can't be trusted any more.
 #[cold]
 #[inline(never)]
 pub(crate) fn abort_corrupted() -> ! {
-    const WHY: &[u8] =
-        b"optimalloc: the memory of this program was overwritten, so it stops here\n";
-    // SAFETY: `WHY` is valid for its length, and `abort` has no preconditions.
+    abort(b"optimalloc: heap corruption (double free, invalid free or overwritten memory)\n")
+}
+
+/// Ends the process with a message, without using the heap.
+#[cold]
+fn abort(why: &[u8]) -> ! {
+    // SAFETY: `why` is valid for its length, and `abort` has no preconditions.
     unsafe {
-        libc::write(2, WHY.as_ptr().cast(), WHY.len());
+        libc::write(2, why.as_ptr().cast(), why.len());
         libc::abort()
     }
 }
@@ -233,7 +316,7 @@ impl Lock {
         }
         while self.0.swap(2, Ordering::Acquire) != 0 {
             // SAFETY: the address is valid, and the kernel only sleeps if the value is still 2.
-            unsafe {
+            keep_errno(|| unsafe {
                 libc::syscall(
                     libc::SYS_futex,
                     self.0.as_ptr(),
@@ -241,7 +324,7 @@ impl Lock {
                     2,
                     null_mut::<libc::timespec>(),
                 )
-            };
+            });
         }
     }
 
@@ -249,14 +332,14 @@ impl Lock {
     pub(crate) fn unlock(&self) {
         if self.0.swap(0, Ordering::Release) == 2 {
             // SAFETY: the address is valid. This wakes at most one waiter.
-            unsafe {
+            keep_errno(|| unsafe {
                 libc::syscall(
                     libc::SYS_futex,
                     self.0.as_ptr(),
                     libc::FUTEX_WAKE | libc::FUTEX_PRIVATE_FLAG,
                     1,
                 )
-            };
+            });
         }
     }
 }
@@ -269,5 +352,51 @@ pub(crate) fn prefetch(at: usize) {
     unsafe {
         use std::arch::x86_64::{_MM_HINT_T0, _mm_prefetch};
         _mm_prefetch::<_MM_HINT_T0>(std::ptr::without_provenance(at));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn memory_is_only_moved_by_kernels_that_can_move_all_of_it() {
+        for (release, expected) in [
+            ("6.8.0-31-generic", false),
+            ("5.15.0", false),
+            ("6.16.12", false),
+            ("6.17.0-19-generic", true),
+            ("7.0.0-48-generic", true),
+            ("10.1", true),
+            ("", false),
+        ] {
+            assert_eq!(can_move(release.as_bytes()), expected, "{release}");
+        }
+    }
+
+    #[test]
+    fn a_move_that_stops_half_way_loses_nothing() {
+        const LEN: usize = 16 * OS_PAGE;
+        let access = libc::PROT_READ | libc::PROT_WRITE;
+        let (from, to) = (map(LEN, access), map(LEN, access));
+        assert!(!from.is_null() && !to.is_null());
+        // SAFETY: both mappings belong to this test and are `LEN` long.
+        unsafe {
+            from.write_bytes(7, LEN);
+            let flags = libc::MREMAP_MAYMOVE | libc::MREMAP_FIXED | libc::MREMAP_DONTUNMAP;
+            assert_eq!(
+                libc::mremap(from.cast(), LEN / 2, LEN / 2, flags, to),
+                to.cast()
+            );
+            assert_eq!(from.read(), 0);
+            move_back(from, to, LEN);
+            assert!(
+                std::slice::from_raw_parts(from, LEN)
+                    .iter()
+                    .all(|byte| *byte == 7)
+            );
+            unmap(from, LEN);
+            unmap(to, LEN);
+        }
     }
 }

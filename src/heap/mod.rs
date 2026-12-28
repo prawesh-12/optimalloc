@@ -1,9 +1,9 @@
 //! The heap of a thread. For each size class it has a stack of free blocks, which is refilled from
 //! the pages of the heap.
 //!
-//! The allocator does not write to free blocks. The one exception is a block that is sent to
-//! another thread when there is no memory for a [`Message`]: it then holds the link to the next
-//! one.
+//! The allocator does not write to free blocks, with one exception: a block that is sent to another
+//! thread without a [`Message`] holds the link to the next one. This happens when there is no memory
+//! for a message, or when the sending thread has already exited.
 
 mod pages;
 mod purge;
@@ -20,11 +20,12 @@ use crate::size::{CLASSES, MESSAGE_CLASS, MESSAGE_SIZE, SLICE, color, index, siz
 use crate::sys;
 pub(crate) use pages::next_empty;
 use pages::{from_pages, purge_holes, return_blocks, unlist};
-use purge::flush_heap;
-pub(crate) use purge::{flush_thread_heap, purge_all_holes};
+use purge::retire;
+pub(crate) use purge::{drain_unused_heaps, flush_thread_heap, purge_all_holes};
+pub(crate) use remote::has_remote_frees;
 use remote::{
-    drain_inbox, drain_message_pool, drain_some, flush_outboxes, has_remote_frees, queue_remote,
-    return_messages, send,
+    drain_inbox, drain_message_pool, drain_some, flush_outboxes, queue_remote, return_messages,
+    send,
 };
 pub(crate) use runs::{free_run, take_run};
 use runs::{release_runs, take_slices};
@@ -291,6 +292,7 @@ static EXIT_KEY: AtomicU32 = AtomicU32::new(0);
 
 thread_local! {
     static THREAD_HEAP: Cell<*mut Heap> = const { Cell::new(empty_heap()) };
+    static HAS_EXITED: Cell<bool> = const { Cell::new(false) };
 }
 
 /// Runs once, before the first allocation, with the lock of the region held.
@@ -335,16 +337,13 @@ extern "C" fn after_fork_child() {
 extern "C" fn on_thread_exit(heap: *mut libc::c_void) {
     let heap = heap.cast::<Heap>();
     THREAD_HEAP.set(empty_heap());
+    HAS_EXITED.set(true);
     // SAFETY: `heap` is the heap of this thread, and the thread no longer allocates from it.
     unsafe {
         drain_inbox(heap);
         flush_outboxes(heap);
         release_runs(heap);
-        // A few heaps keep their pages, so that new threads start faster.
-        if !REGION.add_warm(heap) {
-            flush_heap(heap);
-            REGION.add_spare(heap);
-        }
+        retire(heap);
     }
 }
 
@@ -560,8 +559,12 @@ unsafe fn free_slow(block: *mut u8, mut heap: *mut Heap) {
     unsafe {
         let (owner, class) = owner_of(block);
         if heap == empty_heap() {
-            heap = init_thread_heap();
-            if heap.is_null() {
+            // The C library of the system frees memory of its own after `on_thread_exit`. A heap that
+            // is created then would never be returned.
+            if !HAS_EXITED.get() {
+                heap = init_thread_heap();
+            }
+            if heap.is_null() || heap == empty_heap() {
                 return send(owner, block.addr() | SINGLE, block.cast());
             }
         }
