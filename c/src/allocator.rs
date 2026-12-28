@@ -20,33 +20,31 @@ struct Mapped {
     align: AtomicUsize,
 }
 
-// The blocks with their own mapping. Such blocks are rare. If the table is full, the allocation
-// fails. There is no lock: after a fork, the child would never get one that another thread held.
-static MAPPED: [Mapped; 1024] = [const {
+// The blocks with their own mapping. There is no lock: after a fork, the child would never get one
+// that another thread held. The kernel allows about as many mappings per process by default.
+static MAPPED: [Mapped; 1 << 16] = [const {
     Mapped {
         at: AtomicUsize::new(0),
         size: AtomicUsize::new(0),
         align: AtomicUsize::new(0),
     }
-}; 1024];
+}; 1 << 16];
 
-// Reserves an entry until its block is known. No block has this address.
+// Marks an entry that is being filled. No block has this address.
 const RESERVED: usize = 1;
 
 fn is_mapped(layout: Layout) -> bool {
     layout.size() > MAX_LARGE || layout.align() > MAX_ALIGN
 }
 
+/// The entries in which a block may be stored, starting at one that depends on its address.
+fn entries_for(block: *mut u8) -> impl Iterator<Item = &'static Mapped> {
+    let first = (block.addr() >> 16).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 48;
+    (first..first + 1024).map(|at| &MAPPED[at % MAPPED.len()])
+}
+
 #[cold]
 fn map(layout: Layout, is_zero: bool) -> *mut u8 {
-    let Some(entry) = MAPPED.iter().find(|entry| {
-        entry
-            .at
-            .compare_exchange(0, RESERVED, Ordering::Acquire, Ordering::Relaxed)
-            .is_ok()
-    }) else {
-        return null_mut();
-    };
     // SAFETY: the size is not zero.
     let block = unsafe {
         if is_zero {
@@ -55,20 +53,32 @@ fn map(layout: Layout, is_zero: bool) -> *mut u8 {
             Optimalloc.alloc(layout)
         }
     };
-    entry.size.store(layout.size(), Ordering::Relaxed);
-    entry.align.store(layout.align(), Ordering::Relaxed);
-    // If the allocation failed, this is 0 and frees the entry.
-    entry.at.store(block.addr(), Ordering::Release);
-    block
+    if block.is_null() {
+        return block;
+    }
+    for entry in entries_for(block) {
+        if entry
+            .at
+            .compare_exchange(0, RESERVED, Ordering::Acquire, Ordering::Relaxed)
+            .is_ok()
+        {
+            entry.size.store(layout.size(), Ordering::Relaxed);
+            entry.align.store(layout.align(), Ordering::Relaxed);
+            entry.at.store(block.addr(), Ordering::Release);
+            return block;
+        }
+    }
+    // SAFETY: the block was allocated with this layout just now.
+    unsafe { Optimalloc.dealloc(block, layout) };
+    null_mut()
 }
 
 /// The entry and the layout of a block with its own mapping. `None` if the block is not from this
 /// allocator.
 #[cold]
 fn mapped(block: *mut u8) -> Option<(&'static Mapped, Layout)> {
-    let entry = MAPPED
-        .iter()
-        .find(|entry| entry.at.load(Ordering::Acquire) == block.addr())?;
+    let entry =
+        entries_for(block).find(|entry| entry.at.load(Ordering::Acquire) == block.addr())?;
     let size = entry.size.load(Ordering::Relaxed);
     let layout = Layout::from_size_align(size, entry.align.load(Ordering::Relaxed)).ok()?;
     Some((entry, layout))
@@ -148,8 +158,8 @@ impl CAllocator {
     /// `block` is a live block from this allocator. If the result is not null, only the result is
     /// used from then on.
     pub unsafe fn realloc_unsized(&self, block: NonNull<u8>, size: usize) -> *mut u8 {
-        // SAFETY: a layout with the usable size leads to the same size class or run, so `realloc`
-        // treats the block correctly.
+        // SAFETY: the block has at least its usable size, and the allocator reads its class or length
+        // from the metadata.
         unsafe {
             let old_size = c::size_of(block.as_ptr());
             if old_size > 0 && size <= MAX_LARGE {

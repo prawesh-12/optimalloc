@@ -375,6 +375,39 @@ mod test {
         }
     }
 
+    #[test]
+    fn many_blocks_can_have_a_large_alignment() {
+        // SAFETY: the C contract, for each call.
+        unsafe {
+            let blocks: Vec<_> = (0..3000).map(|_| aligned_alloc(2 << 20, 100)).collect();
+            assert!(
+                blocks
+                    .iter()
+                    .all(|block| !block.is_null() && malloc_usable_size(*block) >= 100)
+            );
+            blocks.into_iter().for_each(|block| free(block));
+        }
+    }
+
+    #[test]
+    fn free_keeps_errno() {
+        std::thread::scope(|scope| {
+            for _ in 0..8 {
+                scope.spawn(|| {
+                    for round in 0..20_000 {
+                        // SAFETY: the C contract, for each call.
+                        unsafe {
+                            let block = malloc(200_000 + round % 7 * 70_000);
+                            set_errno(77);
+                            free(block);
+                        }
+                        assert_eq!(errno(), 77);
+                    }
+                });
+            }
+        });
+    }
+
     // If a lock protected these blocks, the child could inherit it from a thread that it does not have.
     #[test]
     fn a_child_can_allocate_a_huge_block_while_the_parent_does() {
