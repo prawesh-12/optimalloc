@@ -28,7 +28,7 @@ jobs:
       matrix:
         part: [tests, seeds, threads]
         system: [ubuntu-26.04]
-        # An older kernel, which lacks some of the system calls.
+        # An older glibc and older programs for the preload test.
         include:
           - part: tests
             system: ubuntu-24.04

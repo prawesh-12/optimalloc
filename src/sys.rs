@@ -347,6 +347,8 @@ impl Lock {
 /// Prefetches a cache line. Any address is allowed, also an unmapped one.
 #[inline(always)]
 pub(crate) fn prefetch(at: usize) {
+    #[cfg(not(target_arch = "x86_64"))]
+    let _ = at;
     #[cfg(target_arch = "x86_64")]
     // SAFETY: SSE is part of every x86-64 processor, and a prefetch never faults.
     unsafe {
