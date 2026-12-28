@@ -1,47 +1,49 @@
-//! What a C library needs, whose `free` is told an address and nothing else.
+//! Support for the C library, whose `free` gets an address and no size.
 
 use std::sync::atomic::Ordering;
 
 use crate::heap::{self, Run};
 use crate::region::REGION;
-use crate::size::{SLICE, SMALL, size, tight_class_of};
+use crate::size::{MAX_SMALL, SLICE, padded_class_of, size};
 
-// Stands in the tag of the first slice of a run, where a page has its class.
+// The value in the class bits of a tag that marks the first slice of a run.
 pub(crate) const RUN: usize = 0x7FFF;
 
-/// The largest request that `allocate` takes.
-pub const LARGEST: usize = SMALL;
+/// The largest size that [`allocate`] accepts.
+pub const MAX_SIZE: usize = MAX_SMALL;
 
-// By the sixteenths of what is asked for, as C wants every block at a multiple of 16.
-static CLASS_OF: [u8; SMALL / 16 + 1] = {
-    let mut classes = [tight_class_of(16) as u8; SMALL / 16 + 1];
+// Indexed by the size in units of 16 bytes, because C requires blocks to be aligned to 16.
+static CLASS_OF: [u8; MAX_SMALL / 16 + 1] = {
+    let mut classes = [padded_class_of(16) as u8; MAX_SMALL / 16 + 1];
     let mut at = 1;
     while at < classes.len() {
-        classes[at] = tight_class_of(at * 16) as u8;
+        classes[at] = padded_class_of(at * 16) as u8;
         at += 1;
     }
     classes
 };
 
-/// A block of at least `size` bytes at a multiple of 16, or null.
+/// Allocates at least `size` bytes, aligned to 16. Returns null when there is no memory.
 ///
 /// # Panics
 ///
-/// When `size` is above [`LARGEST`]. Those go through [`crate::Optimalloc`] with a layout.
+/// Panics if `size` is larger than [`MAX_SIZE`]. Use [`crate::Optimalloc`] with a layout for those.
 #[inline(always)]
 pub fn allocate(size: usize) -> *mut u8 {
     heap::allocate(CLASS_OF[size.div_ceil(16)] as usize)
 }
 
-/// How many bytes a block holds. 0 when it is not one of ours, or has a mapping of its own.
+/// The usable size of a block. Returns 0 if the address is not from this allocator, or if the block
+/// has its own mapping.
 ///
 /// # Safety
 ///
-/// Something must have been allocated before.
+/// The allocator must be initialized, which the first allocation does.
 #[inline(always)]
 pub unsafe fn size_of(block: *mut u8) -> usize {
-    // SAFETY: the caller's, and there is a row for each address.
-    let tag = unsafe { REGION.row_of(block) }.tag.load(Ordering::Relaxed);
+    // SAFETY: the allocator is initialized, and with this feature the table has an entry for every
+    // address.
+    let tag = unsafe { REGION.info_of(block) }.tag.load(Ordering::Relaxed);
     match tag >> 48 {
         _ if tag == 0 => 0,
         RUN => (tag & ((1 << 48) - 1)) * SLICE,
@@ -49,22 +51,26 @@ pub unsafe fn size_of(block: *mut u8) -> usize {
     }
 }
 
-/// Frees a block. False, and nothing happens, when `size_of` answers 0 for it.
+/// Frees a block. Returns `false` and does nothing if [`size_of`] returns 0 for it.
 ///
 /// # Safety
 ///
-/// `block` came from [`allocate`] or [`crate::Optimalloc`] and nobody uses it any more, or it is not one of ours.
-/// Something must have been allocated before.
+/// The allocator must be initialized. If `block` is from this allocator, it must be live, and it is
+/// not used again.
 #[inline(always)]
 pub unsafe fn free(block: *mut u8) -> bool {
-    // SAFETY: the caller's.
+    // SAFETY: the caller's guarantees are the ones that both functions need.
     unsafe { heap::free_unsized(block) || free_run(block) }
 }
 
+/// # Safety
+///
+/// As for [`free`].
 #[cold]
 #[inline(never)]
 unsafe fn free_run(block: *mut u8) -> bool {
-    // SAFETY: the caller's, and a run has so many slices.
+    // SAFETY: a tag with a count marks the start of a run, and the caller guarantees that it is not
+    // used again.
     unsafe {
         let count = size_of(block) / SLICE;
         if count > 0 {

@@ -1,6 +1,6 @@
-//! Rows of bits, as words of 64.
+//! Operations on bitsets that are stored as `u64` words.
 
-// Each word that `at..at + count` touches, with the bits of it that it covers.
+// The words that `at..at + count` touches, each with a mask of the bits in the range.
 fn words(at: usize, count: usize) -> impl Iterator<Item = (usize, u64)> {
     let end = at + count;
     (at / 64..end.div_ceil(64)).map(move |word| {
@@ -20,14 +20,14 @@ pub(crate) fn clear(bits: &mut [u64], at: usize, count: usize) {
     words(at, count).for_each(|(word, mask)| bits[word] &= !mask);
 }
 
-// How many of `at..at + count` are set in one of the two.
+// The number of positions in `at..at + count` that are set in `one` or in `other`.
 pub(crate) fn count_either(one: &[u64], other: &[u64], at: usize, count: usize) -> usize {
     words(at, count)
         .map(|(word, mask)| ((one[word] | other[word]) & mask).count_ones() as usize)
         .sum()
 }
 
-// The first bit from `at` on that is `wanted`, or `end`.
+// The first position in `at..end` whose bit equals `wanted`, or `end` if there is none.
 pub(crate) fn next_bit(bits: &[u64], at: usize, end: usize, wanted: bool) -> usize {
     let mut word = at / 64;
     let mut skip = u64::MAX << (at % 64);

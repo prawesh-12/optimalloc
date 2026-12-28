@@ -1,10 +1,11 @@
 use super::*;
 
-// Linux may tidy its memory for some milliseconds to find one. After that, none for so long.
-const SLOW_US: u64 = 1000;
-const NO_HUGE_MS: u64 = 1000;
+// The kernel may compact memory to find a huge page, which can take milliseconds. After a slow
+// request, none are requested for `HUGE_BACKOFF_MS`.
+const SLOW_HUGE_US: u64 = 1000;
+const HUGE_BACKOFF_MS: u64 = 1000;
 
-// Memory to give back, collected for one call to the system, as a call for each takes more than twice as long.
+/// Collects ranges to purge them with one system call.
 pub(crate) struct Holes {
     all: [libc::iovec; 64],
     count: usize,
@@ -21,12 +22,14 @@ impl Holes {
         }
     }
 
-    // Caller: as for `Region::empty`, until this is gone.
+    /// # Safety
+    ///
+    /// As for [`Region::purge`], until this is flushed or dropped.
     pub(crate) unsafe fn add(&mut self, at: *mut u8, len: usize) {
-        // SAFETY: the caller's.
+        // SAFETY: the caller guarantees that the content is not needed.
         unsafe { REGION.split(at, len) };
         if self.count == self.all.len() {
-            self.empty();
+            self.purge();
         }
         self.all[self.count] = libc::iovec {
             iov_base: at.cast(),
@@ -35,19 +38,19 @@ impl Holes {
         self.count += 1;
     }
 
-    fn empty(&mut self) {
-        // SAFETY: said for each when it was added.
-        unsafe { sys::empty_all(&self.all[..std::mem::take(&mut self.count)]) };
+    fn purge(&mut self) {
+        // SAFETY: `add` requires this for every range.
+        unsafe { sys::purge_many(&self.all[..std::mem::take(&mut self.count)]) };
     }
 }
 
 impl Drop for Holes {
     fn drop(&mut self) {
-        self.empty();
+        self.purge();
     }
 }
 
-// The parts of a run that a huge page fits in.
+/// The part of a run that consists of whole huge pages: its start and length.
 fn whole_parts(run: *mut u8, count: usize) -> (*mut u8, usize) {
     let from = run.map_addr(|at| at.next_multiple_of(HUGE_LEN));
     (
@@ -57,81 +60,87 @@ fn whole_parts(run: *mut u8, count: usize) -> (*mut u8, usize) {
 }
 
 impl Region {
-    // A run for pages, of which all is used soon. So it may come with the rest of a huge page.
+    /// Takes a run for pages of small blocks. If the 2 MiB around it have no memory yet, they are
+    /// backed with a huge page.
     pub(crate) fn take_for_pages(&self, count: usize, step: usize) -> Option<(*mut u8, bool)> {
         let (run, is_zero) = self.take(count, step)?;
         let at = (run.addr() - self.base().addr()) / SLICE;
-        let part = at / HUGE;
-        if at % HUGE + count > HUGE || !is_zero {
+        let part = at / HUGE_SLICES;
+        if at % HUGE_SLICES + count > HUGE_SLICES || !is_zero {
             return Some((run, is_zero));
         }
-        let first = part * HUGE;
-        let mut held = self.hold();
+        let first = part * HUGE_SLICES;
+        let mut state = self.lock();
         let (word, half) = (first / 64, 0xFFFF_FFFF << (first % 64));
         let others = half & !(((1 << count) - 1) << (at % 64));
-        let is_cold = (held.used[word] | held.fresh[word] | held.stale[word]) & others == 0;
-        if !is_cold || first + HUGE > held.open || sys::now_ms() < held.huge_from {
+        let is_cold = (state.used[word] | state.fresh[word] | state.stale[word]) & others == 0;
+        if !is_cold || first + HUGE_SLICES > state.committed || sys::now_ms() < state.huge_after {
             return Some((run, is_zero));
         }
-        held.used[word] |= others;
-        drop(held);
-        // SAFETY: open slices, which nobody else can take now.
-        let took = unsafe { sys::fetch_huge(self.base().add(first * SLICE), HUGE_LEN) };
+        state.used[word] |= others;
+        drop(state);
+        // SAFETY: the other slices of this huge page are marked as used, so no other thread takes
+        // them.
+        let took = unsafe { sys::populate_huge(self.base().add(first * SLICE), HUGE_LEN) };
         self.mark_huge(run, count * SLICE, true);
-        let mut held = self.hold();
-        if took > SLOW_US {
-            held.huge_from = sys::now_ms() + NO_HUGE_MS;
+        let mut state = self.lock();
+        if took > SLOW_HUGE_US {
+            state.huge_after = sys::now_ms() + HUGE_BACKOFF_MS;
         }
-        held.used[word] &= !others;
-        for slice in (first..first + HUGE).filter(|slice| others >> (slice % 64) & 1 == 1) {
-            self.add_fresh(&mut held, slice, 1);
+        state.used[word] &= !others;
+        for slice in (first..first + HUGE_SLICES).filter(|slice| others >> (slice % 64) & 1 == 1) {
+            self.mark_dirty(&mut state, slice, 1);
         }
-        held.lowest = held.lowest.min(first);
+        state.lowest = state.lowest.min(first);
         Some((run, is_zero))
     }
 
-    // A run for one block of `size` bytes, and whether it reads as zeros. The memory of `moved` slices may
-    // come with who asks.
+    /// Takes a run for one block of `size` bytes. Also returns whether it is known to be zeroed.
+    /// `moved` is as in `take_moving`.
     pub(crate) fn take_large(
         &self,
         count: usize,
         size: usize,
         moved: usize,
     ) -> Option<(*mut u8, bool)> {
-        let step = if count >= BIG { HUGE } else { 1 };
-        let (run, is_zero) = self.take_and_move(count, step, moved)?;
-        if count >= BIG && sys::now_ms() >= self.hold().huge_from {
-            // SAFETY: the caller's run, of which nothing is used now.
+        let step = if count >= HUGE_FROM { HUGE_SLICES } else { 1 };
+        let (run, is_zero) = self.take_moving(count, step, moved)?;
+        if count >= HUGE_FROM && sys::now_ms() >= self.lock().huge_after {
+            // SAFETY: the run is new, so its content is not needed.
             unsafe {
                 if is_zero {
                     self.want_huge(run, count);
                 } else {
-                    // Old small pages go once, and the huge ones that come for them stay with the region.
-                    for part in (0..count / HUGE).map(|part| run.add(part * HUGE_LEN)) {
-                        if !self.is_huge(part, HUGE_LEN) && self.empty(part, HUGE_LEN) {
-                            self.want_huge(part, HUGE);
+                    // Replace small pages with huge ones once. The region then keeps the huge pages
+                    // when the run is freed.
+                    for part in (0..count / HUGE_SLICES).map(|part| run.add(part * HUGE_LEN)) {
+                        if !self.is_huge(part, HUGE_LEN) && self.purge(part, HUGE_LEN) {
+                            self.want_huge(part, HUGE_SLICES);
                         }
                     }
                 }
             }
         }
-        self.note_run(run, count);
+        self.tag_run(run, count);
         if !is_zero && count * SLICE - size >= SLICE / 4 {
             let last = (run.addr() - self.base().addr()) / SLICE + count - 1;
-            let mut held = self.hold();
-            set(&mut held.tails, last, 1);
-            // SAFETY: the record of a slice of this run, which has no page.
-            unsafe { self.end_of(last).write(size - (count - 1) * SLICE) };
+            let mut state = self.lock();
+            set(&mut state.tails, last, 1);
+            // SAFETY: the slices of a run have no page, so this metadata is unused.
+            unsafe { self.tail_of(last).write(size - (count - 1) * SLICE) };
         }
         Some((run, is_zero))
     }
 
-    // Huge pages for the parts that are wholly inside of new slices, as somebody writes to them.
-    // Caller: has the slices, and nothing of them was used yet.
+    /// Requests huge pages for the parts of a run that they fit into.
+    ///
+    /// # Safety
+    ///
+    /// The run belongs to the caller and was not written to yet.
     pub(super) unsafe fn want_huge(&self, at: *mut u8, count: usize) {
         let (from, len) = whole_parts(at, count);
         if len > 0 {
-            // SAFETY: the caller's.
+            // SAFETY: the range is inside of the run.
             unsafe { sys::want_huge(from, len) };
             self.mark_huge(from, len, true);
         }
@@ -153,34 +162,42 @@ impl Region {
         }
     }
 
-    // Moves the memory of a run without a copy. False when that can't be, and then nothing has changed.
-    // Caller: has both runs, and nothing of `to` was used yet.
-    pub(crate) unsafe fn shift(&self, from: *mut u8, to: *mut u8, count: usize) -> bool {
+    /// Moves the memory of one run to another without copying it. Returns `false` and changes
+    /// nothing if the kernel does not support this.
+    ///
+    /// # Safety
+    ///
+    /// Both runs belong to the caller, and `to` was not written to yet.
+    pub(crate) unsafe fn move_pages(&self, from: *mut u8, to: *mut u8, count: usize) -> bool {
         let len = count * SLICE;
-        // SAFETY: the caller's.
-        if !unsafe { sys::shift(from, to, len) } {
+        // SAFETY: the caller owns both runs.
+        if !unsafe { sys::move_pages(from, to, len) } {
             return false;
         }
         if self.is_huge(from, len) {
             self.mark_huge(to, len, true);
-            // SAFETY: the caller's.
+            // SAFETY: the caller owns the run.
             unsafe { sys::only_small_pages(from, len) };
         } else {
-            // Not those at the ends, which others may have a part of.
+            // The huge pages at both ends can contain slices of others, so their bits stay as they
+            // are.
             let (inner, len) = whole_parts(to, count);
             self.mark_huge(inner, len, false);
         }
         true
     }
 
-    // Whether any of `at..at + len` is on a huge page.
+    /// Whether any part of the range may be on a huge page.
     pub(crate) fn is_huge(&self, at: *mut u8, len: usize) -> bool {
         self.parts(at, len)
             .any(|part| self.huge[part / 64].load(Ordering::Relaxed) >> (part % 64) & 1 == 1)
     }
 
-    // Splits the huge pages that `at..at + len` has a part of.
-    // Caller: nobody uses what is in there any more.
+    /// Splits the huge pages that overlap with a range.
+    ///
+    /// # Safety
+    ///
+    /// The content of the range is not needed any more.
     pub(super) unsafe fn split(&self, at: *mut u8, len: usize) {
         for part in self.parts(at, len) {
             let bit = 1 << (part % 64);
@@ -191,7 +208,8 @@ impl Region {
                     start.max(at.addr()),
                     (start + HUGE_LEN).min(at.addr() + len),
                 );
-                // SAFETY: the caller's. The second only says that no new huge page is wanted here.
+                // SAFETY: `split_huge` only gets the part of the huge page that is inside of the
+                // range. `only_small_pages` keeps the content.
                 unsafe {
                     sys::split_huge(at.with_addr(first), end - first);
                     sys::only_small_pages(at.with_addr(start), HUGE_LEN);
@@ -200,13 +218,17 @@ impl Region {
         }
     }
 
-    // Gives memory back to the system. False when it was not taken.
-    // Caller: nobody uses what is in `at..at + len` any more, which is part of the region.
-    pub(crate) unsafe fn empty(&self, at: *mut u8, len: usize) -> bool {
-        // SAFETY: the caller's.
+    /// Returns memory to the kernel. Returns `false` if that failed, and the memory then keeps its
+    /// content.
+    ///
+    /// # Safety
+    ///
+    /// The range is part of the region, and its content is not needed any more.
+    pub(crate) unsafe fn purge(&self, at: *mut u8, len: usize) -> bool {
+        // SAFETY: the caller guarantees that the content is not needed.
         unsafe {
             self.split(at, len);
-            sys::empty(at, len)
+            sys::purge(at, len)
         }
     }
 }

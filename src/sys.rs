@@ -1,4 +1,4 @@
-//! The calls to Linux. None of them uses the allocator.
+//! System calls. Nothing here allocates.
 
 use std::ptr::null_mut;
 use std::sync::atomic::{AtomicU32, Ordering};
@@ -7,7 +7,8 @@ pub(crate) const OS_PAGE: usize = 4096;
 
 pub(crate) fn map(len: usize, access: libc::c_int) -> *mut u8 {
     let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE;
-    // SAFETY: a new private mapping, at a place the system picks.
+    // SAFETY: a new private mapping at an address that the kernel chooses affects no existing
+    // memory.
     let at = unsafe { libc::mmap(null_mut(), len, access, flags, -1, 0) };
     if at == libc::MAP_FAILED {
         null_mut()
@@ -16,15 +17,21 @@ pub(crate) fn map(len: usize, access: libc::c_int) -> *mut u8 {
     }
 }
 
-// Caller: `at..at + len` is mapped, and nobody uses it any more.
+/// # Safety
+///
+/// `at..at + len` is mapped and not used again.
 pub(crate) unsafe fn unmap(at: *mut u8, len: usize) {
-    // SAFETY: the caller's.
+    // SAFETY: the caller guarantees that nothing uses the range.
     unsafe { libc::munmap(at.cast(), len) };
 }
 
-// Caller: `at` is a whole mapping of `old` bytes that only the caller uses.
+/// Resizes a mapping. It may move.
+///
+/// # Safety
+///
+/// `at` is the start of a mapping of `old` bytes that only the caller uses.
 pub(crate) unsafe fn remap(at: *mut u8, old: usize, new: usize) -> *mut u8 {
-    // SAFETY: the caller's.
+    // SAFETY: the caller owns the whole mapping.
     let moved = unsafe { libc::mremap(at.cast(), old, new, libc::MREMAP_MAYMOVE) };
     if moved == libc::MAP_FAILED {
         null_mut()
@@ -33,67 +40,105 @@ pub(crate) unsafe fn remap(at: *mut u8, old: usize, new: usize) -> *mut u8 {
     }
 }
 
-// `from` stays mapped and reads as zeros. False when this Linux can't, and nothing has changed.
-// Caller: both are open parts of the region that only the caller uses, and `to` holds nothing.
-pub(crate) unsafe fn shift(from: *mut u8, to: *mut u8, len: usize) -> bool {
-    let how = libc::MREMAP_MAYMOVE | libc::MREMAP_FIXED | libc::MREMAP_DONTUNMAP;
-    // SAFETY: the caller's.
-    unsafe { libc::mremap(from.cast(), len, len, how, to) != libc::MAP_FAILED }
+/// Moves the memory of `from` to `to` without copying it. `from` stays mapped and reads as zeros.
+/// Returns `false` and changes nothing if the kernel does not support this.
+///
+/// # Safety
+///
+/// Both ranges are committed and only the caller uses them. The content of `to` is lost.
+pub(crate) unsafe fn move_pages(from: *mut u8, to: *mut u8, len: usize) -> bool {
+    let flags = libc::MREMAP_MAYMOVE | libc::MREMAP_FIXED | libc::MREMAP_DONTUNMAP;
+    // SAFETY: the caller owns both ranges, so replacing the mapping at `to` affects nobody else.
+    unsafe { libc::mremap(from.cast(), len, len, flags, to) != libc::MAP_FAILED }
 }
 
-// Caller: `at..at + len` belongs to the reserved range.
-pub(crate) unsafe fn open(at: *mut u8, len: usize) -> bool {
-    // SAFETY: the caller's.
+/// Makes reserved addresses readable and writable.
+///
+/// # Safety
+///
+/// `at..at + len` is part of a mapping that this allocator made.
+pub(crate) unsafe fn commit(at: *mut u8, len: usize) -> bool {
+    // SAFETY: the range belongs to this allocator, and access is only added.
     unsafe { libc::mprotect(at.cast(), len, libc::PROT_READ | libc::PROT_WRITE) == 0 }
 }
 
-// Without this, a system that always uses 2 MiB pages fills one for each 64 KiB in use.
-// Caller: `at..at + len` belongs to the reserved range.
+/// Turns transparent huge pages off for a range. Otherwise, a system that is set to always use them
+/// could back every 64 KiB slice with 2 MiB.
+///
+/// # Safety
+///
+/// `at..at + len` is part of a mapping that this allocator made.
 pub(crate) unsafe fn only_small_pages(at: *mut u8, len: usize) {
-    // SAFETY: advice, which leaves what is there as it is.
+    // SAFETY: this advice does not change the content of the range.
     unsafe { libc::madvise(at.cast(), len, libc::MADV_NOHUGEPAGE) };
 }
 
-// Whoever writes first to a part of it gets a huge page there.
-// Caller: `at..at + len` is open, and only the caller uses it.
+/// Asks for huge pages in a range. The kernel supplies them on the first write.
+///
+/// # Safety
+///
+/// `at..at + len` is committed and only the caller uses it.
 pub(crate) unsafe fn want_huge(at: *mut u8, len: usize) -> bool {
-    // SAFETY: advice, which leaves what is there as it is.
+    // SAFETY: this advice does not change the content of the range.
     unsafe { libc::madvise(at.cast(), len, libc::MADV_HUGEPAGE) == 0 }
 }
 
-// Fetches a huge page and says how many microseconds it took. Only now, as Linux would fill holes later.
-// Caller: `at..at + len` is open, starts at a multiple of `len`, and only the caller uses it.
-pub(crate) unsafe fn fetch_huge(at: *mut u8, len: usize) -> u64 {
+/// Backs a range with a huge page now, and returns how many microseconds that took. The range is
+/// then excluded from huge pages again, so that the kernel does not refill parts that are purged
+/// later.
+///
+/// # Safety
+///
+/// `at..at + len` is committed, aligned to `len`, and only the caller uses it.
+pub(crate) unsafe fn populate_huge(at: *mut u8, len: usize) -> u64 {
     let start = now_us();
-    // SAFETY: the caller's. Writing nothing to it leaves zeros as they are.
-    let is_there = unsafe {
+    // SAFETY: the caller owns the range. `MADV_POPULATE_WRITE` faults pages in without changing
+    // their content.
+    let is_populated = unsafe {
         want_huge(at, len) && libc::madvise(at.cast(), len, libc::MADV_POPULATE_WRITE) == 0
     };
-    // SAFETY: the caller's.
+    // SAFETY: the caller owns the range.
     unsafe { only_small_pages(at, len) };
-    if is_there { now_us() - start } else { u64::MAX }
+    if is_populated {
+        now_us() - start
+    } else {
+        u64::MAX
+    }
 }
 
-// Or Linux keeps all of a huge page until memory is short, and reports the part as given back.
-// Caller: nobody uses what is in `at..at + len` any more, a part of a huge page.
+/// Splits the huge page that contains a range. If a part of a huge page is purged without this, the
+/// kernel can keep the whole page until memory runs low, and still count the part as returned.
+///
+/// # Safety
+///
+/// `at..at + len` is inside of a huge page, and its content is not needed any more.
 pub(crate) unsafe fn split_huge(at: *mut u8, len: usize) {
-    // SAFETY: the caller's.
+    // SAFETY: `MADV_FREE` may discard the content, which the caller does not need.
     unsafe { libc::madvise(at.cast(), len, libc::MADV_FREE) };
 }
 
-// Gives the memory back at once. It reads as zeros from then on. False when it was not taken.
-// Caller: nobody uses what is in `at..at + len` any more.
-pub(crate) unsafe fn empty(at: *mut u8, len: usize) -> bool {
-    // SAFETY: the caller's.
+/// Returns memory to the kernel. It stays mapped and reads as zeros. Returns `false` if the call
+/// failed.
+///
+/// # Safety
+///
+/// The content of `at..at + len` is not needed any more.
+pub(crate) unsafe fn purge(at: *mut u8, len: usize) -> bool {
+    // SAFETY: the call discards the content, which the caller does not need.
     unsafe { libc::madvise(at.cast(), len, libc::MADV_DONTNEED) == 0 }
 }
 
-// As `empty`, for many places at once. Older systems take them one by one.
-// Caller: nobody uses what is in any of them any more.
-pub(crate) unsafe fn empty_all(all: &[libc::iovec]) {
+/// [`purge`] for many ranges with one system call. Kernels that do not support this get one call
+/// per range.
+///
+/// # Safety
+///
+/// As for [`purge`], for each range.
+pub(crate) unsafe fn purge_many(all: &[libc::iovec]) {
     let len = all.iter().map(|one| one.iov_len).sum::<usize>();
-    // SAFETY: the caller's. The number stands for this process, whatever its id.
-    let gone = unsafe {
+    // SAFETY: the call discards the content of the ranges, which the caller does not need.
+    // `PIDFD_SELF` refers to this process.
+    let purged = unsafe {
         libc::syscall(
             libc::SYS_process_madvise,
             PIDFD_SELF,
@@ -103,10 +148,10 @@ pub(crate) unsafe fn empty_all(all: &[libc::iovec]) {
             0,
         )
     };
-    if gone != len as libc::c_long {
+    if purged != len as libc::c_long {
         for one in all {
-            // SAFETY: the caller's. Twice does no harm.
-            unsafe { empty(one.iov_base.cast(), one.iov_len) };
+            // SAFETY: as above. Purging a range a second time has no effect.
+            unsafe { purge(one.iov_base.cast(), one.iov_len) };
         }
     }
 }
@@ -118,7 +163,7 @@ pub(crate) fn now_us() -> u64 {
         tv_sec: 0,
         tv_nsec: 0,
     };
-    // SAFETY: `now` is a place for the answer.
+    // SAFETY: `now` is valid for writes.
     unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &raw mut now) };
     now.tv_sec as u64 * 1_000_000 + now.tv_nsec as u64 / 1000
 }
@@ -128,30 +173,32 @@ pub(crate) fn now_ms() -> u64 {
         tv_sec: 0,
         tv_nsec: 0,
     };
-    // SAFETY: `now` is a place for the answer.
+    // SAFETY: `now` is valid for writes.
     unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC_COARSE, &raw mut now) };
     now.tv_sec as u64 * 1000 + now.tv_nsec as u64 / 1_000_000
 }
 
 pub(crate) fn pause() {
-    // SAFETY: lets another thread run.
+    // SAFETY: `sched_yield` has no preconditions.
     unsafe { libc::sched_yield() };
 }
 
-// Ends the program without the heap, which can't be trusted any more.
+/// Ends the process with a message. It does not use the heap, whose state can't be trusted at this
+/// point.
 #[cold]
 #[inline(never)]
-pub(crate) fn broken() -> ! {
+pub(crate) fn abort_corrupted() -> ! {
     const WHY: &[u8] =
         b"optimalloc: the memory of this program was overwritten, so it stops here\n";
-    // SAFETY: writes a constant to the error output, then ends the process.
+    // SAFETY: `WHY` is valid for its length, and `abort` has no preconditions.
     unsafe {
         libc::write(2, WHY.as_ptr().cast(), WHY.len());
         libc::abort()
     }
 }
 
-// 0 is free, 1 is held, 2 is held and somebody sleeps. `std`'s own may allocate.
+// A futex lock: 0 is unlocked, 1 is locked, and 2 is locked with possible waiters. It is a plain
+// word, so the fork handlers can lock it in one function and unlock it in another.
 pub(crate) struct Lock(AtomicU32);
 
 impl Lock {
@@ -172,7 +219,7 @@ impl Lock {
 
     #[cold]
     fn wait(&self) {
-        // It is held for well under a microsecond, so sleeping at once would cost more.
+        // The lock is usually held for less than a microsecond, so spin before sleeping.
         for _ in 0..100 {
             std::hint::spin_loop();
             if self.0.load(Ordering::Relaxed) == 0
@@ -185,7 +232,7 @@ impl Lock {
             }
         }
         while self.0.swap(2, Ordering::Acquire) != 0 {
-            // SAFETY: sleeps only while the value is still 2.
+            // SAFETY: the address is valid, and the kernel only sleeps if the value is still 2.
             unsafe {
                 libc::syscall(
                     libc::SYS_futex,
@@ -201,7 +248,7 @@ impl Lock {
     #[inline]
     pub(crate) fn unlock(&self) {
         if self.0.swap(0, Ordering::Release) == 2 {
-            // SAFETY: wakes one that sleeps on this address.
+            // SAFETY: the address is valid. This wakes at most one waiter.
             unsafe {
                 libc::syscall(
                     libc::SYS_futex,
@@ -214,11 +261,11 @@ impl Lock {
     }
 }
 
-// Asks for what is there, for who needs it soon. It does no harm at an address that is not mapped.
+/// Prefetches a cache line. Any address is allowed, also an unmapped one.
 #[inline(always)]
-pub(crate) fn fetch(at: usize) {
+pub(crate) fn prefetch(at: usize) {
     #[cfg(target_arch = "x86_64")]
-    // SAFETY: every such processor has it, and it never faults.
+    // SAFETY: SSE is part of every x86-64 processor, and a prefetch never faults.
     unsafe {
         use std::arch::x86_64::{_MM_HINT_T0, _mm_prefetch};
         _mm_prefetch::<_MM_HINT_T0>(std::ptr::without_provenance(at));

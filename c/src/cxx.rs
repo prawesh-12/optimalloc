@@ -23,7 +23,7 @@
 //! null without running the handler.
 //!
 //! The sizes that the sized forms of `delete` pass are not needed: a free reads the block's size
-//! size from its own tables anyway.
+//! from its own tables anyway.
 //!
 //! A program that replaces some of the operators itself gets this library's for the others, as with
 //! the preload libraries of mimalloc, jemalloc and tcmalloc. The standard has the default `nothrow`

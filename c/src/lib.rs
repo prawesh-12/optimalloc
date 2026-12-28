@@ -1,6 +1,6 @@
 //! The C functions for memory, for a program that is started with `LD_PRELOAD=liboptimalloc.so`.
 //!
-//! This file and `cxx.rs` are taken from `cabi` of mailloc and changed to call Optimalloc:
+//! This file and `cxx.rs` are taken from `cabi` of mailloc and changed to call optimalloc:
 //! <https://github.com/commonwarexyz/monorepo/tree/main/allocator/mailloc/cabi>. They are licensed under MIT
 //! or Apache-2.0, at your choice. See `NOTICE.md`.
 
@@ -8,17 +8,17 @@
 
 pub mod cxx;
 
-mod ours;
+mod allocator;
+use allocator::CAllocator;
 use core::{
     alloc::{GlobalAlloc, Layout},
     ffi::{c_int, c_void},
     ptr::{self, NonNull},
 };
-use ours::Ours;
 
 /// The allocator behind every function, and behind Rust's own allocations in this library.
 #[global_allocator]
-static ALLOCATOR: Ours = Ours;
+static ALLOCATOR: CAllocator = CAllocator;
 
 /// The alignment that malloc guarantees, which is enough for any scalar type.
 const MIN_ALIGN: usize = 16;
@@ -76,7 +76,7 @@ fn allocate(size: usize, align: usize) -> *mut c_void {
 /// Callable from C with the usual contract.
 #[cfg_attr(not(test), unsafe(no_mangle))]
 pub unsafe extern "C" fn malloc(size: usize) -> *mut c_void {
-    // Ours::malloc sets errno itself when it fails.
+    // CAllocator::malloc sets errno itself when it fails.
     ALLOCATOR.malloc(size).cast()
 }
 
@@ -101,7 +101,7 @@ pub unsafe extern "C" fn free(ptr: *mut c_void) {
 /// Callable from C with the usual contract.
 #[cfg_attr(not(test), unsafe(no_mangle))]
 pub unsafe extern "C" fn calloc(count: usize, size: usize) -> *mut c_void {
-    // Ours::calloc sets errno itself when it fails.
+    // CAllocator::calloc sets errno itself when it fails.
     ALLOCATOR.calloc(count, size).cast()
 }
 

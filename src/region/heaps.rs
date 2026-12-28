@@ -1,95 +1,100 @@
 use super::*;
-use crate::heap::{BOXES, HEAP_LEN};
+use crate::heap::{HEAP_LEN, OUTBOXES};
 
-// How many heaps of threads that ended keep their pages.
+// How many heaps of exited threads keep their pages.
 const WARM: usize = 8;
 
 impl Region {
-    // Null when the system has no room. They stand in a row, as `heap::post` picks a box by the place, and
-    // two threads that share a box send each other's blocks off one at a time.
+    /// Maps a new heap. Returns null if there is no memory.
+    ///
+    /// Heaps are allocated in groups with consecutive addresses, because `queue_remote` selects an
+    /// outbox by the address of the heap. Two heaps that share an outbox would flush each other's
+    /// blocks one at a time.
     pub(crate) fn new_heap(&self) -> *mut Heap {
-        let mut held = self.hold();
-        if held.heaps_left == 0 {
+        let mut state = self.lock();
+        if state.heaps_left == 0 {
             let access = libc::PROT_READ | libc::PROT_WRITE;
-            let row = sys::map(BOXES * HEAP_LEN, access);
+            let row = sys::map(OUTBOXES * HEAP_LEN, access);
             if row.is_null() {
                 return sys::map(HEAP_LEN, access).cast();
             }
-            held.heaps = row;
-            held.heaps_left = BOXES;
+            state.heaps = row;
+            state.heaps_left = OUTBOXES;
         }
-        let heap = held.heaps;
-        held.heaps = heap.wrapping_add(HEAP_LEN);
-        held.heaps_left -= 1;
+        let heap = state.heaps;
+        state.heaps = heap.wrapping_add(HEAP_LEN);
+        state.heaps_left -= 1;
         heap.cast()
     }
 
     pub(crate) fn add_spare(&self, heap: *mut Heap) {
-        let mut held = self.hold();
-        // SAFETY: the thread that had it is gone, so it belongs to who holds the lock.
-        unsafe { heap::set_next_heap(heap, held.spare) };
-        held.spare = heap;
+        let mut state = self.lock();
+        // SAFETY: the thread of this heap has exited, and the lock is held.
+        unsafe { heap::set_next_heap(heap, state.spare) };
+        state.spare = heap;
     }
 
-    // False when there are enough of them.
+    /// Keeps a heap together with its pages. Returns `false` if there are enough of those.
     pub(crate) fn add_warm(&self, heap: *mut Heap) -> bool {
-        let mut held = self.hold();
-        if held.warms == WARM {
+        let mut state = self.lock();
+        if state.warms == WARM {
             return false;
         }
-        // SAFETY: as in `add_spare`.
-        unsafe { heap::set_next_heap(heap, held.warm) };
-        held.warm = heap;
-        held.warms += 1;
+        // SAFETY: the thread of this heap has exited, and the lock is held.
+        unsafe { heap::set_next_heap(heap, state.warm) };
+        state.warm = heap;
+        state.warms += 1;
         true
     }
 
     pub(crate) fn take_spare(&self) -> *mut Heap {
-        let mut held = self.hold();
-        let (warm, spare) = (held.warm, held.spare);
-        // SAFETY: who is in one of the lists belongs to nobody else.
+        let mut state = self.lock();
+        let (warm, spare) = (state.warm, state.spare);
+        // SAFETY: the heaps in both lists belong to no thread, and the lock is held.
         unsafe {
             if !warm.is_null() {
-                held.warm = heap::next_heap(warm);
-                held.warms -= 1;
+                state.warm = heap::next_heap(warm);
+                state.warms -= 1;
                 return warm;
             }
             if !spare.is_null() {
-                held.spare = heap::next_heap(spare);
+                state.spare = heap::next_heap(spare);
             }
         }
         spare
     }
 
-    // All of them at once, for who looks through them.
+    /// Removes all unused heaps from the lists and returns them as one list.
     pub(crate) fn take_spares(&self) -> *mut Heap {
-        let mut held = self.hold();
-        while !held.warm.is_null() {
-            let heap = held.warm;
-            // SAFETY: as in `take_spare`.
+        let mut state = self.lock();
+        while !state.warm.is_null() {
+            let heap = state.warm;
+            // SAFETY: the heaps in both lists belong to no thread, and the lock is held.
             unsafe {
-                held.warm = heap::next_heap(heap);
-                heap::set_next_heap(heap, held.spare);
+                state.warm = heap::next_heap(heap);
+                heap::set_next_heap(heap, state.spare);
             }
-            held.spare = heap;
+            state.spare = heap;
         }
-        held.warms = 0;
-        std::mem::replace(&mut held.spare, null_mut())
+        state.warms = 0;
+        std::mem::replace(&mut state.spare, null_mut())
     }
 
-    // Around a fork, or the child could start with a lock whose holder it does not have.
+    /// Holds the lock during a fork. Otherwise, the child could get a lock that is held by a thread
+    /// that does not exist there.
     pub(crate) fn before_fork(&self) {
         self.lock.lock();
     }
 
-    pub(crate) fn after_fork(&self) {
+    pub(crate) fn after_fork_parent(&self) {
         self.lock.unlock();
     }
 
-    // The child holds the lock too. A thread that was giving memory back did not come along.
-    pub(crate) fn begin_child(&self) {
-        // SAFETY: the lock is held since before the fork.
-        unsafe { (*self.slices.get()).is_giving = false };
+    /// The child also gets the lock in its locked state. If another thread was purging, that thread
+    /// does not exist in the child.
+    pub(crate) fn after_fork_child(&self) {
+        // SAFETY: `before_fork` took the lock.
+        unsafe { (*self.state.get()).is_purging = false };
         self.lock.unlock();
     }
 }
