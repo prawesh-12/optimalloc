@@ -13,7 +13,7 @@ the one that comes with your system.
 > **Do not use optimalloc in production.** It is an experiment. A bug in a memory allocator can crash your program or damage
 > its data.
 
-![A program asks optimalloc for memory. In Rust benchmarks optimalloc is 11% faster than mimalloc and uses 30% less memory. glibc is 15% slower than mimalloc and uses 44% less memory.](assets/optimalloc.png)
+![A program asks optimalloc for memory. In Rust benchmarks optimalloc is 9% faster than mimalloc and uses 30% less memory. glibc is 16% slower than mimalloc and uses 44% less memory.](assets/optimalloc.png)
 
 The picture shows the average of 8 Rust benchmark programs.
 
@@ -24,12 +24,12 @@ optimalloc is fast. It is not the fastest.
 <!-- overview -->
 | optimalloc against | Rust programs: speed | Rust programs: memory | C and C++ programs: speed | C and C++ programs: memory |
 | --- | ---: | ---: | ---: | ---: |
-| mailloc | 4% slower | 11% less | 7% slower | 6% less |
-| mimalloc | 11% faster | 30% less | 6% slower | 27% less |
-| jemalloc | 10% faster | 5% more | 23% faster | 5% less |
-| snmalloc | 7% faster | 16% less | 3% faster | 7% less |
-| rpmalloc | 6% faster | 7% less | 6% slower | 14% more |
-| glibc | 30% faster | 26% more | 38% faster | 23% more |
+| mailloc | 4% slower | 13% less | 8% slower | 6% less |
+| mimalloc | 9% faster | 30% less | 7% slower | 26% less |
+| jemalloc | 10% faster | level | 22% faster | 5% less |
+| snmalloc | 6% faster | 17% less | 3% faster | 8% less |
+| rpmalloc | 5% faster | 7% less | 6% slower | 14% more |
+| glibc | 29% faster | 25% more | 38% faster | 24% more |
 <!-- /overview -->
 
 - mailloc is faster than optimalloc in both groups.
