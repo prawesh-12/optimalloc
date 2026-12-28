@@ -27,14 +27,19 @@ jobs:
       fail-fast: false
       matrix:
         part: [tests, seeds, threads]
-    runs-on: ubuntu-26.04
+        system: [ubuntu-26.04]
+        # An older kernel, which lacks some of the system calls.
+        include:
+          - part: tests
+            system: ubuntu-24.04
+    runs-on: ${{ matrix.system }}
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
       - run: rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt && rustup default 1.100.1
       - if: matrix.part == 'threads'
         run: rustup toolchain install $NIGHTLY --profile minimal --component rust-src
-      - run: ./scripts/check.sh ${{ matrix.part }}
+      - run: uname -r && ./scripts/check.sh ${{ matrix.part }}
 
   # The oldest supported version, see `rust-version` in Cargo.toml.
   oldest-rust:
