@@ -1,19 +1,26 @@
-# Benchmarks
+# Benchmark results
 
-Made by `bench/tables.py` from the measurements in [bench/results](bench/results). [bench/README.md](bench/README.md) says
-where the tests come from, how we measure and how to run them yourself.
+See [how the benchmarks work](bench/README.md).
 
-**The machine:** each part says where it was measured. All allocators take turns on the same machine, so compare them with each
-other, but not one part with another. GitHub's machines are shared, so differences of a few percent can be chance. We have no
-numbers yet for large servers.
+## How to read the tables
 
-**How to read it:** the numbers are middle values. For speed, more is better, unless the row says otherwise. For memory,
-less is better. The last column compares Optimalloc with the best other allocator in that row: 1.10 is 10% better than the
-best, and 0.90 is worse. "Cold" is the first pass in a new process, "p99" is the time that 99 of 100 requests stay below.
+- **Speed:** a higher number is better. The row says so when a lower number is better.
+- **Memory:** a lower number is better.
+- **The last column** compares optimalloc with the best other allocator. 1.10 means 10% better. 0.90 means 10% worse.
+- **cold** is the first run in a new process.
+- **p99** is the time that 99 of 100 requests stay below.
 
-## On average
+Each part ran on one machine. Compare the allocators within one part. Do not compare one part with another part.
 
-| Optimalloc against | Rust programs, speed | C and C++ programs, speed | Small tests, speed | Rust programs, memory | C and C++ programs, memory | Small tests, memory |
+The script `bench/tables.py` writes this page from [the measurements](bench/results).
+
+## Averages
+
+![Average speed and memory of optimalloc against six other allocators](bench/results/overview.svg)
+
+Bars to the right of the line mean that optimalloc is better.
+
+| optimalloc against | Rust programs, speed | C and C++ programs, speed | Small tests, speed | Rust programs, memory | C and C++ programs, memory | Small tests, memory |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | mailloc | 4% slower | 7% slower | 10% faster | 11% less | 6% less | 13% less |
 | mimalloc | 11% faster | 6% slower | 1.6x as fast | 30% less | 27% less | 38% less |
@@ -22,11 +29,11 @@ best, and 0.90 is worse. "Cold" is the first pass in a new process, "p99" is the
 | rpmalloc | 6% faster | 6% slower | 1.8x as fast | 7% less | 14% more | 18% less |
 | glibc | 30% faster | 38% faster | 2.4x as fast | 26% more | 23% more | 13% more |
 
-## Against the best in each test
+## Against the best allocator in each test
 
-The best is another allocator from row to row. Won and lost begin at 2%.
+The number of rows in which optimalloc is better than all others, within 2% of the best, or worse.
 
-|  | speed won | level | lost | memory won | level | lost |
+|  | speed: better | level | worse | memory: better | level | worse |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Rust programs, 10 rounds | 1 | 11 | 5 | 0 | 0 | 8 |
 | C and C++ programs, 10 rounds | 0 | 6 | 19 | 1 | 1 | 23 |
@@ -71,7 +78,7 @@ Measured on: AMD EPYC 7763 64-Core Processor, 4 threads, 16 GB, Ubuntu 26.04.1 L
 | http many | **30.55** | 40.1 | 35.75 | 23.35 | 31.65 | 56 | 21.6 | 0.71 glibc |
 | rayon | **1193** | 1255 | 1269 | 1161 | 1285 | 1359 | 1334 | 0.97 jemalloc |
 
-rpmalloc crashed in rayon in 2 of 10 rounds. Its number comes from the others.
+rpmalloc crashed in rayon in 2 of 10 rounds. Its values are from the other rounds.
 
 ## C and C++ programs
 
@@ -311,9 +318,9 @@ Measured on: AMD EPYC 9V74 80-Core Processor, 4 threads, 16 GB, Ubuntu 26.04.1 L
 
 Measured on: AMD EPYC 9V45 96-Core Processor, 4 threads, 16 GB, Ubuntu 26.04.1 LTS, Linux 7.0.0-1024-azure, glibc 2.43, rustc 1.100.1.
 
-Milliseconds to allocate, fill and free 8 MiB, 60 times in a row.
+Milliseconds to allocate, fill and free 8 MiB, over 60 iterations.
 
-|  | middle | slowest | middle, no huge pages | slowest, no huge pages |
+|  | median | slowest | median, no huge pages | slowest, no huge pages |
 | --- | ---: | ---: | ---: | ---: |
 | optimalloc | 0.06 | 0.43 | 0.08 | 2.36 |
 | mailloc | 0.07 | 0.31 | 0.08 | 2.77 |

@@ -13,6 +13,22 @@ OURS = "optimalloc"
 OTHERS = ["mailloc", "mimalloc", "jemalloc", "snmalloc", "rpmalloc", "glibc"]
 SUITES = [("rust-programs", "Rust programs"), ("c-programs", "C and C++ programs"), ("small-tests", "Small tests")]
 LEVEL = 0.02
+HEAD = """# Benchmark results
+
+See [how the benchmarks work](bench/README.md).
+
+## How to read the tables
+
+- **Speed:** a higher number is better. The row says so when a lower number is better.
+- **Memory:** a lower number is better.
+- **The last column** compares optimalloc with the best other allocator. 1.10 means 10% better. 0.90 means 10% worse.
+- **cold** is the first run in a new process.
+- **p99** is the time that 99 of 100 requests stay below.
+
+Each part ran on one machine. Compare the allocators within one part. Do not compare one part with another part.
+
+The script `bench/tables.py` writes this page from [the measurements](bench/results).
+"""
 CHART = """![Average speed and memory of optimalloc against six other allocators](bench/results/overview.svg)
 
 Bars to the right of the line mean that optimalloc is better.
@@ -98,6 +114,14 @@ def overview(suites):
     return table(["optimalloc against"] + [f"{t}, speed" for t, _ in suites] + [f"{t}, memory" for t, _ in suites], rows)
 
 
+def summary(suites):
+    """The table in the README, without the small tests."""
+    suites = [(title, suite) for title, suite in suites if title != "Small tests"]
+    pairs = (("speed", ("faster", "slower")), ("memory", ("less", "more")))
+    rows = [[name] + [words(average(s.ratios(what, name)), *pair) for _, s in suites for what, pair in pairs] for name in OTHERS]
+    return table(["optimalloc against"] + [f"{t}: {what}" for t, _ in suites for what, _ in pairs], rows)
+
+
 def counts(suite, what):
     all = [r for r, _ in suite.best(what).values()]
     return [str(sum(r > 1 + LEVEL for r in all)), str(sum(abs(r - 1) <= LEVEL for r in all)), str(sum(r < 1 - LEVEL for r in all))]
@@ -169,7 +193,7 @@ def machine(part):
 
 def main():
     suites = [(title, Suite(f"{RESULTS}/{name}.tsv")) for name, title in SUITES if os.path.exists(f"{RESULTS}/{name}.tsv")]
-    text = open(f"{HERE}/benchmarks.head.md").read().rstrip() + "\n\n## Averages\n\n" + CHART + overview(suites) + "\n\n## Against the best allocator in each test\n\n"
+    text = HEAD + "\n## Averages\n\n" + CHART + overview(suites) + "\n\n## Against the best allocator in each test\n\n"
     text += "The number of rows in which optimalloc is better than all others, within 2% of the best, or worse.\n\n"
     text += table(["", "speed: better", "level", "worse", "memory: better", "level", "worse"],
                   [[f"{title}, {s.rounds} rounds"] + counts(s, "speed") + counts(s, "memory") for title, s in suites]) + "\n"
@@ -183,7 +207,7 @@ def main():
     open(f"{ROOT}/BENCHMARKS.md", "w").write(text)
     open(f"{RESULTS}/overview.svg", "w").write(chart(suites))
     readme = open(f"{ROOT}/README.md").read()
-    made = re.sub(r"(<!-- overview -->).*?(<!-- /overview -->)", lambda m: f"{m[1]}\n{overview(suites)}\n{m[2]}", readme, flags=re.S)
+    made = re.sub(r"(<!-- overview -->).*?(<!-- /overview -->)", lambda m: f"{m[1]}\n{summary(suites)}\n{m[2]}", readme, flags=re.S)
     open(f"{ROOT}/README.md", "w").write(made)
     for title, s in suites:
         print(title, s.rounds, "rounds; speed won, level, lost:", *counts(s, "speed"), "; memory:", *counts(s, "memory"))

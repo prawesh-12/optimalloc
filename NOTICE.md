@@ -1,9 +1,18 @@
-# Code from others
+# Code from other projects
 
-`c/src/cxx.rs` and `c/src/lib.rs` are taken from the C interface of mailloc and changed to call Optimalloc:
-<https://github.com/commonwarexyz/monorepo/tree/main/allocator/mailloc/cabi>, commit
-`aaee07826d3e2c1666e26316a62c01c3f4fb64b7`. They are licensed under MIT or Apache-2.0, at your choice. The texts are in
-`c/LICENSE-MIT` and `c/LICENSE-APACHE`.
+Two files are based on mailloc:
 
-`bench/patches/suites.patch` changes a few lines of the same project. The benchmark programs themselves are not in this
-repository. `bench/setup.sh` fetches them from their own homes, where each has its own license.
+- `c/src/lib.rs`
+- `c/src/cxx.rs`
+
+They come from [the C interface of mailloc](https://github.com/commonwarexyz/monorepo/tree/main/allocator/mailloc/cabi) at commit
+`aaee07826d3e2c1666e26316a62c01c3f4fb64b7`. You can use them under the MIT license or the Apache-2.0 license. Both texts are in this
+repository:
+
+- `c/LICENSE-MIT`
+- `c/LICENSE-APACHE`
+
+The file `bench/patches/suites.patch` changes a few lines of the same project.
+
+The benchmark programs are not in this repository. `bench/setup.sh` downloads them from their own websites. Each program has its own
+license.
